@@ -45,11 +45,12 @@ jobs:
         with: { path: ~/.cache/huggingface, key: hf-chatterbox-mtl-whisper-small-v1 }
       - name: Voix clonée du narrateur (Chatterbox MIT, avec l'accord du créateur)
         if: env.PASDUPE_VOICE_KEY != ''
+        continue-on-error: true   # en cas d'échec, la vidéo sort quand même avec la voix B du narrateur
         run: |
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in voice/narrateur.flac.enc -out "$RUNNER_TEMP/ref.flac" -pass env:PASDUPE_VOICE_KEY
           ffmpeg -v error -i "$RUNNER_TEMP/ref.flac" -ar 24000 -ac 1 "$RUNNER_TEMP/ref.wav" && rm "$RUNNER_TEMP/ref.flac"
           python3 -m venv "$RUNNER_TEMP/cbx"
-          "$RUNNER_TEMP/cbx/bin/pip" install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/cbx/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           "$RUNNER_TEMP/cbx/bin/pip" install -q chatterbox-tts faster-whisper "setuptools<81"
           echo "PASDUPE_VOICE_REF=$RUNNER_TEMP/ref.wav" >> "$GITHUB_ENV"
           echo "CLONE_PYTHON=$RUNNER_TEMP/cbx/bin/python" >> "$GITHUB_ENV"

@@ -19,10 +19,24 @@ export const SCOPES = [
 ];
 const PORT = 53682; const REDIRECT = `http://127.0.0.1:${PORT}/oauth2callback`;
 
-const need = (k) => { if (!process.env[k]) throw new Error(`Variable manquante : ${k} (voir README, section Connexion YouTube)`); return process.env[k]; };
+// Values pasted on a phone/tablet often carry invisible spaces or line breaks: strip them.
+const need = (k) => { const v = (process.env[k] ?? '').replace(/\s+/g, ''); if (!v) throw new Error(`Variable manquante : ${k} (voir README, section Connexion YouTube)`); return v; };
+// Shape check that never prints a value: helps diagnose invalid_client / invalid_grant.
+export const credentialShape = () => {
+  const raw = (k) => process.env[k] ?? '';
+  return {
+    clientIdFormatOk: /^\d+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(raw('YT_CLIENT_ID').trim()),
+    clientIdHadSpaces: /\s/.test(raw('YT_CLIENT_ID')),
+    clientSecretLooksLikeGoogle: raw('YT_CLIENT_SECRET').trim().startsWith('GOCSPX-'),
+    clientSecretLength: raw('YT_CLIENT_SECRET').trim().length,
+    clientSecretHadSpaces: /\s/.test(raw('YT_CLIENT_SECRET')),
+    refreshTokenLooksOk: raw('YT_REFRESH_TOKEN').trim().startsWith('1//'),
+    refreshTokenHadSpaces: /\s/.test(raw('YT_REFRESH_TOKEN')),
+  };
+};
 export const oauthClient = () => {
   const c = new google.auth.OAuth2(need('YT_CLIENT_ID'), need('YT_CLIENT_SECRET'), REDIRECT);
-  if (process.env.YT_REFRESH_TOKEN) c.setCredentials({ refresh_token: process.env.YT_REFRESH_TOKEN });
+  if (process.env.YT_REFRESH_TOKEN) c.setCredentials({ refresh_token: need('YT_REFRESH_TOKEN') });
   return c;
 };
 
@@ -102,5 +116,5 @@ export async function analytics() {
 
 if (process.argv[1]?.endsWith('youtube.mjs')) {
   const cmd = process.argv[2];
-  ({ auth, verify, analytics })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); process.exit(1); }) ?? console.log('usage: auth | verify | analytics');
+  ({ auth, verify, analytics })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics');
 }

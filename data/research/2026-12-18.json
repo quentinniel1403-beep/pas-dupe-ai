@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T11:16:52.977Z",
+  "date": "2026-12-18T11:31:22.072Z",
   "candidates": [
     {
       "source": "Cybermalveillance.gouv.fr — actualités",
@@ -18,7 +18,7 @@
   "failed": [
     {
       "source": "Service-Public.fr — actualités",
-      "error": "Status code 404"
+      "error": "Request timed out after 15000ms"
     }
   ],
   "covered": [

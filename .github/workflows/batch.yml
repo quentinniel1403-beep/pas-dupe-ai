@@ -7,6 +7,7 @@ on:
     inputs:
       episodes: { description: 'Épisodes à fabriquer (vide = tous ceux non publiés)', required: false, default: '' }
       replace: { description: 'Anciennes versions à remplacer (laissées en privé, jamais supprimées), séparées par des virgules', required: false, default: '' }
+      from_run: { description: 'Publier les vidéos déjà rendues par ce run (numéro), sans nouveau rendu', required: false, default: '' }
       first_slot: { description: 'Heure du premier créneau si le jour est libre (ISO UTC, optionnel)', required: false, default: '' }
 permissions: { contents: write, actions: read }
 env:
@@ -21,6 +22,7 @@ env:
   RENDER_CONCURRENCY: '4'
 jobs:
   plan:
+    if: inputs.from_run == ''
     runs-on: ubuntu-latest
     outputs: { ids: '${{ steps.p.outputs.ids }}' }
     steps:
@@ -70,7 +72,12 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - uses: actions/download-artifact@v4
-        with: { pattern: 'ep-*', merge-multiple: true, path: . }
+        with:
+          pattern: 'ep-*'
+          merge-multiple: true
+          path: .
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Anciennes versions laissées en privé et déprogrammées (rien n'est supprimé)
         if: inputs.replace != ''
         run: node pipeline/youtube.mjs replace "${{ inputs.replace }}"

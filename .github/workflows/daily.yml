@@ -44,4 +44,4 @@ jobs:
         run: |
           git config user.name "PAS DUPE AI" && git config user.email "actions@users.noreply.github.com"
           git add data/ && git commit -m "PAS DUPE AI: run quotidien $(date -u +%F)" || exit 0
-          git push
+          for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done; exit 1

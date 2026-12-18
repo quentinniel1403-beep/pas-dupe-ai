@@ -29,7 +29,15 @@ Signature : « Pas Dupe : une arnaque décryptée chaque jour. »
    - Hook spoken from frame 0 (scene 1 ≤ 4 s). 105-120 words in total (≈ 35-42 s). Tutoiement, phrases courtes.
    - Scene 6 always ends with « Abonne-toi à Pas Dupe pour ne plus te faire avoir ! ».
    - Staging uses only the vocabulary of the `pas-dupe-cartoon` skill (sets, poses, expressions, inserts, overlays, sfx).
-   - YouTube title ≤ 70 chars with an emoji and `#PasDupe`; 5-7 hashtags; tags.
+   - `youtube` block, written for Shorts reach (see ep001-ep003 for the model), never a false promise:
+     - `title` ≤ 50 chars: a direct warning or question + 1 emoji, the scam's key object in it (« Ne scanne PAS ce QR code sur le parcmètre 😱 »). No hashtag in the title.
+     - `pitch`: 1-2 lines shown under the hook in the feed: the concrete trap + why it works.
+     - `reflexes`: exactly 3 short, verified, actionable tips (taken from the sources).
+     - `question`: a comment question about the viewer's own experience, ending with 👇.
+     - `share`: who to send it to (« Envoie cette vidéo à… »), the most exposed audience.
+     - `hashtags`: 10, first three = `#arnaque`, the topic, `#shorts` (they show above the title); end with `#PasDupe`. No accents issues: lowercase, no spaces.
+     - `tags`: 10-12 search phrases people type (« arnaque faux conseiller », « arnaque 2026 »…), < 450 chars in total.
+   - To refresh titles/descriptions of videos already online: run the GitHub workflow « PAS DUPE mise a jour titres et descriptions » (`update-meta.yml`).
 6. **Produce** : `node pipeline/produce.mjs <id> stills` → look at `episodes/<id>/build/stills/sheet.png` (faces visible, nothing hidden by an insert, subtitles readable, safe zones). Fix, then `node pipeline/produce.mjs <id>` (full video + `qa.json`).
 7. **QA gate** (`pipeline/qa.mjs`) : any blocking check failing ⇒ fix and re-render; never publish around it.
 8. **Publish** : commit + push the episode → GitHub Actions renders and calls `publish.mjs`, which first runs the identity gate

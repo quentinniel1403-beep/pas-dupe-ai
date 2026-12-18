@@ -32,6 +32,8 @@ export const credentialShape = () => {
     clientSecretHadSpaces: /\s/.test(raw('YT_CLIENT_SECRET')),
     refreshTokenLooksOk: raw('YT_REFRESH_TOKEN').trim().startsWith('1//'),
     refreshTokenHadSpaces: /\s/.test(raw('YT_REFRESH_TOKEN')),
+    refreshTokenLength: raw('YT_REFRESH_TOKEN').trim().length,
+    refreshTokenKind: ((t) => t.startsWith('1//') ? 'refresh token' : t.startsWith('ya29.') ? 'ACCESS token (mauvais : prendre le Refresh token)' : t.startsWith('4/') ? 'CODE d\'autorisation (mauvais : prendre le Refresh token)' : t.startsWith('eyJ') ? 'ID token (mauvais)' : /^["{]/.test(t) ? 'texte JSON copié (mauvais)' : 'inconnu')(raw('YT_REFRESH_TOKEN').trim().replace(/^"refresh_token":\s*/, '')),
   };
 };
 export const oauthClient = () => {

@@ -73,6 +73,29 @@ export async function verify({ quiet = false } = {}) {
   return channel;
 }
 
+// Refresh title/description/tags of videos already published (only ones listed in data/publications.json,
+// so it can never touch another video), after the identity gate. Usage: node pipeline/youtube.mjs update [episodeId|all]
+export async function updateMeta(which = process.argv[3] || 'all') {
+  const { metadata } = await import('./metadata.mjs');
+  const channel = await verify({ quiet: true });
+  const yt = google.youtube({ version: 'v3', auth: oauthClient() });
+  const pubs = (readJSON(path.join(ROOT, 'data', 'publications.json')) ?? []).filter((p) => which === 'all' || p.id === which);
+  if (!pubs.length) throw new Error(`Aucune publication trouvée pour « ${which} ».`);
+  for (const p of pubs) {
+    if (p.channelId !== channel.id) { log('ignoré (autre chaîne) :', p.videoId); continue; }
+    const cur = (await yt.videos.list({ part: ['snippet'], id: [p.videoId] })).data.items?.[0];
+    if (!cur) { log('vidéo introuvable :', p.videoId); continue; }
+    let engine = 'edge';
+    try { engine = readJSON(path.join(ROOT, 'episodes', p.id, 'build', 'timeline.json'))?.voiceEngine ?? engine; } catch {}
+    const m = metadata(p.id, engine);
+    await yt.videos.update({ part: ['snippet'], requestBody: { id: p.videoId, snippet: { title: m.title, description: m.description, tags: m.tags, categoryId: cur.snippet.categoryId, defaultLanguage: 'fr', defaultAudioLanguage: 'fr' } } });
+    const after = (await yt.videos.list({ part: ['snippet'], id: [p.videoId] })).data.items?.[0]?.snippet;
+    if (after?.title !== m.title) throw new Error(`Mise à jour non confirmée pour ${p.videoId}`);
+    log('Métadonnées mises à jour (confirmé par l\'API) :', p.url, '→', after.title);
+    appendHistory({ type: 'metadata-update', id: p.id, videoId: p.videoId });
+  }
+}
+
 export async function upload({ file, srt, title, description, tags, privacy = 'private', publishAt }) {
   const channel = await verify({ quiet: true });
   const yt = google.youtube({ version: 'v3', auth: oauthClient() });
@@ -118,5 +141,5 @@ export async function analytics() {
 
 if (process.argv[1]?.endsWith('youtube.mjs')) {
   const cmd = process.argv[2];
-  ({ auth, verify, analytics })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics');
+  ({ auth, verify, analytics, update: updateMeta })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics | update [episodeId|all]');
 }

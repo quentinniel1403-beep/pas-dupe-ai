@@ -390,23 +390,30 @@
     }
   ],
   "youtube": {
-    "title": "Cette alerte VIRUS est une arnaque ⚠️ #PasDupe",
+    "title": "Cette alerte VIRUS est un piège ⚠️ N'appelle pas !",
     "hashtags": [
       "#arnaque",
-      "#fauxsupport",
       "#virus",
-      "#cybersécurité",
+      "#shorts",
+      "#fauxsupport",
       "#ordinateur",
-      "#PasDupe",
-      "#shorts"
+      "#escroquerie",
+      "#arnaqueinternet",
+      "#cybersécurité",
+      "#prévention",
+      "#PasDupe"
     ],
     "tags": [
       "faux support technique",
       "fausse alerte virus",
+      "arnaque support Microsoft",
+      "écran bloqué virus",
       "arnaque ordinateur",
       "prise de contrôle à distance",
+      "escroquerie informatique",
       "cybersécurité",
-      "prévention arnaque",
+      "comment éviter les arnaques",
+      "arnaque 2026",
       "Pas Dupe"
     ],
     "sources": [
@@ -422,6 +429,14 @@
         "name": "Cybermalveillance.gouv.fr — Mémo faux support technique",
         "url": "https://www.cybermalveillance.gouv.fr/medias/2019/02/memo-faux-support-technique.pdf"
       }
-    ]
+    ],
+    "pitch": "Écran bloqué, sirène, « appelez le support Microsoft »… C'est une fausse alerte : une simple page web qui veut te faire appeler un escroc et lui donner le contrôle de ton ordinateur.",
+    "reflexes": [
+      "Un vrai message d'erreur ne te demande JAMAIS d'appeler un numéro.",
+      "N'appelle pas : ferme le navigateur ou redémarre l'ordinateur.",
+      "N'installe jamais un logiciel à la demande d'un inconnu et ne paye rien."
+    ],
+    "question": "Tu as déjà vu ce genre d'alerte sur ton écran ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à la personne qui t'appelle quand son ordi « bugue » 💻"
   }
 }

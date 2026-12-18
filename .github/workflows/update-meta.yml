@@ -1,0 +1,24 @@
+name: PAS DUPE mise a jour titres et descriptions
+# Remet à jour titre, description et tags des vidéos déjà publiées (liste data/publications.json),
+# après vérification du compte et de la chaîne. Ne publie et ne supprime rien.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: "ID de l'épisode (ou all)", default: all }
+permissions: { contents: read }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      EXPECTED_GOOGLE_EMAIL: ${{ secrets.EXPECTED_GOOGLE_EMAIL }}
+      EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: node pipeline/youtube.mjs update "${{ inputs.episode }}"

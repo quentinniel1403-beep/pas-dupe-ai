@@ -3,6 +3,8 @@ import { tts } from './tts.mjs';
 import { timeline } from './timeline.mjs';
 import { stills, video } from './render.mjs';
 import { qa } from './qa.mjs';
+import { thumbnail } from './thumbnail.mjs';
+import fs from 'node:fs';
 import { ROOT, log, appendHistory } from './lib.mjs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -14,6 +16,10 @@ export async function produce(id, { mode = 'video' } = {}) {
   if (mode === 'stills') return stills(id);
   const file = await video(id);
   const report = qa(id, file);
+  // Miniature: generated once (an existing episodes/<id>/thumbnail.jpg, maybe hand-picked, is kept).
+  if (!fs.existsSync(path.join(ROOT, 'episodes', id, 'thumbnail.jpg'))) {
+    try { await thumbnail(id); } catch (e) { log('miniature non générée :', e.message); appendHistory({ type: 'warning', step: 'thumbnail', id, error: String(e) }); }
+  }
   appendHistory({ type: 'produced', id, file: path.relative(ROOT, file), voice: engine, duration: tl.duration, qa: report.ok });
   return { file, report };
 }

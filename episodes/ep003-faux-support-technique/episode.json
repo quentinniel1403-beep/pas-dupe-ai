@@ -437,6 +437,15 @@
       "N'installe jamais un logiciel à la demande d'un inconnu et ne paye rien."
     ],
     "question": "Tu as déjà vu ce genre d'alerte sur ton écran ? Dis-le en commentaire 👇",
-    "share": "Envoie cette vidéo à la personne qui t'appelle quand son ordi « bugue » 💻"
+    "share": "Envoie cette vidéo à la personne qui t'appelle quand son ordi « bugue » 💻",
+    "thumbnail": {
+      "scene": "2-presentation",
+      "at": 0.65,
+      "lines": [
+        "N'APPELLE",
+        "SURTOUT PAS !"
+      ],
+      "stamp": "FAUX VIRUS"
+    }
   }
 }

@@ -37,6 +37,7 @@ Signature : « Pas Dupe : une arnaque décryptée chaque jour. »
      - `share`: who to send it to (« Envoie cette vidéo à… »), the most exposed audience.
      - `hashtags`: 10, first three = `#arnaque`, the topic, `#shorts` (they show above the title); end with `#PasDupe`. No accents issues: lowercase, no spaces.
      - `tags`: 10-12 search phrases people type (« arnaque faux conseiller », « arnaque 2026 »…), < 450 chars in total.
+     - `thumbnail` (miniature): `{ scene, at, lines: [2 short shouted lines, last one in yellow], stamp }` e.g. `{"scene":"3-piege","at":0.46,"lines":["NE SCANNE","PAS ÇA !"],"stamp":"QR CODE PIÉGÉ"}`. Pick the moment where le Filou or Léo's reaction is visible: `node pipeline/thumbnail.mjs <id> <frame> <frame> ...` renders candidates in build/, look at them, set `at`, then `node pipeline/thumbnail.mjs <id>` writes `episodes/<id>/thumbnail.jpg` (commit it). If missing, the daily run generates it automatically.
    - To refresh titles/descriptions of videos already online: run the GitHub workflow « PAS DUPE mise a jour titres et descriptions » (`update-meta.yml`).
 6. **Produce** : `node pipeline/produce.mjs <id> stills` → look at `episodes/<id>/build/stills/sheet.png` (faces visible, nothing hidden by an insert, subtitles readable, safe zones). Fix, then `node pipeline/produce.mjs <id>` (full video + `qa.json`).
 7. **QA gate** (`pipeline/qa.mjs`) : any blocking check failing ⇒ fix and re-render; never publish around it.

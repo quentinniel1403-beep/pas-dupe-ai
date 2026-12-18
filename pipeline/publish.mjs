@@ -20,7 +20,7 @@ export async function publish(id) {
   if (tl.voiceEngine === 'espeak-provisional' && process.env.ALLOW_DRAFT_VOICE !== '1') throw new Error('Voix provisoire espeak : publication refusée (installe Piper ou ElevenLabs).');
   const mode = process.env.PUBLISH_MODE || 'private'; // private | scheduled | public
   const meta = metadata(id, tl.voiceEngine);
-  const res = await upload({ file: path.join(ROOT, 'out', `${id}.mp4`), srt: path.join(ROOT, 'out', `${id}.srt`), ...meta,
+  const res = await upload({ file: path.join(ROOT, 'out', `${id}.mp4`), srt: path.join(ROOT, 'out', `${id}.srt`), thumb: path.join(ROOT, 'episodes', id, 'thumbnail.jpg'), ...meta,
     privacy: mode === 'public' ? 'public' : 'private', publishAt: mode === 'scheduled' ? nextSlot() : undefined });
   const entry = { id, topic: loadEpisode(id).topic, title: meta.title, videoId: res.id, url: res.url, channelId: res.channelId, privacy: res.privacy, publishAt: res.publishAt, date: new Date().toISOString().slice(0, 10) };
   writeJSON(pubsPath, [...publications(), entry]);

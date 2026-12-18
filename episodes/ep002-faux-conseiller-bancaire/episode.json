@@ -434,6 +434,15 @@
       "Rappelle toi-même ta banque avec le numéro au dos de ta carte ou dans ton appli."
     ],
     "question": "On t'a déjà fait le coup du faux conseiller ? Raconte en commentaire 👇",
-    "share": "Partage à tes parents et grands-parents : ce sont les premières cibles 👵👴"
+    "share": "Partage à tes parents et grands-parents : ce sont les premières cibles 👵👴",
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.24,
+      "lines": [
+        "NE DONNE",
+        "PAS CE CODE !"
+      ],
+      "stamp": "FAUX CONSEILLER"
+    }
   }
 }

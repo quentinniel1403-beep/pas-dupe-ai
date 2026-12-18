@@ -92,11 +92,19 @@ export async function updateMeta(which = process.argv[3] || 'all') {
     const after = (await yt.videos.list({ part: ['snippet'], id: [p.videoId] })).data.items?.[0]?.snippet;
     if (after?.title !== m.title) throw new Error(`Mise à jour non confirmée pour ${p.videoId}`);
     log('Métadonnées mises à jour (confirmé par l\'API) :', p.url, '→', after.title);
+    await setThumbnail(yt, p.videoId, path.join(ROOT, 'episodes', p.id, 'thumbnail.jpg'));
     appendHistory({ type: 'metadata-update', id: p.id, videoId: p.videoId });
   }
 }
 
-export async function upload({ file, srt, title, description, tags, privacy = 'private', publishAt }) {
+// Custom thumbnail (miniature). Needs a phone-verified channel; never blocks a publication.
+export async function setThumbnail(yt, videoId, thumb) {
+  if (!thumb || !fs.existsSync(thumb)) return false;
+  try { await yt.thumbnails.set({ videoId, media: { mimeType: 'image/jpeg', body: fs.createReadStream(thumb) } }); log('Miniature envoyée :', videoId); return true; }
+  catch (e) { log('Miniature refusée par YouTube :', e.message); appendHistory({ type: 'warning', step: 'thumbnail', videoId, error: e.message }); return false; }
+}
+
+export async function upload({ file, srt, thumb, title, description, tags, privacy = 'private', publishAt }) {
   const channel = await verify({ quiet: true });
   const yt = google.youtube({ version: 'v3', auth: oauthClient() });
   const status = { privacyStatus: publishAt ? 'private' : privacy, selfDeclaredMadeForKids: false, embeddable: true, license: 'youtube' };
@@ -111,6 +119,7 @@ export async function upload({ file, srt, title, description, tags, privacy = 'p
     try { await yt.captions.insert({ part: ['snippet'], requestBody: { snippet: { videoId: id, language: 'fr', name: 'Français', isDraft: false } }, media: { body: fs.createReadStream(srt) } }); }
     catch (e) { appendHistory({ type: 'warning', step: 'captions', videoId: id, error: e.message }); }
   }
+  await setThumbnail(yt, id, thumb);
   // Re-read what YouTube actually stored: a publication is only logged once confirmed by the API.
   const check = (await yt.videos.list({ part: ['status', 'snippet'], id: [id] })).data.items?.[0];
   if (!check || check.snippet.channelId !== channel.id) throw new Error(`Vérification post-upload échouée pour ${id}`);

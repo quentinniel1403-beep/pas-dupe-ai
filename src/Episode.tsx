@@ -24,7 +24,8 @@ const Cam: React.FC<{ cam: any; u: number; f: number }> = ({ cam, u, f }) => {
   return null;
 };
 
-export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths, no3d }: any) => {
+export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths, no3d, clean, dpr }: any) => {
+  // clean = thumbnail mode: no subtitles / overlays / cut flash, full-resolution 3D.
   const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
   const scene = timeline.scenes.find((s: any) => frame >= s.startFrame && frame < s.endFrame) ?? timeline.scenes[timeline.scenes.length - 1];
@@ -34,12 +35,12 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths, no3d }: any)
   for (const k of scene.screenAt ?? []) if (u >= k.t) screen = k.screen;
   const seg = (o: any) => { const a = Math.round((o?.from ?? 0) * len), b = Math.round((o?.to ?? 1) * len); return { on: sf >= a && sf < b, f: sf - a, len: b - a }; };
   const ins = scene.insert ? seg(scene.insert) : null; const ov = scene.overlay ? seg(scene.overlay) : null;
-  const cutFlash = scene.startFrame > 0 ? clamp(1 - sf / 5) : 0;
+  const cutFlash = !clean && scene.startFrame > 0 ? clamp(1 - sf / 5) : 0;
   const set = scene.set;
   return (
     <AbsoluteFill style={{ background: SKY[set] }}>
       <Fonts />
-      {!no3d && <ThreeCanvas width={width} height={height} shadows camera={{ fov: 38, near: 0.1, far: 80 }} gl={{ antialias: false }} dpr={DPR}>
+      {!no3d && <ThreeCanvas width={width} height={height} shadows camera={{ fov: 38, near: 0.1, far: 80 }} gl={{ antialias: !!clean }} dpr={dpr ?? DPR}>
         <color attach="background" args={[SKY[set]]} />
         {set === 'street' && <fog attach="fog" args={['#BFE6FF', 9, 26]} />}
         <Cam cam={scene.camera} u={u} f={frame} />
@@ -57,13 +58,13 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths, no3d }: any)
       {/* vignette + grade */}
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(14,26,43,.45) 100%)' }} />
       {set === 'lair' && <AbsoluteFill style={{ background: 'rgba(107,63,160,.12)' }} />}
-      <Logo />
-      {ov?.on && scene.overlay.type === 'hook' && <Hook text={scene.overlay.text} f={ov.f} len={ov.len} />}
-      {ov?.on && scene.overlay.type === 'warn' && <Warn text={scene.overlay.text} f={ov.f} len={ov.len} />}
-      {ov?.on && scene.overlay.type === 'tips' && <Tips items={scene.overlay.items} f={ov.f} len={ov.len} />}
-      {ov?.on && scene.overlay.type === 'subscribe' && <Subscribe f={ov.f} fps={fps} />}
-      {ins?.on && <Insert type={scene.insert.type} f={ins.f} len={ins.len} fps={fps} side={scene.insert.side} />}
-      <Subtitles words={timeline.words} t={t} />
+      {!clean && <Logo />}
+      {!clean && ov?.on && scene.overlay.type === 'hook' && <Hook text={scene.overlay.text} f={ov.f} len={ov.len} />}
+      {!clean && ov?.on && scene.overlay.type === 'warn' && <Warn text={scene.overlay.text} f={ov.f} len={ov.len} />}
+      {!clean && ov?.on && scene.overlay.type === 'tips' && <Tips items={scene.overlay.items} f={ov.f} len={ov.len} />}
+      {!clean && ov?.on && scene.overlay.type === 'subscribe' && <Subscribe f={ov.f} fps={fps} />}
+      {!clean && ins?.on && <Insert type={scene.insert.type} f={ins.f} len={ins.len} fps={fps} side={scene.insert.side} />}
+      {!clean && <Subtitles words={timeline.words} t={t} />}
       {cutFlash > 0 && <AbsoluteFill style={{ background: '#fff', opacity: cutFlash * 0.55 }} />}
     </AbsoluteFill>
   );

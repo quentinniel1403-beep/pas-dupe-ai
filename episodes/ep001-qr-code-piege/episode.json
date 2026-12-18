@@ -489,6 +489,15 @@
       "Paye plutôt via l'appli ou le site officiel de ta ville."
     ],
     "question": "Tu scannes les QR codes sans réfléchir ? Avoue en commentaire 👇",
-    "share": "Envoie cette vidéo à quelqu'un qui paye son parking avec son téléphone 📲"
+    "share": "Envoie cette vidéo à quelqu'un qui paye son parking avec son téléphone 📲",
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.46,
+      "lines": [
+        "NE SCANNE",
+        "PAS ÇA !"
+      ],
+      "stamp": "QR CODE PIÉGÉ"
+    }
   }
 }

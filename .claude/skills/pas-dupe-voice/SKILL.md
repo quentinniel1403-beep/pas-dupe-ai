@@ -1,12 +1,27 @@
 ---
 name: pas-dupe-voice
-description: PAS DUPE natural French voice-over — free, local neural TTS (Kokoro, Apache-2.0) with a fixed cast (narrator, Le Filou, Léo), loudness and mouth-sync ready output. Use to voice an episode, change or audition voices, fix pronunciation, or install the voice engine on a new machine. ElevenLabs is optional (only with a user-provided key).
+description: PAS DUPE natural, human-sounding French voice-over — free neural voices with no API key (Microsoft neural voices via edge-tts, default; Kokoro local fallback) with a fixed cast (narrator, Le Filou, Léo), loudness and mouth-sync ready output. Use to voice an episode, change or audition voices, fix pronunciation, or install the voice engine on a new machine. ElevenLabs is optional (only with a user-provided key).
 ---
 
 # PAS DUPE — voix off française naturelle (gratuite)
 
-Engine order in `pipeline/tts.mjs`: **ElevenLabs** (only if `ELEVENLABS_API_KEY` is set) → **Kokoro** (default, free, local)
-→ Piper → espeak-ng (draft only, never published: `publish.mjs` refuses it).
+Engine order in `pipeline/tts.mjs`: **ElevenLabs** (only if `ELEVENLABS_API_KEY` is set) → **edge** (default: human-sounding
+Microsoft neural voices, free, no key, `pip install edge-tts`, needs network to speech.platform.bing.com) → **Kokoro** (local,
+automatic fallback if edge fails) → Piper → espeak-ng (draft only, never published: `publish.mjs` refuses it).
+Force an engine with `TTS_ENGINE=edge|kokoro|piper`.
+
+## Edge cast (default) — `config/voices.json`
+| Speaker | Voice | Rate | Pitch |
+|---|---|---|---|
+| narrator | `fr-FR-VivienneMultilingualNeural` | +25 % | 0 |
+| villain (le Filou) | `fr-FR-HenriNeural` | +5 % | -12 Hz |
+| hero (Léo) | `fr-FR-RemyMultilingualNeural` | +20 % | 0 |
+Word timings come from the service (`WordBoundary`), so subtitles and lip sync are exact. The ~0.7 s silence the service
+adds after each line is trimmed. Keep episodes ≤ 45 s: if too long, raise the narrator rate in `config/voices.json`.
+Caveat: edge-tts uses Microsoft's free read-aloud service unofficially; it can change or stop. The Kokoro fallback keeps
+the pipeline running if it does. Behind a proxy, set `SSL_CERT_FILE` to the proxy CA bundle.
+
+## Kokoro (fallback)
 
 ## Install (once per machine; no API key, no account)
 ```bash

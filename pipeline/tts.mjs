@@ -1,5 +1,7 @@
-// Voice generation. ElevenLabs (with character timestamps) when ELEVENLABS_API_KEY is set,
-// otherwise a local espeak-ng PROVISIONAL voice (drafts only — never published, see qa.mjs).
+// Voice generation, best available engine first:
+// ElevenLabs (if ELEVENLABS_API_KEY) > edge (free natural neural voices, config/voices.json)
+// > Kokoro (local, open source) > Piper > espeak-ng PROVISIONAL (drafts only, never published).
+// Force one with TTS_ENGINE=edge|kokoro|piper. If edge fails (service down), falls back to Kokoro.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -54,13 +56,24 @@ export async function tts(id) {
   const dir = path.join(buildDir(id), 'voice'); fs.mkdirSync(dir, { recursive: true });
   const kokoro = fs.existsSync(path.join(process.env.KOKORO_DIR || '/opt/kokoro', 'models', 'kokoro-v1.0.onnx'));
   const piper = process.env.PIPER_BIN && process.env.PIPER_MODEL && fs.existsSync(process.env.PIPER_MODEL);
-  const engine = process.env.ELEVENLABS_API_KEY ? 'elevenlabs' : kokoro ? 'kokoro' : piper ? 'piper' : 'espeak-provisional';
-  log(`TTS ${id} via ${engine}`);
+  const edgeOk = (() => { try { execFileSync('python3', ['-c', 'import edge_tts'], { stdio: 'ignore' }); return true; } catch { return false; } })();
+  let engine = process.env.TTS_ENGINE || (process.env.ELEVENLABS_API_KEY ? 'elevenlabs' : edgeOk ? 'edge' : kokoro ? 'kokoro' : piper ? 'piper' : 'espeak-provisional');
   const out = [];
+  const pyDir = path.dirname(new URL(import.meta.url).pathname);
+  if (engine === 'edge') {
+    const jobs = ep.scenes.flatMap((sc) => sc.lines.map((line, i) => ({ text: line.text, speaker: line.speaker, out: path.join(dir, `${sc.id}-${i}.edge.mp3`) })));
+    try {
+      execFileSync('python3', [path.join(pyDir, 'tts_edge.py')], { input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit'], timeout: 300000 });
+    } catch (e) {
+      log(`edge voice failed (${e.message.split('\n')[0]}), falling back`);
+      engine = kokoro ? 'kokoro' : piper ? 'piper' : 'espeak-provisional';
+    }
+  }
+  log(`TTS ${id} via ${engine}`);
   if (engine === 'kokoro') {
     // One Python process for the whole episode (model loads once).
     const jobs = ep.scenes.flatMap((sc) => sc.lines.map((line, i) => ({ text: line.text, speaker: line.speaker, out: path.join(dir, `${sc.id}-${i}.raw.wav`) })));
-    execFileSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), 'tts_kokoro.py')], { input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit'] });
+    execFileSync('python3', [path.join(pyDir, 'tts_kokoro.py')], { input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit'] });
   }
   for (const sc of ep.scenes) {
     for (const [i, line] of sc.lines.entries()) {
@@ -69,6 +82,17 @@ export async function tts(id) {
       if (engine === 'elevenlabs') {
         words = await eleven(line.text, line.speaker, `${base}.mp3`);
         sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.mp3`, '-ar', '48000', '-ac', '1', wav]);
+      } else if (engine === 'edge') {
+        // 120 ms lead-in so the first word never starts on frame 0; shift word timings by the same amount.
+        sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.edge.mp3`, '-af', 'adelay=120,highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,loudnorm=I=-16', '-ar', '48000', '-ac', '1', wav]);
+        words = JSON.parse(fs.readFileSync(`${base}.edge.mp3.words.json`, 'utf8')).map((w) => ({ w: w.w, start: w.start + 0.12, end: w.end + 0.12 }));
+        if (!words.length) words = undefined;
+        else { // the service pads ~0.7 s of silence at the end: cut it, keep a short natural tail
+          const cut = words.at(-1).end + 0.2;
+          sh('ffmpeg', ['-y', '-v', 'error', '-i', wav, '-t', cut.toFixed(3), '-af', `afade=t=out:st=${(cut - 0.08).toFixed(3)}:d=0.08`, `${base}.trim.wav`]);
+          fs.renameSync(`${base}.trim.wav`, wav);
+        }
+        fs.rmSync(`${base}.edge.mp3`); fs.rmSync(`${base}.edge.mp3.words.json`);
       } else if (engine === 'kokoro') {
         const villain = line.speaker === 'villain';
         sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.raw.wav`, '-af', (villain ? 'asetrate=24000*0.9,aresample=24000,atempo=1.11,' : '') + 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,loudnorm=I=-16', '-ar', '48000', '-ac', '1', wav]);

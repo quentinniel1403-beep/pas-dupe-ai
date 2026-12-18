@@ -1,0 +1,8 @@
+{
+  "_doc": "Casting des voix neuronales (moteur 'edge'). Change ici la voix d'un personnage : voice = nom de voix fr-FR, rate = vitesse, pitch = hauteur.",
+  "edge": {
+    "narrator": { "voice": "fr-FR-VivienneMultilingualNeural", "rate": "+25%", "pitch": "+0Hz" },
+    "villain": { "voice": "fr-FR-HenriNeural", "rate": "+5%", "pitch": "-12Hz" },
+    "hero": { "voice": "fr-FR-RemyMultilingualNeural", "rate": "+20%", "pitch": "+0Hz" }
+  }
+}

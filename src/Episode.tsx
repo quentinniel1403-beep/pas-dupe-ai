@@ -7,6 +7,7 @@ import { Street, Home, Lair, Office } from './sets';
 import { charState, ease, lerp3, clamp } from './anim';
 import { Fonts, Logo, Hook, Warn, Tips, Subscribe, Insert, Subtitles } from './overlays';
 
+const DPR = 0.62; // 3D drawn at ~670x1190 then upscaled; 2D overlays stay full-res (software GL is the bottleneck)
 export type EpisodeProps = { timeline: any; mouths: Record<string, number[]> };
 
 const SKY: Record<string, string> = { street: '#8FD3FF', home: '#F6E7C8', lair: '#1A1228', office: '#E6EEF7' };
@@ -23,7 +24,7 @@ const Cam: React.FC<{ cam: any; u: number; f: number }> = ({ cam, u, f }) => {
   return null;
 };
 
-export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths }) => {
+export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths, no3d }: any) => {
   const frame = useCurrentFrame(); const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
   const scene = timeline.scenes.find((s: any) => frame >= s.startFrame && frame < s.endFrame) ?? timeline.scenes[timeline.scenes.length - 1];
@@ -38,7 +39,7 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths }) => {
   return (
     <AbsoluteFill style={{ background: SKY[set] }}>
       <Fonts />
-      <ThreeCanvas width={width} height={height} shadows camera={{ fov: 38, near: 0.1, far: 80 }} gl={{ antialias: true }}>
+      {!no3d && <ThreeCanvas width={width} height={height} shadows camera={{ fov: 38, near: 0.1, far: 80 }} gl={{ antialias: false }} dpr={DPR}>
         <color attach="background" args={[SKY[set]]} />
         {set === 'street' && <fog attach="fog" args={['#BFE6FF', 9, 26]} />}
         <Cam cam={scene.camera} u={u} f={frame} />
@@ -52,7 +53,7 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths }) => {
         {set === 'office' && <Office screen={screen} f={frame} />}
         {scene.hero && <Character kind="leo" st={charState(scene.hero, u, secs, frame)} f={frame} mouth={mouthAt('hero')} blinkSeed={0} />}
         {scene.villain && <Character kind="filou" st={charState(scene.villain, u, secs, frame)} f={frame} mouth={mouthAt('villain')} blinkSeed={1.7} headset={set === 'lair'} />}
-      </ThreeCanvas>
+      </ThreeCanvas>}
       {/* vignette + grade */}
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(14,26,43,.45) 100%)' }} />
       {set === 'lair' && <AbsoluteFill style={{ background: 'rgba(107,63,160,.12)' }} />}

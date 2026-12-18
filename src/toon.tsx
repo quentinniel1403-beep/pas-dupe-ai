@@ -36,7 +36,7 @@ export const T: React.FC<TP> = ({ geo, color, emissive, ink = 0.025, position, r
 // Geometry cache
 const g = new Map<string, THREE.BufferGeometry>();
 const geo = <G extends THREE.BufferGeometry>(k: string, make: () => G): G => { if (!g.has(k)) g.set(k, make()); return g.get(k) as G; };
-export const sphere = (r: number, ...a: number[]) => geo(`s${r}${a}`, () => new THREE.SphereGeometry(r, 32, 24, ...a));
+export const sphere = (r: number, ...a: number[]) => geo(`s${r}${a}`, () => new THREE.SphereGeometry(r, 22, 16, ...a));
 export const box = (x: number, y: number, z: number) => geo(`b${x}${y}${z}`, () => new THREE.BoxGeometry(x, y, z));
 export const rbox = (x: number, y: number, z: number, r = 0.04) => geo(`rb${x}${y}${z}${r}`, () => {
   const s = new THREE.Shape(); const w = x / 2 - r, h = y / 2 - r;

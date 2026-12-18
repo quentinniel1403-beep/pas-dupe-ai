@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18T15:12:22.943Z",
+  "date": "2026-12-18T17:02:58.459Z",
   "candidates": [
     {
       "source": "Cybermalveillance.gouv.fr — actualités",
@@ -24,16 +24,16 @@
   "covered": [
     "Quishing : faux QR code collé sur un parcmètre",
     "Faux conseiller bancaire qui réclame un code reçu par SMS",
-    "Fausse alerte virus et faux support technique"
+    "Fausse alerte virus et faux support technique",
+    "Faux SMS de livraison de colis (smishing)",
+    "Faux SMS d'amende impayée (usurpation de l'ANTAI)",
+    "Arnaque « Coucou maman » : faux enfant sur un nouveau numéro",
+    "Faux site de vente en ligne pendant les achats de Noël",
+    "Faux acheteur sur un site de petites annonces (faux lien de paiement)"
   ],
   "evergreenBacklog": [
-    "arnaque au compte CPF",
-    "arnaque à la fausse location de vacances",
     "sextorsion par e-mail",
-    "arnaque au faux investissement crypto",
     "piratage de compte WhatsApp par code",
-    "arnaque au faux colis Leboncoin (faux paiement sécurisé)",
-    "arnaque au faux recrutement / missions rémunérées",
     "rançongiciel et sauvegardes"
   ]
 }

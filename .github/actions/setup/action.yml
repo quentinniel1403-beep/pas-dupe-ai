@@ -9,7 +9,7 @@ runs:
     - shell: bash
       run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
     - shell: bash
-      run: pip install -q numpy scipy edge-tts && npm ci  # edge-tts = voix humaines neuronales gratuites, sans clé
+      run: pip install -q numpy scipy edge-tts pillow && npm ci  # edge-tts = voix humaines neuronales gratuites, sans clé
     - name: Cache voix Kokoro
       uses: actions/cache@v4
       with: { path: .kokoro/models, key: kokoro-v1.0 }

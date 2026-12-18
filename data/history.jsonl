@@ -2,3 +2,4 @@
 {"ts":"2026-12-18T09:59:39.656Z","type":"produced","id":"ep001-qr-code-piege","file":"out/ep001-qr-code-piege.mp4","voice":"kokoro","duration":38.065625,"qa":true}
 {"ts":"2026-12-18T10:17:10.903Z","type":"produced","id":"ep002-faux-conseiller-bancaire","file":"out/ep002-faux-conseiller-bancaire.mp4","voice":"kokoro","duration":40.820874999999994,"qa":true}
 {"ts":"2026-12-18T10:35:40.867Z","type":"produced","id":"ep003-faux-support-technique","file":"out/ep003-faux-support-technique.mp4","voice":"kokoro","duration":42.20724899999999,"qa":true}
+{"ts":"2026-12-18T11:16:52.977Z","type":"warning","step":"research","failed":[{"source":"Service-Public.fr — actualités","error":"Status code 404"}]}

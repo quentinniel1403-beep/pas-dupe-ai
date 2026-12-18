@@ -52,10 +52,16 @@ async function eleven(text, speaker, outMp3) {
 export async function tts(id) {
   const ep = loadEpisode(id);
   const dir = path.join(buildDir(id), 'voice'); fs.mkdirSync(dir, { recursive: true });
+  const kokoro = fs.existsSync(path.join(process.env.KOKORO_DIR || '/opt/kokoro', 'models', 'kokoro-v1.0.onnx'));
   const piper = process.env.PIPER_BIN && process.env.PIPER_MODEL && fs.existsSync(process.env.PIPER_MODEL);
-  const engine = process.env.ELEVENLABS_API_KEY ? 'elevenlabs' : piper ? 'piper' : 'espeak-provisional';
+  const engine = process.env.ELEVENLABS_API_KEY ? 'elevenlabs' : kokoro ? 'kokoro' : piper ? 'piper' : 'espeak-provisional';
   log(`TTS ${id} via ${engine}`);
   const out = [];
+  if (engine === 'kokoro') {
+    // One Python process for the whole episode (model loads once).
+    const jobs = ep.scenes.flatMap((sc) => sc.lines.map((line, i) => ({ text: line.text, speaker: line.speaker, out: path.join(dir, `${sc.id}-${i}.raw.wav`) })));
+    execFileSync('python3', [path.join(path.dirname(new URL(import.meta.url).pathname), 'tts_kokoro.py')], { input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit'] });
+  }
   for (const sc of ep.scenes) {
     for (const [i, line] of sc.lines.entries()) {
       const base = path.join(dir, `${sc.id}-${i}`); const wav = `${base}.wav`;
@@ -63,6 +69,10 @@ export async function tts(id) {
       if (engine === 'elevenlabs') {
         words = await eleven(line.text, line.speaker, `${base}.mp3`);
         sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.mp3`, '-ar', '48000', '-ac', '1', wav]);
+      } else if (engine === 'kokoro') {
+        const villain = line.speaker === 'villain';
+        sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.raw.wav`, '-af', (villain ? 'asetrate=24000*0.9,aresample=24000,atempo=1.11,' : '') + 'highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,loudnorm=I=-16', '-ar', '48000', '-ac', '1', wav]);
+        fs.rmSync(`${base}.raw.wav`);
       } else if (engine === 'piper') {
         // Free, open-source neural French voice. Villain = slower + lower pitch for contrast.
         const villain = line.speaker === 'villain';

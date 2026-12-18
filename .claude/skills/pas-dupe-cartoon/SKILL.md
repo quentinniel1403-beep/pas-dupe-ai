@@ -11,7 +11,7 @@ with PAS DUPE overrides: **30-45 s**, **subtitles burned in** (word-synced), Fre
 
 ## Pipeline
 `node pipeline/produce.mjs <id> stills` (contact sheet, one still per scene) → fix → `node pipeline/produce.mjs <id>`
-1. `tts.mjs` voice per line (ElevenLabs if key, else Piper, else espeak draft) + word timings.
+1. `tts.mjs` voice per line (skill `pas-dupe-voice`: Kokoro by default, free; ElevenLabs if key) + word timings.
 2. `timeline.mjs` locks picture timing to the voice (scene = its lines + breathing room).
 3. `audio.py` original music (A minor → C major at the protection scene, resolves at the end), SFX, ducking, -16 LUFS, mouth envelopes.
 4. `render.mjs` Remotion render + mux → `out/<id>.mp4` + `out/<id>.srt`. 5. `qa.mjs`.

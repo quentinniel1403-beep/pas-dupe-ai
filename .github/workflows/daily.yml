@@ -19,8 +19,7 @@ jobs:
       EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}   # optionnel ; vide = voix Piper gratuite
       PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'private' }}      # private | scheduled | public
-      PIPER_BIN: ${{ github.workspace }}/.piper/piper/piper
-      PIPER_MODEL: ${{ github.workspace }}/.piper/fr_FR-siwis-medium.onnx
+      KOKORO_DIR: ${{ github.workspace }}/.kokoro
       RENDER_CONCURRENCY: '4'
     steps:
       - uses: actions/checkout@v4
@@ -29,12 +28,16 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
       - run: pip install numpy scipy
       - run: npm ci
-      - name: Voix française gratuite (Piper, open source)
+      - name: Cache voix Kokoro
+        uses: actions/cache@v4
+        with: { path: .kokoro/models, key: kokoro-v1.0 }
+      - name: Voix française naturelle gratuite (Kokoro, open source, skill pas-dupe-voice)
         run: |
-          mkdir -p .piper && cd .piper
-          curl -sSL https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz | tar xz
-          curl -sSLO https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx
-          curl -sSLO https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json
+          pip install kokoro-onnx soundfile
+          mkdir -p .kokoro/models && cd .kokoro/models
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -f $f ] || curl -sSfLO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+          echo "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro-v1.0.onnx" | sha256sum -c
+          echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin" | sha256sum -c
       - run: node pipeline/daily.mjs
       - uses: actions/upload-artifact@v4
         if: always()

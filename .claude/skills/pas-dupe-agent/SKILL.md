@@ -12,6 +12,7 @@ Signature : « Pas Dupe : une arnaque décryptée chaque jour. »
 | Rôle | Où | Coût |
 |---|---|---|
 | Cerveau : veille, choix du sujet, scénario, contrôle des faits | Session Claude Code planifiée (cette skill) | inclus dans l'abonnement Claude |
+| Voix off naturelle | skill `pas-dupe-voice` (Kokoro, local) | gratuit |
 | Usine : voix, musique, bruitages, rendu 3D, montage, sous-titres, QA | `pipeline/produce.mjs` (Remotion + three.js, local) | gratuit |
 | Publication + statistiques | `pipeline/publish.mjs`, `pipeline/youtube.mjs` (API officielles, OAuth) | gratuit (quota 10 000 u/jour) |
 | Exécution quotidienne | `.github/workflows/daily.yml` (GitHub Actions) ; option `automation/n8n-workflow.json` | gratuit |

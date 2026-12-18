@@ -6,7 +6,7 @@ Contenu informatif, ne remplace pas un conseil juridique.`;
 
 export function metadata(id, voiceEngine) {
   const ep = loadEpisode(id); const y = ep.youtube;
-  const voice = voiceEngine === 'elevenlabs' ? 'Voix : ElevenLabs.' : voiceEngine === 'piper' ? 'Voix : synthèse vocale Piper (open source).' : 'Voix : synthèse vocale.';
+  const voice = voiceEngine === 'elevenlabs' ? 'Voix : ElevenLabs.' : voiceEngine === 'kokoro' ? 'Voix : synthèse vocale Kokoro (open source).' : voiceEngine === 'piper' ? 'Voix : synthèse vocale Piper (open source).' : 'Voix : synthèse vocale.';
   const body = [
     ep.hook,
     '',

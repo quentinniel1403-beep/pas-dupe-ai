@@ -2,7 +2,7 @@
 
 Chaîne YouTube **PAS DUPE** : *une arnaque décryptée chaque jour.* Ce dépôt contient l'agent complet :
 veille → scénario vérifié → animation Cartoon 3D → voix → musique et bruitages → sous-titres → contrôle qualité → publication YouTube → statistiques → amélioration.
-**Tout est gratuit** : rendu 3D maison (three.js + Remotion), voix open source Piper, musique et bruitages synthétisés (aucun droit tiers), GitHub Actions, API YouTube.
+**Tout est gratuit** : rendu 3D maison (three.js + Remotion), voix neuronale open source Kokoro (skill `pas-dupe-voice`), musique et bruitages synthétisés (aucun droit tiers), GitHub Actions, API YouTube.
 
 ## Ce qui est prêt
 | Élément | Fichier(s) |

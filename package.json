@@ -1,0 +1,42 @@
+{
+  "name": "pas-dupe-ai",
+  "version": "1.0.0",
+  "description": "PAS DUPE AI — agent autonome de prévention des arnaques (YouTube Shorts)",
+  "main": "index.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "produce": "node pipeline/produce.mjs",
+    "stills": "node pipeline/produce.mjs",
+    "publish": "node pipeline/publish.mjs",
+    "daily": "node pipeline/daily.mjs",
+    "research": "node pipeline/research.mjs",
+    "yt:auth": "node pipeline/youtube.mjs auth",
+    "yt:verify": "node pipeline/youtube.mjs verify",
+    "yt:analytics": "node pipeline/youtube.mjs analytics"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/bundler": "^4.0.250",
+    "@remotion/cli": "^4.0.250",
+    "@remotion/renderer": "^4.0.250",
+    "@remotion/three": "^4.0.250",
+    "dotenv": "^18.0.10",
+    "googleapis": "^144.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.250",
+    "rss-parser": "^3.13.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.6.3"
+  },
+  "type": "module",
+  "private": true
+}

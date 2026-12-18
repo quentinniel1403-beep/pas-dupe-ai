@@ -1,0 +1,6 @@
+node_modules/
+.env
+.piper/
+out/
+episodes/*/build/
+*.log

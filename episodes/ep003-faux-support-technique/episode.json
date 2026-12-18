@@ -1,0 +1,427 @@
+{
+  "id": "ep003-faux-support-technique",
+  "topic": "Fausse alerte virus et faux support technique",
+  "hook": "Cette alerte sur ton ordinateur peut être une arnaque !",
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cette alerte sur ton ordinateur peut être une arnaque !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.5,
+          1.6,
+          2.4
+        ],
+        "look": [
+          -0.2,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          -0.2,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "shock",
+        "expr": "shock"
+      },
+      "screen": "alert",
+      "overlay": {
+        "type": "hook",
+        "text": "FAUSSE ALERTE !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.05,
+          "name": "alarm"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Léo navigue tranquillement quand, soudain, l'écran devient rouge : virus détecté, appelez immédiatement le support !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.2,
+          1.8,
+          3.4
+        ],
+        "look": [
+          -0.2,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.9,
+          1.7,
+          2.8
+        ],
+        "look2": [
+          -0.2,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "typing",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.38,
+            "pose": "shock",
+            "expr": "shock"
+          }
+        ]
+      },
+      "screen": "desktop",
+      "screenAt": [
+        {
+          "t": 0.38,
+          "screen": "alert"
+        }
+      ],
+      "insert": {
+        "type": "alert",
+        "from": 0.42,
+        "side": "left"
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "name": "typing"
+        },
+        {
+          "at": 0.38,
+          "name": "alarm"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Support technique, bonjour ! Installez ce logiciel, je vais réparer votre ordinateur à distance."
+        },
+        {
+          "speaker": "narrator",
+          "text": "En réalité, le faux technicien veut prendre le contrôle de la machine… puis te faire payer."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "headset",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.55,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "remote",
+        "from": 0.5
+      },
+      "sfx": [
+        {
+          "at": 0.0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Cette alerte est une simple page web. Un vrai message d'erreur ne te demande jamais d'appeler un numéro."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.1
+        ],
+        "look": [
+          -0.3,
+          1.4,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.8
+        ],
+        "look2": [
+          -0.3,
+          1.42,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "screen": "alert",
+      "overlay": {
+        "type": "warn",
+        "text": "NE PAS APPELER",
+        "from": 0.45,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.45,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : n'appelle pas, ferme la page ou redémarre l'ordinateur, et n'installe jamais un logiciel à la demande d'un inconnu."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.0,
+          1.6,
+          3.0
+        ],
+        "look": [
+          -0.1,
+          1.3,
+          0
+        ],
+        "pos2": [
+          -0.7,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          -0.1,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "typing"
+          },
+          {
+            "t": 0.72,
+            "pose": "thumbsUp",
+            "rot": 0,
+            "expr": "happy"
+          }
+        ]
+      },
+      "screen": "alert",
+      "screenAt": [
+        {
+          "t": 0.32,
+          "screen": "desktop"
+        }
+      ],
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je n'appelle pas",
+          "Je ferme la page",
+          "Rien à installer"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.32,
+          "name": "click"
+        },
+        {
+          "at": 0.34,
+          "name": "ding"
+        },
+        {
+          "at": 0.72,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Une alerte qui fait peur, c'est souvent un piège. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0.3,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0.3,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "screen": "desktop",
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Cette alerte VIRUS est une arnaque ⚠️ #PasDupe",
+    "hashtags": [
+      "#arnaque",
+      "#fauxsupport",
+      "#virus",
+      "#cybersécurité",
+      "#ordinateur",
+      "#PasDupe",
+      "#shorts"
+    ],
+    "tags": [
+      "faux support technique",
+      "fausse alerte virus",
+      "arnaque ordinateur",
+      "prise de contrôle à distance",
+      "cybersécurité",
+      "prévention arnaque",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Cybermalveillance.gouv.fr — Fiche réflexe : arnaque au faux support technique",
+        "url": "https://www.cybermalveillance.gouv.fr/medias/2019/12/230417_FicheReflexe_ArnaqueFauxSupportTechnique.pdf"
+      },
+      {
+        "name": "Service-Public.fr — Recommandations en cas d'arnaque au faux support technique",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F47157"
+      },
+      {
+        "name": "Cybermalveillance.gouv.fr — Mémo faux support technique",
+        "url": "https://www.cybermalveillance.gouv.fr/medias/2019/02/memo-faux-support-technique.pdf"
+      }
+    ]
+  }
+}

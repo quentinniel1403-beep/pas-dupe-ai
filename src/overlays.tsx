@@ -1,0 +1,194 @@
+// 2D layer: logo, hook card, warnings, tip checklist, phone inserts, subtitles, subscribe CTA.
+import React from 'react';
+import { AbsoluteFill, interpolate, spring, staticFile } from 'remotion';
+import { clamp, easeOutBack } from './anim';
+
+const C = { night: '#0E1A2B', teal: '#19D3C5', yellow: '#FFC83D', red: '#FF4D5E', violet: '#6B3FA0', green: '#3DDC84' };
+export const Fonts: React.FC = () => (
+  <style>{`
+    @font-face { font-family: 'Lucky'; src: url('${staticFile('fonts/LuckiestGuy.ttf')}'); }
+    @font-face { font-family: 'Baloo'; src: url('${staticFile('fonts/Baloo2.ttf')}'); font-weight: 400 800; }
+  `}</style>
+);
+const stroke = (w: number, c = '#0E1A2B') => ({ WebkitTextStroke: `${w}px ${c}`, paintOrder: 'stroke fill' as const });
+
+export const Logo: React.FC = () => (
+  <div style={{ position: 'absolute', left: 54, top: 165, display: 'flex', alignItems: 'center', gap: 14 }}>
+    <svg width="78" height="88" viewBox="0 0 78 88">
+      <path d="M39 3 L74 15 V42 C74 63 59 78 39 85 C19 78 4 63 4 42 V15 Z" fill={C.teal} stroke={C.night} strokeWidth="5" />
+      <ellipse cx="39" cy="42" rx="22" ry="13" fill="#fff" stroke={C.night} strokeWidth="4" />
+      <circle cx="39" cy="42" r="7" fill={C.night} />
+      <path d="M22 50 L33 60 L58 30" fill="none" stroke={C.yellow} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <div style={{ fontFamily: 'Lucky', fontSize: 50, color: '#fff', ...stroke(10), letterSpacing: 1, lineHeight: 1 }}>PAS <span style={{ color: C.teal }}>DUPE</span></div>
+  </div>
+);
+
+export const Hook: React.FC<{ text: string; f: number; len: number }> = ({ text, f, len }) => {
+  const s = easeOutBack(f / 9); const out = clamp((len - f) / 8); const shake = f < 20 ? Math.sin(f * 2.2) * (20 - f) * 0.3 : 0;
+  return (
+    <div style={{ position: 'absolute', top: 300, width: '100%', display: 'flex', justifyContent: 'center', opacity: out }}>
+      <div style={{ transform: `scale(${s}) rotate(${-4 + shake * 0.2}deg) translateX(${shake}px)`, background: C.red, border: `8px solid ${C.night}`, borderRadius: 26, padding: '18px 40px', boxShadow: '0 14px 0 rgba(0,0,0,.35)', maxWidth: 820 }}>
+        <div style={{ fontFamily: 'Lucky', fontSize: text.length > 14 ? 76 : 104, color: C.yellow, ...stroke(12), textAlign: 'center', lineHeight: 1.05 }}>⚠ {text}</div>
+      </div>
+    </div>
+  );
+};
+
+export const Warn: React.FC<{ text: string; f: number; len: number }> = ({ text, f, len }) => {
+  const s = easeOutBack(f / 8); const out = clamp((len - f) / 6);
+  return (
+    <div style={{ position: 'absolute', top: 320, left: 60, opacity: out, transform: `scale(${s}) rotate(-3deg)`, transformOrigin: 'left center' }}>
+      <div style={{ background: '#fff', border: `7px solid ${C.red}`, borderRadius: 22, padding: '12px 30px', display: 'flex', gap: 18, alignItems: 'center', boxShadow: '0 10px 0 rgba(0,0,0,.3)' }}>
+        <div style={{ width: 70, height: 70, borderRadius: 35, background: C.red, color: '#fff', fontFamily: 'Lucky', fontSize: 58, display: 'grid', placeItems: 'center' }}>✕</div>
+        <div style={{ fontFamily: 'Lucky', fontSize: 64, color: C.red }}>{text}</div>
+      </div>
+    </div>
+  );
+};
+
+export const Tips: React.FC<{ items: string[]; f: number; len: number }> = ({ items, f, len }) => (
+  <div style={{ position: 'absolute', top: 290, left: 56, display: 'flex', flexDirection: 'column', gap: 16 }}>
+    {items.map((it, i) => {
+      const at = len * (0.14 + i * 0.25); const s = easeOutBack((f - at) / 8);
+      if (f < at) return null;
+      return (
+        <div key={i} style={{ transform: `translateX(${(1 - s) * -400}px)`, display: 'flex', alignItems: 'center', gap: 16, background: '#fff', border: `6px solid ${C.night}`, borderRadius: 20, padding: '8px 26px 8px 10px', boxShadow: '0 8px 0 rgba(0,0,0,.28)' }}>
+          <div style={{ width: 62, height: 62, borderRadius: 16, background: C.green, display: 'grid', placeItems: 'center', fontFamily: 'Lucky', fontSize: 50, color: '#fff', ...stroke(6) }}>✓</div>
+          <div style={{ fontFamily: 'Baloo', fontWeight: 800, fontSize: 50, color: C.night }}>{it}</div>
+        </div>
+      );
+    })}
+  </div>
+);
+
+export const Subscribe: React.FC<{ f: number; fps: number }> = ({ f, fps }) => {
+  const s = spring({ frame: f, fps, config: { damping: 9 } }); const click = clamp((f - 18) / 6); const press = f > 18 && f < 26 ? 0.92 : 1; const done = f > 22;
+  return (
+    <div style={{ position: 'absolute', top: 340, width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, transform: `scale(${s})` }}>
+      <div style={{ fontFamily: 'Lucky', fontSize: 62, color: '#fff', ...stroke(10), textAlign: 'center' }}>Une arnaque décryptée<br />chaque jour !</div>
+      <div style={{ position: 'relative', transform: `scale(${press})` }}>
+        <div style={{ background: done ? '#555' : '#FF0033', color: '#fff', fontFamily: 'Baloo', fontWeight: 800, fontSize: 60, padding: '14px 46px', borderRadius: 60, border: `6px solid ${C.night}`, display: 'flex', gap: 16, alignItems: 'center' }}>
+          {done ? '✓ ABONNÉ' : "S'ABONNER"} <span style={{ fontSize: 52 }}>🔔</span>
+        </div>
+        <div style={{ position: 'absolute', right: -40 + (1 - click) * 120, bottom: -60 + (1 - click) * 120, fontSize: 90, opacity: f > 8 ? 1 : 0 }}>👆</div>
+      </div>
+    </div>
+  );
+};
+
+// ---------- phone / browser inserts (all marked "exemple fictif")
+const Phone: React.FC<{ children: React.ReactNode; tint?: string }> = ({ children, tint = '#fff' }) => (
+  <div style={{ width: 380, height: 720, background: '#14121F', borderRadius: 56, padding: 16, boxShadow: '0 24px 0 rgba(0,0,0,.35)', border: `6px solid ${C.night}` }}>
+    <div style={{ width: '100%', height: '100%', borderRadius: 42, background: tint, overflow: 'hidden', position: 'relative', fontFamily: 'Baloo' }}>
+      <div style={{ position: 'absolute', top: 10, left: '50%', marginLeft: -50, width: 100, height: 26, borderRadius: 13, background: '#14121F', zIndex: 3 }} />
+      {children}
+    </div>
+  </div>
+);
+const Fictif: React.FC<{ dark?: boolean }> = ({ dark }) => <div style={{ position: 'absolute', bottom: 14, width: '100%', textAlign: 'center', fontSize: 22, color: dark ? '#fff' : '#667', fontWeight: 600 }}>exemple fictif</div>;
+
+const UrlBar: React.FC<{ url: string; danger?: number }> = ({ url, danger = 0 }) => (
+  <div style={{ margin: '50px 16px 0', background: danger ? `rgba(255,77,94,${0.15 + danger * 0.25})` : '#EEF1F6', border: danger ? `4px solid ${C.red}` : '4px solid transparent', borderRadius: 18, padding: '8px 14px', fontSize: 25, fontWeight: 700, color: danger ? C.red : '#556', transform: `scale(${1 + danger * 0.08})` }}>🔒 {url}</div>
+);
+
+export const Insert: React.FC<{ type: string; f: number; len: number; fps: number; side?: string }> = ({ type, f, len, fps, side = 'right' }) => {
+  const s = spring({ frame: f, fps, config: { damping: 14 } }); const out = clamp((len - f) / 7);
+  let body: React.ReactNode = null, tint = '#fff';
+  const typed = (txt: string, start: number, cps = 14) => txt.slice(0, Math.max(0, Math.floor(((f - start) / fps) * cps)));
+  if (type === 'fake-pay' || type === 'url-zoom') {
+    const danger = type === 'url-zoom' ? clamp(f / 8) : 0;
+    body = (<>
+      <UrlBar url="park-pa1ement-rapide.xyz" danger={danger} />
+      <div style={{ padding: '20px 26px', opacity: type === 'url-zoom' ? 0.5 : 1 }}>
+        <div style={{ fontSize: 40, fontWeight: 800, color: '#19446E' }}>🅿 Paiement<br />stationnement</div>
+        <div style={{ fontSize: 26, color: '#556', marginTop: 6 }}>Montant : 2,40 €</div>
+        {['N° de carte', 'Expiration', 'Cryptogramme'].map((l, i) => (
+          <div key={l} style={{ marginTop: 16 }}>
+            <div style={{ fontSize: 22, color: '#778' }}>{l}</div>
+            <div style={{ height: 52, border: '3px solid #ccd', borderRadius: 12, fontSize: 28, padding: '6px 12px', fontWeight: 700, color: '#223' }}>{i === 0 ? typed('4973 1182 66', 30) : ''}</div>
+          </div>
+        ))}
+        <div style={{ marginTop: 22, background: '#19446E', color: '#fff', borderRadius: 14, textAlign: 'center', fontSize: 32, fontWeight: 800, padding: 10 }}>PAYER</div>
+      </div>
+      <Fictif />
+    </>);
+  } else if (type === 'safe') {
+    body = (<>
+      <UrlBar url="appli officielle de ta ville" />
+      <div style={{ display: 'grid', placeItems: 'center', height: 520 }}>
+        <div style={{ width: 200, height: 200, borderRadius: 100, background: C.green, display: 'grid', placeItems: 'center', fontSize: 130, color: '#fff', fontFamily: 'Lucky', transform: `scale(${easeOutBack(f / 10)})` }}>✓</div>
+        <div style={{ fontSize: 38, fontWeight: 800, color: C.night, textAlign: 'center' }}>Paiement<br />sécurisé</div>
+      </div>
+    </>);
+  } else if (type === 'incoming-call' || type === 'hangup') {
+    tint = '#1F2A44'; const pulse = 1 + Math.sin(f / 3) * 0.06;
+    body = (<div style={{ color: '#fff', textAlign: 'center', paddingTop: 120 }}>
+      <div style={{ fontSize: 28, opacity: 0.8 }}>{type === 'hangup' ? 'Appel terminé' : 'Appel entrant…'}</div>
+      <div style={{ width: 150, height: 150, borderRadius: 75, background: '#3A4A6B', margin: '30px auto', display: 'grid', placeItems: 'center', fontSize: 80 }}>🏦</div>
+      <div style={{ fontSize: 46, fontWeight: 800 }}>Ma Banque</div>
+      <div style={{ fontSize: 28, opacity: 0.8 }}>01 XX XX XX XX</div>
+      {type === 'incoming-call' ? (
+        <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: 120 }}>
+          <div style={{ width: 100, height: 100, borderRadius: 50, background: C.red, fontSize: 50, display: 'grid', placeItems: 'center' }}>✕</div>
+          <div style={{ width: 100, height: 100, borderRadius: 50, background: C.green, fontSize: 50, display: 'grid', placeItems: 'center', transform: `scale(${pulse})` }}>📞</div>
+        </div>
+      ) : <div style={{ marginTop: 110, fontSize: 90, transform: `scale(${easeOutBack(f / 8)})` }}>📵</div>}
+      <Fictif dark />
+    </div>);
+  } else if (type === 'sms-code') {
+    tint = '#F2F2F7';
+    body = (<div style={{ paddingTop: 70 }}>
+      <div style={{ textAlign: 'center', fontSize: 26, color: '#667' }}>Messages · maintenant</div>
+      <div style={{ margin: '24px 18px', background: '#E5E5EA', borderRadius: 26, padding: '18px 22px', fontSize: 30, color: '#111', transform: `scale(${easeOutBack(f / 8)})`, transformOrigin: 'left top' }}>
+        Code de validation pour le paiement de <b>900,00 €</b> : <b style={{ fontSize: 44, color: C.red }}>482 913</b>.<br />Ne le communiquez à personne.
+      </div>
+      <Fictif />
+    </div>);
+  } else if (type === 'alert') {
+    tint = '#C8102E'; const blink = Math.floor(f / 6) % 2;
+    body = (<div style={{ color: '#fff', textAlign: 'center', paddingTop: 90 }}>
+      <div style={{ fontSize: 120, opacity: blink ? 1 : 0.6 }}>⚠️</div>
+      <div style={{ fontSize: 50, fontWeight: 800, lineHeight: 1.05 }}>VIRUS<br />DÉTECTÉ !</div>
+      <div style={{ fontSize: 26, marginTop: 14, padding: '0 24px' }}>Ne redémarrez pas. Appelez immédiatement le support :</div>
+      <div style={{ margin: '24px 20px', background: '#FFE14D', color: '#C8102E', borderRadius: 16, fontSize: 38, fontWeight: 800, padding: 12 }}>☎ 01 XX XX XX XX</div>
+      <Fictif dark />
+    </div>);
+  } else if (type === 'remote') {
+    tint = '#E9EDF3'; const prog = clamp((f - 10) / (len * 0.7));
+    body = (<div style={{ paddingTop: 110, textAlign: 'center' }}>
+      <div style={{ fontSize: 90 }}>🖥️</div>
+      <div style={{ fontSize: 34, fontWeight: 800, color: C.night }}>Installer<br />« SupportRapide.exe » ?</div>
+      <div style={{ margin: '30px 30px 10px', height: 30, borderRadius: 15, background: '#ccd' }}><div style={{ width: `${prog * 100}%`, height: '100%', borderRadius: 15, background: C.violet }} /></div>
+      <div style={{ fontSize: 26, color: C.red, fontWeight: 800 }}>Contrôle à distance : {Math.round(prog * 100)} %</div>
+      <Fictif />
+    </div>);
+  }
+  return (
+    <div style={{ position: 'absolute', ...(side === 'left' ? { left: 60 } : { right: 180 }), top: 470, transform: `translateX(${(1 - s) * (side === 'left' ? -700 : 700)}px) rotate(${(1 - s) * 12 + (side === 'left' ? -3 : 3)}deg) scale(0.92)`, opacity: out, transformOrigin: 'center' }}>
+      <Phone tint={tint}>{body}</Phone>
+    </div>
+  );
+};
+
+// ---------- word-synced subtitles (chunks of up to 4 words, current word in yellow)
+type W = { w: string; start: number; end: number; speaker: string };
+export const Subtitles: React.FC<{ words: W[]; t: number }> = ({ words, t }) => {
+  const idx = words.findIndex((w) => t >= w.start - 0.05 && t < (words[words.indexOf(w) + 1]?.start ?? w.end + 0.4));
+  if (idx < 0) return null;
+  // build chunk boundaries: break after punctuation or every 4 words
+  const chunks: number[][] = []; let cur: number[] = [];
+  words.forEach((w, i) => { cur.push(i); const brk = /[.!?…,:;]$/.test(w.w) || cur.length >= 4 || (words[i + 1] && words[i + 1].start - w.end > 0.35); if (brk) { chunks.push(cur); cur = []; } });
+  if (cur.length) chunks.push(cur);
+  const chunk = chunks.find((c) => c.includes(idx))!;
+  const villain = words[idx].speaker === 'villain';
+  const pop = clamp((t - words[chunk[0]].start) / 0.12);
+  return (
+    <div style={{ position: 'absolute', top: 1235, left: 60, right: 190, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 26px', transform: `scale(${0.85 + pop * 0.15})` }}>
+      {chunk.map((i) => {
+        const on = i === idx; const w = words[i].w.toUpperCase();
+        return <span key={i} style={{ fontFamily: 'Lucky', fontSize: 72, lineHeight: 1.12, color: on ? (villain ? '#B98CFF' : C.yellow) : '#fff', ...stroke(14), transform: on ? 'scale(1.08) translateY(-4px)' : 'none', margin: on ? '0 4px' : 0, display: 'inline-block', textShadow: '0 6px 0 rgba(0,0,0,.35)' }}>{w}</span>;
+      })}
+    </div>
+  );
+};

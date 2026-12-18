@@ -1,0 +1,23 @@
+{
+  "_note": "Sources officielles prioritaires. Les flux sont vérifiés à chaque exécution ; un flux en échec est signalé dans data/history.jsonl.",
+  "feeds": [
+    { "name": "Cybermalveillance.gouv.fr — actualités", "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites" },
+    { "name": "CERT-FR (ANSSI) — actualités", "url": "https://www.cert.ssi.gouv.fr/actualite/feed/" },
+    { "name": "CERT-FR (ANSSI) — alertes", "url": "https://www.cert.ssi.gouv.fr/alerte/feed/" },
+    { "name": "Service-Public.fr — actualités", "url": "https://www.service-public.fr/abonnements/rss/actu-actu-particuliers.rss" }
+  ],
+  "referencePages": [
+    "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes",
+    "https://www.economie.gouv.fr/particuliers/eviter-les-arnaques",
+    "https://www.service-public.gouv.fr/particuliers/vosdroits/N31138",
+    "https://www.gendarmerie.interieur.gouv.fr/gendinfo",
+    "https://www.lesclesdelabanque.com/particulier/"
+  ],
+  "scamKeywords": ["arnaque", "escroquerie", "hameconnage", "phishing", "fraude", "faux", "usurpation", "rancongiciel", "smishing", "quishing", "piratage", "chantage", "sextorsion", "colis", "compte personnel de formation", "cpf", "amende", "vignette", "crypto"],
+  "evergreen": [
+    "faux SMS de livraison de colis", "fausse amende ANTAI par SMS", "arnaque au compte CPF", "faux site de vignette Crit'Air",
+    "arnaque à la fausse location de vacances", "sextorsion par e-mail", "faux remboursement Ameli", "arnaque au faux investissement crypto",
+    "piratage de compte WhatsApp par code", "arnaque au faux colis Leboncoin (faux paiement sécurisé)", "faux appel d'un proche en détresse (Bonjour maman)",
+    "arnaque au faux recrutement / missions rémunérées", "faux support de compte Instagram", "rançongiciel et sauvegardes", "faux site de billetterie"
+  ]
+}

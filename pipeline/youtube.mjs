@@ -1,0 +1,106 @@
+// YouTube integration through the official Google OAuth 2.0 flow and official APIs only.
+//   node pipeline/youtube.mjs auth      -> prints the consent URL, captures the code on a loopback port, prints the refresh token
+//   node pipeline/youtube.mjs verify    -> checks Google account + channel identity (blocking gate before any upload)
+//   node pipeline/youtube.mjs analytics -> pulls per-video stats into data/analytics/
+// Secrets come from env vars only (GitHub Secrets / .env, never committed):
+//   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN, EXPECTED_GOOGLE_EMAIL, EXPECTED_CHANNEL_ID
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { google } from 'googleapis';
+import { ROOT, readJSON, writeJSON, log, appendHistory } from './lib.mjs';
+
+// Least privilege: upload, edit metadata/captions, read stats, confirm which Google account authorised us.
+export const SCOPES = [
+  'https://www.googleapis.com/auth/youtube.upload',
+  'https://www.googleapis.com/auth/youtube.force-ssl',
+  'https://www.googleapis.com/auth/yt-analytics.readonly',
+  'openid', 'email',
+];
+const PORT = 53682; const REDIRECT = `http://127.0.0.1:${PORT}/oauth2callback`;
+
+const need = (k) => { if (!process.env[k]) throw new Error(`Variable manquante : ${k} (voir README, section Connexion YouTube)`); return process.env[k]; };
+export const oauthClient = () => {
+  const c = new google.auth.OAuth2(need('YT_CLIENT_ID'), need('YT_CLIENT_SECRET'), REDIRECT);
+  if (process.env.YT_REFRESH_TOKEN) c.setCredentials({ refresh_token: process.env.YT_REFRESH_TOKEN });
+  return c;
+};
+
+async function auth() {
+  const c = oauthClient();
+  const url = c.generateAuthUrl({ access_type: 'offline', prompt: 'consent', scope: SCOPES, login_hint: process.env.EXPECTED_GOOGLE_EMAIL });
+  console.log('\n1) Ouvre cette adresse dans ton navigateur et connecte-toi avec le compte de la chaîne PAS DUPE :\n\n' + url + '\n');
+  const code = await new Promise((resolve, reject) => {
+    const srv = http.createServer((req, res) => {
+      const u = new URL(req.url, REDIRECT); const code = u.searchParams.get('code');
+      res.end(code ? 'PAS DUPE AI : autorisation reçue, tu peux fermer cet onglet.' : 'Erreur : ' + u.searchParams.get('error'));
+      srv.close(); code ? resolve(code) : reject(new Error(u.searchParams.get('error')));
+    }).listen(PORT, '127.0.0.1');
+  });
+  const { tokens } = await c.getToken(code);
+  console.log('\n2) Copie ce jeton dans le secret YT_REFRESH_TOKEN (GitHub > Settings > Secrets). Ne le partage jamais.\n\n' + tokens.refresh_token + '\n');
+}
+
+// Identity gate: refuses to continue unless the token belongs to the expected Google account AND channel.
+export async function verify({ quiet = false } = {}) {
+  const c = oauthClient();
+  const info = await google.oauth2({ version: 'v2', auth: c }).userinfo.get();
+  const yt = google.youtube({ version: 'v3', auth: c });
+  const ch = (await yt.channels.list({ part: ['snippet', 'statistics', 'status'], mine: true })).data.items ?? [];
+  if (ch.length !== 1) throw new Error(`Le compte autorisé possède ${ch.length} chaîne(s) accessibles : attendu exactement 1.`);
+  const channel = { id: ch[0].id, title: ch[0].snippet.title, subscribers: ch[0].statistics.subscriberCount, videos: ch[0].statistics.videoCount, longUploads: ch[0].status?.longUploadsStatus };
+  const expEmail = need('EXPECTED_GOOGLE_EMAIL').toLowerCase();
+  if ((info.data.email ?? '').toLowerCase() !== expEmail) throw new Error(`Compte Google inattendu (${info.data.email}). Publication bloquée.`);
+  if (process.env.EXPECTED_CHANNEL_ID && process.env.EXPECTED_CHANNEL_ID !== channel.id) throw new Error(`Chaîne inattendue (${channel.id} « ${channel.title} »). Publication bloquée.`);
+  if (!quiet) { log('Compte Google OK :', info.data.email); log('Chaîne :', channel.title, channel.id, `(${channel.subscribers} abonnés, ${channel.videos} vidéos)`); if (!process.env.EXPECTED_CHANNEL_ID) log(`→ Ajoute EXPECTED_CHANNEL_ID=${channel.id} à tes secrets pour verrouiller la chaîne.`); }
+  if (!process.env.EXPECTED_CHANNEL_ID) throw new Error('EXPECTED_CHANNEL_ID non défini : publication bloquée tant que la chaîne n\'est pas verrouillée.');
+  return channel;
+}
+
+export async function upload({ file, srt, title, description, tags, privacy = 'private', publishAt }) {
+  const channel = await verify({ quiet: true });
+  const yt = google.youtube({ version: 'v3', auth: oauthClient() });
+  const status = { privacyStatus: publishAt ? 'private' : privacy, selfDeclaredMadeForKids: false, embeddable: true, license: 'youtube' };
+  if (publishAt) status.publishAt = publishAt;
+  const res = await yt.videos.insert({
+    part: ['snippet', 'status'], notifySubscribers: true,
+    requestBody: { snippet: { title, description, tags, categoryId: '27', defaultLanguage: 'fr', defaultAudioLanguage: 'fr' }, status },
+    media: { body: fs.createReadStream(file) },
+  });
+  const id = res.data.id;
+  if (srt && fs.existsSync(srt)) {
+    try { await yt.captions.insert({ part: ['snippet'], requestBody: { snippet: { videoId: id, language: 'fr', name: 'Français', isDraft: false } }, media: { body: fs.createReadStream(srt) } }); }
+    catch (e) { appendHistory({ type: 'warning', step: 'captions', videoId: id, error: e.message }); }
+  }
+  // Re-read what YouTube actually stored: a publication is only logged once confirmed by the API.
+  const check = (await yt.videos.list({ part: ['status', 'snippet'], id: [id] })).data.items?.[0];
+  if (!check || check.snippet.channelId !== channel.id) throw new Error(`Vérification post-upload échouée pour ${id}`);
+  return { id, url: `https://youtube.com/shorts/${id}`, channelId: channel.id, privacy: check.status.privacyStatus, publishAt: check.status.publishAt ?? null, uploadStatus: check.status.uploadStatus };
+}
+
+export async function analytics() {
+  const pubsPath = path.join(ROOT, 'data', 'publications.json');
+  const pubs = fs.existsSync(pubsPath) ? readJSON(pubsPath) : [];
+  if (!pubs.length) { log('Aucune publication à analyser.'); return null; }
+  const ya = google.youtubeAnalytics({ version: 'v2', auth: oauthClient() });
+  const today = new Date().toISOString().slice(0, 10);
+  const r = await ya.reports.query({
+    ids: 'channel==MINE', startDate: pubs.map((p) => p.date).sort()[0], endDate: today, dimensions: 'video',
+    metrics: 'views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained',
+    filters: `video==${pubs.map((p) => p.videoId).join(',')}`, sort: '-views',
+  });
+  const cols = r.data.columnHeaders.map((h) => h.name);
+  const rows = (r.data.rows ?? []).map((row) => Object.fromEntries(row.map((v, i) => [cols[i], v])));
+  const out = rows.map((row) => ({ ...row, ...pubs.find((p) => p.videoId === row.video) }));
+  writeJSON(path.join(ROOT, 'data', 'analytics', `${today}.json`), out);
+  // Feed the next episode: what retained viewers best, as plain lessons the writer reads.
+  const lessons = out.slice(0, 3).map((v) => `- ${v.topic} : ${v.views} vues, ${Math.round(v.averageViewPercentage)} % regardé, +${v.subscribersGained} abonnés`);
+  fs.writeFileSync(path.join(ROOT, 'data', 'insights.md'), `# Ce qui marche (mis à jour le ${today})\n\n${lessons.join('\n')}\n`);
+  log(`Analytics : ${out.length} vidéos`);
+  return out;
+}
+
+if (process.argv[1]?.endsWith('youtube.mjs')) {
+  const cmd = process.argv[2];
+  ({ auth, verify, analytics })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); process.exit(1); }) ?? console.log('usage: auth | verify | analytics');
+}

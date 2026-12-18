@@ -1,0 +1,66 @@
+{
+  "id": "ep002-faux-conseiller-bancaire",
+  "topic": "Faux conseiller bancaire qui réclame un code reçu par SMS",
+  "hook": "Ta banque t'appelle pour bloquer une fraude ? Ne donne surtout pas ce code !",
+  "scenes": [
+    {
+      "id": "1-accroche", "set": "home",
+      "lines": [{ "speaker": "narrator", "text": "Ta banque t'appelle pour bloquer une fraude ? Ne donne surtout pas ce code !" }],
+      "camera": { "pos": [0.9, 1.6, 2.2], "look": [0, 1.45, 0], "pos2": [0.6, 1.55, 1.7], "look2": [0, 1.5, 0] },
+      "hero": { "pos": [0, 0, 0], "rot": 0.3, "pose": "phoneEar", "expr": "worried", "keys": [{ "t": 0.6, "pose": "shock", "expr": "shock" }] },
+      "overlay": { "type": "hook", "text": "NE DONNE PAS CE CODE !" },
+      "sfx": [{ "at": 0, "name": "sting" }, { "at": 0.6, "name": "alarm" }]
+    },
+    {
+      "id": "2-presentation", "set": "home",
+      "lines": [{ "speaker": "narrator", "text": "Léo reçoit un appel. Le numéro affiché ressemble à celui de sa banque." }],
+      "camera": { "pos": [-1.0, 1.8, 4.4], "look": [0, 1.2, 0], "pos2": [-0.5, 1.7, 3.6], "look2": [0, 1.3, 0] },
+      "hero": { "pos": [0, 0, 0], "rot": 0.2, "pose": "idle", "expr": "happy", "keys": [{ "t": 0.35, "pose": "phoneLook", "expr": "curious" }] },
+      "insert": { "type": "incoming-call", "from": 0.25 },
+      "sfx": [{ "at": 0.05, "name": "ring" }, { "at": 0.45, "name": "ring" }]
+    },
+    {
+      "id": "3-piege", "set": "lair",
+      "lines": [{ "speaker": "villain", "text": "Bonjour, service anti-fraude. Un paiement de neuf cents euros est en cours. Pour l'annuler, donnez-moi le code que vous venez de recevoir par SMS." }],
+      "camera": { "pos": [0.7, 1.6, 2.6], "look": [0, 1.4, 0], "pos2": [0.4, 1.55, 2.0], "look2": [0, 1.45, 0] },
+      "villain": { "pos": [0, 0, 0], "rot": 0.2, "pose": "headset", "expr": "sly", "keys": [{ "t": 0.7, "pose": "rub" }] },
+      "insert": { "type": "sms-code", "from": 0.62 },
+      "sfx": [{ "at": 0.0, "name": "villain" }, { "at": 0.62, "name": "ding" }]
+    },
+    {
+      "id": "4-danger", "set": "home",
+      "lines": [{ "speaker": "narrator", "text": "Piège ! Ce code n'annule rien : il sert à valider l'opération de l'escroc. Et le numéro affiché peut être falsifié." }],
+      "camera": { "pos": [0.8, 1.55, 1.9], "look": [0, 1.45, 0], "pos2": [0.5, 1.5, 1.5], "look2": [0, 1.5, 0] },
+      "hero": { "pos": [0, 0, 0], "rot": 0.3, "pose": "phoneLook", "expr": "suspicious", "keys": [{ "t": 0.1, "pose": "shock", "expr": "shock" }] },
+      "overlay": { "type": "warn", "text": "CODE = VALIDATION", "from": 0.1, "to": 0.7 },
+      "sfx": [{ "at": 0.05, "name": "buzz" }]
+    },
+    {
+      "id": "5-protection", "set": "home",
+      "lines": [{ "speaker": "narrator", "text": "Léo raccroche, puis rappelle sa banque avec le numéro au dos de sa carte ou dans son appli. Ta banque ne te demandera jamais ce code." }],
+      "camera": { "pos": [-0.7, 1.6, 3.4], "look": [0, 1.35, 0], "pos2": [-0.3, 1.55, 2.8], "look2": [0, 1.4, 0] },
+      "hero": { "pos": [0, 0, 0], "rot": 0.3, "pose": "stop", "expr": "determined", "keys": [{ "t": 0.3, "pose": "phoneEar", "expr": "neutral" }, { "t": 0.75, "pose": "thumbsUp", "expr": "happy" }] },
+      "overlay": { "type": "tips", "items": ["Je raccroche", "Je rappelle ma banque", "Code = secret"] },
+      "insert": { "type": "hangup", "from": 0.02, "to": 0.28 },
+      "sfx": [{ "at": 0.03, "name": "hangup" }, { "at": 0.3, "name": "ding" }, { "at": 0.75, "name": "success" }]
+    },
+    {
+      "id": "6-conclusion", "set": "home",
+      "lines": [{ "speaker": "narrator", "text": "Un code reçu par SMS, ça ne se donne à personne. Abonne-toi à Pas Dupe pour ne plus te faire avoir !" }],
+      "camera": { "pos": [0, 1.5, 3.1], "look": [0, 1.4, 0], "pos2": [0, 1.55, 2.6], "look2": [0, 1.45, 0] },
+      "hero": { "pos": [0, 0, 0], "rot": 0, "pose": "wave", "expr": "happy" },
+      "overlay": { "type": "subscribe", "from": 0.4 },
+      "sfx": [{ "at": 0.4, "name": "pop" }]
+    }
+  ],
+  "youtube": {
+    "title": "Ta banque t'appelle ? NE DONNE PAS ce code ! 🚨 #PasDupe",
+    "hashtags": ["#arnaque", "#fauxconseiller", "#banque", "#fraude", "#cybersécurité", "#PasDupe", "#shorts"],
+    "tags": ["faux conseiller bancaire", "arnaque banque", "code SMS", "fraude bancaire", "spoofing", "prévention arnaque", "Pas Dupe"],
+    "sources": [
+      { "name": "economie.gouv.fr — Opérations bancaires à distance : comment vous protéger des fraudes", "url": "https://www.economie.gouv.fr/particuliers/mes-droits-conso/eviter-les-arnaques/operations-bancaires-distance-comment-vous-proteger-des-fraudes" },
+      { "name": "INC avec Cybermalveillance.gouv.fr — Que faire en cas d'arnaque au faux conseiller bancaire ?", "url": "https://www.inc-conso.fr/content/que-faire-en-cas-darnaque-au-faux-conseiller-bancaire-avec-cybermalveillance" },
+      { "name": "Les clés de la banque (FBF) — Fraude au faux conseiller", "url": "https://www.lesclesdelabanque.com/particulier/fraude-faux-conseiller/" }
+    ]
+  }
+}

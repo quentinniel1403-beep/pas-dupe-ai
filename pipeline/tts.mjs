@@ -1,0 +1,86 @@
+// Voice generation. ElevenLabs (with character timestamps) when ELEVENLABS_API_KEY is set,
+// otherwise a local espeak-ng PROVISIONAL voice (drafts only — never published, see qa.mjs).
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { buildDir, loadEpisode, writeJSON, sh, probeDuration, log } from './lib.mjs';
+
+const VOICES = {
+  // Override with your own French voices from the ElevenLabs Voice Library.
+  narrator: process.env.ELEVEN_VOICE_NARRATOR || 'ErXwobaYiN019PkySvjV',
+  villain: process.env.ELEVEN_VOICE_VILLAIN || 'pNInz6obpgDQGcFmaJgB',
+  hero: process.env.ELEVEN_VOICE_HERO || 'TxGEqnHWrfWFTfGW9XjX',
+};
+const SETTINGS = {
+  narrator: { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true, speed: 1.08 },
+  villain: { stability: 0.35, similarity_boost: 0.75, style: 0.6, use_speaker_boost: true, speed: 1.0 },
+  hero: { stability: 0.5, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true, speed: 1.05 },
+};
+const ESPEAK = { narrator: ['-v', 'fr+m3', '-s', '178', '-p', '48'], villain: ['-v', 'fr+m7', '-s', '160', '-p', '28'], hero: ['-v', 'fr+m1', '-s', '175', '-p', '60'] };
+
+const wordsFromChars = (text, chars, starts, ends) => {
+  const words = []; let cur = null;
+  chars.forEach((c, i) => {
+    if (/\s/.test(c)) { if (cur) { words.push(cur); cur = null; } return; }
+    if (!cur) cur = { w: '', start: starts[i], end: ends[i] };
+    cur.w += c; cur.end = ends[i];
+  });
+  if (cur) words.push(cur);
+  return words;
+};
+const estimateWords = (text, dur) => {
+  const toks = text.split(/\s+/).filter(Boolean);
+  const weights = toks.map((t) => t.length + 2 + (/[.,!?…:;]$/.test(t) ? 4 : 0));
+  const total = weights.reduce((a, b) => a + b, 0); const lead = 0.08, usable = dur - 0.16;
+  let t = lead;
+  return toks.map((w, i) => { const d = (weights[i] / total) * usable; const o = { w, start: t, end: t + d * 0.9 }; t += d; return o; });
+};
+
+async function eleven(text, speaker, outMp3) {
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICES[speaker]}/with-timestamps?output_format=mp3_44100_128`, {
+    method: 'POST',
+    headers: { 'xi-api-key': process.env.ELEVENLABS_API_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ text, model_id: process.env.ELEVEN_MODEL || 'eleven_multilingual_v2', language_code: 'fr', voice_settings: SETTINGS[speaker] }),
+  });
+  if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const j = await res.json();
+  fs.writeFileSync(outMp3, Buffer.from(j.audio_base64, 'base64'));
+  const a = j.alignment;
+  return wordsFromChars(text, a.characters, a.character_start_times_seconds, a.character_end_times_seconds);
+}
+
+export async function tts(id) {
+  const ep = loadEpisode(id);
+  const dir = path.join(buildDir(id), 'voice'); fs.mkdirSync(dir, { recursive: true });
+  const piper = process.env.PIPER_BIN && process.env.PIPER_MODEL && fs.existsSync(process.env.PIPER_MODEL);
+  const engine = process.env.ELEVENLABS_API_KEY ? 'elevenlabs' : piper ? 'piper' : 'espeak-provisional';
+  log(`TTS ${id} via ${engine}`);
+  const out = [];
+  for (const sc of ep.scenes) {
+    for (const [i, line] of sc.lines.entries()) {
+      const base = path.join(dir, `${sc.id}-${i}`); const wav = `${base}.wav`;
+      let words;
+      if (engine === 'elevenlabs') {
+        words = await eleven(line.text, line.speaker, `${base}.mp3`);
+        sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.mp3`, '-ar', '48000', '-ac', '1', wav]);
+      } else if (engine === 'piper') {
+        // Free, open-source neural French voice. Villain = slower + lower pitch for contrast.
+        const villain = line.speaker === 'villain';
+        execFileSync(process.env.PIPER_BIN, ['--model', process.env.PIPER_MODEL, '--length_scale', villain ? '1.05' : '0.92', '--output_file', `${base}.raw.wav`], { input: line.text });
+        sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.raw.wav`, '-af', (villain ? 'asetrate=22050*0.88,aresample=48000,atempo=1.08,' : '') + 'highpass=f=80,acompressor=threshold=-18dB:ratio=3,loudnorm=I=-16', '-ar', '48000', '-ac', '1', wav]);
+        fs.rmSync(`${base}.raw.wav`);
+      } else {
+        sh('espeak-ng', [...ESPEAK[line.speaker], '-w', `${base}.raw.wav`, line.text]);
+        sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.raw.wav`, '-af', 'highpass=f=90,acompressor=threshold=-18dB:ratio=3,loudnorm=I=-16', '-ar', '48000', '-ac', '1', wav]);
+        fs.rmSync(`${base}.raw.wav`);
+      }
+      const duration = probeDuration(wav);
+      if (!words) words = estimateWords(line.text, duration);
+      out.push({ scene: sc.id, line: i, speaker: line.speaker, text: line.text, file: path.relative(buildDir(id), wav), duration, words });
+    }
+  }
+  writeJSON(path.join(buildDir(id), 'voice.json'), { engine, lines: out });
+  return engine;
+}
+
+if (process.argv[1]?.endsWith('tts.mjs')) tts(process.argv[2]).catch((e) => { console.error(e); process.exit(1); });

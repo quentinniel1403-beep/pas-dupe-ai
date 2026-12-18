@@ -36,7 +36,7 @@ for job in json.load(sys.stdin):
         sc = score(job['text'], heard)
         print(f'  take {take + 1}: {sc:.2f}', flush=True)
         if sc > best[0]: best = (sc, w)
-        if sc >= 0.95: break
+        if sc >= 0.92: break  # good enough: saves retakes
     if best[0] >= MIN_SCORE:
         ta.save(job['out'], best[1], m.sr)
         print(job['out'], f'score {best[0]:.2f}', flush=True)

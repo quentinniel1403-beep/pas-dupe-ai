@@ -11,3 +11,4 @@ episodes/*/build/
 voice/*
 !voice/*.enc
 *.key
+.cbx

@@ -6,3 +6,8 @@ samples/
 out/
 episodes/*/build/
 *.log
+
+# voix du créateur : seule la version chiffrée est publiée
+voice/*
+!voice/*.enc
+*.key

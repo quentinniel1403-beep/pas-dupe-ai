@@ -13,9 +13,9 @@ Force an engine with `TTS_ENGINE=edge|kokoro|piper`.
 ## Edge cast (default) — `config/voices.json`
 | Speaker | Voice | Rate | Pitch |
 |---|---|---|---|
-| narrator | `fr-FR-VivienneMultilingualNeural` | +25 % | 0 |
-| villain (le Filou) | `fr-FR-HenriNeural` | +5 % | -12 Hz |
-| hero (Léo) | `fr-FR-RemyMultilingualNeural` | +20 % | 0 |
+| narrator | `fr-FR-DeniseNeural` | +25 % | 0 |
+| villain (le Filou) | `fr-FR-RemyMultilingualNeural` | +5 % | -8 Hz |
+| hero (Léo) | `fr-FR-HenriNeural` | +20 % | 0 |
 Word timings come from the service (`WordBoundary`), so subtitles and lip sync are exact. The ~0.7 s silence the service
 adds after each line is trimmed. Keep episodes ≤ 45 s: if too long, raise the narrator rate in `config/voices.json`.
 Caveat: edge-tts uses Microsoft's free read-aloud service unofficially; it can change or stop. The Kokoro fallback keeps

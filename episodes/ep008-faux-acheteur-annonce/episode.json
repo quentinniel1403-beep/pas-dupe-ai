@@ -1,0 +1,443 @@
+{
+  "id": "ep008-faux-acheteur-annonce",
+  "topic": "Faux acheteur sur un site de petites annonces (faux lien de paiement)",
+  "hook": "Tu vends un objet en ligne ? Ce faux acheteur veut ta carte !",
+  "cast": {
+    "hero": "leo",
+    "villain": "casquette"
+  },
+  "style": {
+    "mood": "sunset",
+    "ramp": "punchy",
+    "ink": 1.1
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tu vends un objet en ligne ? Ce faux acheteur veut ta carte !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "shock"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "FAUX ACHETEUR !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Léo vend son vélo sur un site d'annonces. Un acheteur répond tout de suite : je prends, je paye par un lien sécurisé."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.3,
+        "side": "left",
+        "app": "sms",
+        "sender": "Acheteur",
+        "text": "Je prends le vélo ! J'ai payé, clique ici pour recevoir l'argent :",
+        "link": "paiement-annonce-securise.net"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Pour recevoir ton argent, il suffit d'entrer ta carte bancaire… et le code reçu par SMS !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le lien ouvre une fausse page. Pour recevoir de l'argent, on ne te demande jamais ta carte."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "url": "paiement-annonce-securise.net",
+        "title": "Recevoir 250 €",
+        "icon": "🚲",
+        "fields": [
+          "Numéro de carte",
+          "Code reçu par SMS"
+        ],
+        "typed": "4970 ••••",
+        "button": "Recevoir",
+        "color": "#F56B2A"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Piège ! Un acheteur pressé, un lien hors de la messagerie du site, et une demande de carte : c'est l'escroc."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "NE CLIQUE PAS",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : reste sur l'appli officielle du site, ne clique jamais sur un lien envoyé par un acheteur, et ne donne aucun code."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je reste sur l'appli",
+          "Je ne clique pas sur son lien",
+          "Je ne donne aucun code"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pour recevoir de l'argent, tu n'as jamais besoin de ta carte. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Tu vends en ligne ? Ce faux acheteur veut ta CARTE 💳",
+    "pitch": "Un acheteur pressé, un « lien de paiement sécurisé » pour recevoir l'argent… C'est une fausse page qui vole ta carte bancaire et tes codes.",
+    "reflexes": [
+      "Pour RECEVOIR de l'argent, on ne te demande jamais ta carte bancaire.",
+      "Reste dans l'appli officielle, ne clique pas sur un lien envoyé par un acheteur.",
+      "Ne donne aucun code reçu par SMS, signale l'annonce et l'acheteur."
+    ],
+    "question": "Tu as déjà eu un faux acheteur ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à quelqu'un qui revend ses affaires en ligne 📦",
+    "hashtags": [
+      "#arnaque",
+      "#petitesannonces",
+      "#shorts",
+      "#fauxacheteur",
+      "#venteenligne",
+      "#escroquerie",
+      "#arnaqueinternet",
+      "#cybersécurité",
+      "#prévention",
+      "#PasDupe"
+    ],
+    "tags": [
+      "faux acheteur",
+      "arnaque petites annonces",
+      "faux lien de paiement",
+      "arnaque vente en ligne",
+      "arnaque paiement sécurisé",
+      "arnaque vendeur",
+      "escroquerie internet",
+      "cybersécurité",
+      "arnaque 2026",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Cybermalveillance.gouv.fr — Hameçonnage : que faire ?",
+        "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/hameconnage-phishing"
+      },
+      {
+        "name": "Service-Public.fr — Plainte en ligne pour escroquerie sur internet (THESEE)",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/R56380"
+      },
+      {
+        "name": "Economie.gouv.fr — Hameçonnage (phishing) : comment s'en protéger",
+        "url": "https://www.economie.gouv.fr/particuliers/phishing-hameconnage-filoutage"
+      }
+    ],
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.6,
+      "lines": [
+        "FAUX",
+        "ACHETEUR !"
+      ],
+      "stamp": "LIEN PIÉGÉ"
+    }
+  }
+}

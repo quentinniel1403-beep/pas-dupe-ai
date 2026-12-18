@@ -92,7 +92,7 @@ const UrlBar: React.FC<{ url: string; danger?: number }> = ({ url, danger = 0 })
   <div style={{ margin: '50px 16px 0', background: danger ? `rgba(255,77,94,${0.15 + danger * 0.25})` : '#EEF1F6', border: danger ? `4px solid ${C.red}` : '4px solid transparent', borderRadius: 18, padding: '8px 14px', fontSize: 25, fontWeight: 700, color: danger ? C.red : '#556', transform: `scale(${1 + danger * 0.08})` }}>🔒 {url}</div>
 );
 
-export const Insert: React.FC<{ type: string; f: number; len: number; fps: number; side?: string }> = ({ type, f, len, fps, side = 'right' }) => {
+export const Insert: React.FC<{ type: string; f: number; len: number; fps: number; side?: string; data?: any }> = ({ type, f, len, fps, side = 'right', data = {} }) => {
   const s = spring({ frame: f, fps, config: { damping: 14 } }); const out = clamp((len - f) / 7);
   let body: React.ReactNode = null, tint = '#fff';
   const typed = (txt: string, start: number, cps = 14) => txt.slice(0, Math.max(0, Math.floor(((f - start) / fps) * cps)));
@@ -115,19 +115,19 @@ export const Insert: React.FC<{ type: string; f: number; len: number; fps: numbe
     </>);
   } else if (type === 'safe') {
     body = (<>
-      <UrlBar url="appli officielle de ta ville" />
+      <UrlBar url={data.url ?? "appli officielle de ta ville"} />
       <div style={{ display: 'grid', placeItems: 'center', height: 520 }}>
         <div style={{ width: 200, height: 200, borderRadius: 100, background: C.green, display: 'grid', placeItems: 'center', fontSize: 130, color: '#fff', fontFamily: 'Lucky', transform: `scale(${easeOutBack(f / 10)})` }}>✓</div>
-        <div style={{ fontSize: 38, fontWeight: 800, color: C.night, textAlign: 'center' }}>Paiement<br />sécurisé</div>
+        <div style={{ fontSize: 38, fontWeight: 800, color: C.night, textAlign: 'center', padding: '0 20px' }}>{data.label ?? <>Paiement<br />sécurisé</>}</div>
       </div>
     </>);
   } else if (type === 'incoming-call' || type === 'hangup') {
     tint = '#1F2A44'; const pulse = 1 + Math.sin(f / 3) * 0.06;
     body = (<div style={{ color: '#fff', textAlign: 'center', paddingTop: 120 }}>
       <div style={{ fontSize: 28, opacity: 0.8 }}>{type === 'hangup' ? 'Appel terminé' : 'Appel entrant…'}</div>
-      <div style={{ width: 150, height: 150, borderRadius: 75, background: '#3A4A6B', margin: '30px auto', display: 'grid', placeItems: 'center', fontSize: 80 }}>🏦</div>
-      <div style={{ fontSize: 46, fontWeight: 800 }}>Ma Banque</div>
-      <div style={{ fontSize: 28, opacity: 0.8 }}>01 XX XX XX XX</div>
+      <div style={{ width: 150, height: 150, borderRadius: 75, background: '#3A4A6B', margin: '30px auto', display: 'grid', placeItems: 'center', fontSize: 80 }}>{data.icon ?? '🏦'}</div>
+      <div style={{ fontSize: 46, fontWeight: 800 }}>{data.caller ?? 'Ma Banque'}</div>
+      <div style={{ fontSize: 28, opacity: 0.8 }}>{data.number ?? '01 XX XX XX XX'}</div>
       {type === 'incoming-call' ? (
         <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: 120 }}>
           <div style={{ width: 100, height: 100, borderRadius: 50, background: C.red, fontSize: 50, display: 'grid', placeItems: 'center' }}>✕</div>
@@ -145,6 +145,38 @@ export const Insert: React.FC<{ type: string; f: number; len: number; fps: numbe
       </div>
       <Fictif />
     </div>);
+  } else if (type === 'message') {
+    // Generic SMS / WhatsApp / e-mail: data = { app, sender, text, link, time }
+    const wa = data.app === 'whatsapp', mail = data.app === 'mail';
+    tint = wa ? '#ECE5DD' : '#F2F2F7';
+    body = (<div style={{ paddingTop: 54 }}>
+      <div style={{ background: wa ? '#075E54' : mail ? '#2B5DCC' : '#F2F2F7', color: wa || mail ? '#fff' : '#111', padding: '18px 22px 12px', fontSize: 30, fontWeight: 800, borderBottom: '2px solid #ddd' }}>
+        {wa ? '🟢 ' : mail ? '✉️ ' : '💬 '}{data.sender ?? 'Inconnu'}<div style={{ fontSize: 20, fontWeight: 500, opacity: 0.8 }}>{data.sub ?? (wa ? 'en ligne' : mail ? 'À : moi' : data.time ?? 'maintenant')}</div>
+      </div>
+      <div style={{ margin: '22px 18px', background: wa ? '#fff' : '#E5E5EA', borderRadius: 26, padding: '18px 22px', fontSize: 29, lineHeight: 1.25, color: '#111', transform: `scale(${easeOutBack(f / 8)})`, transformOrigin: 'left top', boxShadow: wa ? '0 2px 0 rgba(0,0,0,.12)' : 'none' }}>
+        {typed(data.text ?? '', 4, 40)}
+        {data.link && f > 18 && <div style={{ marginTop: 10, color: C.red, fontWeight: 800, textDecoration: 'underline', wordBreak: 'break-all' }}>{data.link}</div>}
+      </div>
+      <Fictif />
+    </div>);
+  } else if (type === 'web') {
+    // Generic fake web page: data = { url, title, icon, text, fields, button, danger }
+    const danger = data.danger ? clamp(f / 8) : 0;
+    body = (<>
+      <UrlBar url={data.url ?? 'site-officiel.xyz'} danger={danger} />
+      <div style={{ padding: '18px 26px', opacity: data.danger ? 0.55 : 1 }}>
+        <div style={{ fontSize: 38, fontWeight: 800, color: data.color ?? '#19446E', lineHeight: 1.05 }}>{data.icon ?? ''} {data.title ?? ''}</div>
+        {data.text && <div style={{ fontSize: 25, color: '#445', marginTop: 8, lineHeight: 1.2 }}>{data.text}</div>}
+        {(data.fields ?? []).map((l: string, i: number) => (
+          <div key={l} style={{ marginTop: 12 }}>
+            <div style={{ fontSize: 21, color: '#778' }}>{l}</div>
+            <div style={{ height: 48, border: '3px solid #ccd', borderRadius: 12, fontSize: 26, padding: '5px 12px', fontWeight: 700, color: '#223' }}>{i === 0 && data.typed ? typed(data.typed, 30) : ''}</div>
+          </div>
+        ))}
+        {data.button && <div style={{ marginTop: 18, background: data.color ?? '#19446E', color: '#fff', borderRadius: 14, textAlign: 'center', fontSize: 30, fontWeight: 800, padding: 10 }}>{data.button}</div>}
+      </div>
+      <Fictif />
+    </>);
   } else if (type === 'alert') {
     tint = '#C8102E'; const blink = Math.floor(f / 6) % 2;
     body = (<div style={{ color: '#fff', textAlign: 'center', paddingTop: 90 }}>

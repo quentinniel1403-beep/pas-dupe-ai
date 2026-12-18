@@ -126,6 +126,36 @@ export async function upload({ file, srt, thumb, title, description, tags, priva
   return { id, url: `https://youtube.com/shorts/${id}`, channelId: channel.id, privacy: check.status.privacyStatus, publishAt: check.status.publishAt ?? null, uploadStatus: check.status.uploadStatus };
 }
 
+// Replace a video already uploaded (e.g. made before the creator's voice was ready) WITHOUT deleting anything:
+// the old video is set back to private with no scheduled date (so it never goes public), confirmed by the API,
+// then its entry moves from data/publications.json to data/replaced.json so the episode is produced and
+// published again. Only videos listed in publications.json, on the verified channel. Deletion stays the creator's call.
+// Usage: node pipeline/youtube.mjs replace ep001-…,ep002-…
+export async function replace(ids = process.argv[3] || '') {
+  const want = ids.split(',').map((x) => x.trim()).filter(Boolean);
+  if (!want.length) return;
+  const channel = await verify({ quiet: true });
+  const yt = google.youtube({ version: 'v3', auth: oauthClient() });
+  const pubsPath = path.join(ROOT, 'data', 'publications.json'); const repPath = path.join(ROOT, 'data', 'replaced.json');
+  for (const id of want) {
+    const pubs = readJSON(pubsPath); const p = pubs.find((x) => x.id === id);
+    if (!p) { log(`${id} : rien à remplacer.`); continue; }
+    if (p.channelId !== channel.id) throw new Error(`${id} : autre chaîne, remplacement refusé.`);
+    const cur = (await yt.videos.list({ part: ['status'], id: [p.videoId] })).data.items?.[0];
+    if (cur) {
+      if (cur.status.privacyStatus === 'public') throw new Error(`${id} (${p.videoId}) est déjà public : pas de remplacement automatique.`);
+      await yt.videos.update({ part: ['status'], requestBody: { id: p.videoId, status: { privacyStatus: 'private', selfDeclaredMadeForKids: false, embeddable: true, license: 'youtube' } } });
+      const after = (await yt.videos.list({ part: ['status'], id: [p.videoId] })).data.items?.[0]?.status;
+      if (after?.privacyStatus !== 'private' || after?.publishAt) throw new Error(`${id} : déprogrammation non confirmée (${JSON.stringify(after)})`);
+    }
+    writeJSON(pubsPath, pubs.filter((x) => x.id !== id));
+    const rep = fs.existsSync(repPath) ? readJSON(repPath) : [];
+    writeJSON(repPath, [...rep, { ...p, privacy: 'private', publishAt: null, replacedOn: new Date().toISOString(), reason: 'narrateur sans la voix du créateur' }]);
+    appendHistory({ type: 'replaced', id, videoId: p.videoId, note: 'ancienne version laissée en privé, non programmée' });
+    log(`${id} : ancienne vidéo ${p.videoId} laissée en privé et déprogrammée (confirmé par l'API).`);
+  }
+}
+
 export async function analytics() {
   const pubsPath = path.join(ROOT, 'data', 'publications.json');
   const pubs = fs.existsSync(pubsPath) ? readJSON(pubsPath) : [];
@@ -150,5 +180,5 @@ export async function analytics() {
 
 if (process.argv[1]?.endsWith('youtube.mjs')) {
   const cmd = process.argv[2];
-  ({ auth, verify, analytics, update: updateMeta })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics | update [episodeId|all]');
+  ({ auth, verify, analytics, update: updateMeta, replace })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics | update [episodeId|all] | replace id1,id2');
 }

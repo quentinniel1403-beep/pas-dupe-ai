@@ -6,11 +6,12 @@ import asyncio, json, os, sys
 import edge_tts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAST = json.load(open(os.path.join(ROOT, 'config', 'voices.json')))['edge']
+_V = json.load(open(os.path.join(ROOT, 'config', 'voices.json')))
+CAST, HEROES = _V['edge'], _V.get('edge_heroes', {})
 PROXY = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy') or None
 
 async def one(job):
-    c = CAST[job['speaker']]
+    c = HEROES.get(job.get('look') or '', CAST[job['speaker']]) if job['speaker'] == 'hero' else CAST[job['speaker']]
     com = edge_tts.Communicate(job['text'], c['voice'], rate=c['rate'], pitch=c['pitch'], boundary='WordBoundary', proxy=PROXY)
     words = []
     with open(job['out'], 'wb') as f:

@@ -2,6 +2,15 @@
   "id": "ep002-faux-conseiller-bancaire",
   "topic": "Faux conseiller bancaire qui réclame un code reçu par SMS",
   "hook": "Ta banque t'appelle pour bloquer une fraude ? Ne donne surtout pas ce code !",
+  "cast": {
+    "hero": "paul",
+    "villain": "costume"
+  },
+  "style": {
+    "mood": "overcast",
+    "ramp": "soft",
+    "ink": 1.0
+  },
   "scenes": [
     {
       "id": "1-accroche",
@@ -72,7 +81,7 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Léo reçoit un appel. Le numéro affiché ressemble à celui de sa banque."
+          "text": "Paul reçoit un appel. Le numéro affiché ressemble à celui de sa banque."
         }
       ],
       "camera": {
@@ -258,7 +267,7 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Léo raccroche, puis rappelle sa banque avec le numéro au dos de sa carte ou dans son appli. Ta banque ne te demandera jamais ce code."
+          "text": "Paul raccroche, puis rappelle sa banque avec le numéro au dos de sa carte ou dans son appli. Ta banque ne te demandera jamais ce code."
         }
       ],
       "camera": {

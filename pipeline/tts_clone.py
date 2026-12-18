@@ -5,11 +5,11 @@ Quality gate: every take is transcribed (faster-whisper) and compared with the s
 A line that never reaches MIN_SCORE is NOT written, so tts.mjs uses the edge narrator voice for that line.
 Run with the dedicated venv python ($CLONE_PYTHON)."""
 import difflib, json, os, re, sys, unicodedata
-import librosa, torch, torchaudio as ta
+import librosa, soundfile as sf, torch
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
 
-MIN_SCORE, TAKES = 0.86, 4
+MIN_SCORE, TAKES = 0.6, 4  # best take kept unless unintelligible: the narrator is always the creator
 # Spellings that read better for the voice model (subtitles keep the original text).
 SAY = [(r'\bQR codes?\b', lambda m: 'ku-erre code' + ('s' if m.group(0).endswith('s') else '')), (r'\bSMS\b', 'S M S'), (r'\b17Cyber\b', 'dix-sept cyber')]
 
@@ -38,7 +38,7 @@ for job in json.load(sys.stdin):
         if sc > best[0]: best = (sc, w)
         if sc >= 0.92: break  # good enough: saves retakes
     if best[0] >= MIN_SCORE:
-        ta.save(job['out'], best[1], m.sr)
+        sf.write(job['out'], best[1].squeeze(0).cpu().numpy(), m.sr)  # soundfile: no torchcodec needed
         print(job['out'], f'score {best[0]:.2f}', flush=True)
     else:
         print(job['out'], f'REFUSED score {best[0]:.2f} -> edge voice for this line', flush=True)

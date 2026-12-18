@@ -1,0 +1,455 @@
+{
+  "id": "ep005-fausse-amende-sms",
+  "topic": "Faux SMS d'amende impayée (usurpation de l'ANTAI)",
+  "hook": "Une amende à payer par SMS ? C'est une arnaque !",
+  "cast": {
+    "hero": "karim",
+    "villain": "costume"
+  },
+  "style": {
+    "mood": "overcast",
+    "ramp": "punchy",
+    "ink": 1.1
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Une amende à payer par SMS ? C'est une arnaque !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "shock"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "FAUSSE AMENDE !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Karim reçoit un SMS : amende impayée, trente-cinq euros, majorée si tu ne payes pas aujourd'hui."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.3,
+        "side": "left",
+        "app": "sms",
+        "sender": "+33 6 44 71 02 88",
+        "text": "ANTAI : avis de contravention impayé 35 €. Évitez la majoration, payez ici :",
+        "link": "antai-amende-paiement.com"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "La peur de la majoration, ça marche à tous les coups. Allez, tes coordonnées bancaires !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le site copie le look officiel, mais il est faux. Tes données bancaires partent chez l'escroc."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "url": "antai-amende-paiement.com",
+        "title": "Paiement de l'amende",
+        "icon": "🚓",
+        "text": "Montant : 35 €",
+        "fields": [
+          "Numéro de carte",
+          "Cryptogramme"
+        ],
+        "typed": "5132 ••••",
+        "button": "Payer maintenant",
+        "color": "#1E3A8A"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Piège ! L'ANTAI ne réclame pas le paiement d'une amende par SMS. Et l'adresse du lien n'est pas le site officiel."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "FAUX SITE",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ],
+      "insert": {
+        "type": "web",
+        "from": 0.0,
+        "to": 0.45,
+        "side": "left",
+        "url": "antai-amende-paiement.com",
+        "title": "Paiement de l'amende",
+        "icon": "🚓",
+        "danger": true
+      }
+    },
+    {
+      "id": "5-protection",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : ne clique pas. Pour vérifier une amende, tape toi-même amendes point gouv point fr. Et signale le SMS au 33700."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je ne clique pas",
+          "Je tape amendes.gouv.fr",
+          "Je signale au 33700"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Une amende par SMS, c'est un piège. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Amende impayée par SMS ? NE PAYE PAS 🚨",
+    "pitch": "« Avis de contravention impayé, payez avant majoration »… Ce faux SMS imite l'ANTAI pour voler ta carte bancaire. Le vrai paiement, c'est sur le site officiel.",
+    "reflexes": [
+      "L'ANTAI ne te demande pas de payer une amende par SMS.",
+      "Pour vérifier, tape toi-même amendes.gouv.fr dans ton navigateur.",
+      "Signale le SMS au 33700 et fais opposition si tu as payé."
+    ],
+    "question": "Tu l'as reçu, toi, ce SMS d'amende ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à un conducteur que tu connais 🚗",
+    "hashtags": [
+      "#arnaque",
+      "#amende",
+      "#shorts",
+      "#antai",
+      "#fauxsms",
+      "#escroquerie",
+      "#voiture",
+      "#arnaqueinternet",
+      "#prévention",
+      "#PasDupe"
+    ],
+    "tags": [
+      "fausse amende SMS",
+      "arnaque ANTAI",
+      "amende impayée SMS",
+      "arnaque amende",
+      "amendes.gouv.fr",
+      "smishing",
+      "33700",
+      "escroquerie SMS",
+      "cybersécurité",
+      "arnaque 2026",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "ANTAI — Site officiel",
+        "url": "https://www.antai.gouv.fr/"
+      },
+      {
+        "name": "Amendes.gouv.fr — Paiement officiel des amendes",
+        "url": "https://www.amendes.gouv.fr/"
+      },
+      {
+        "name": "Economie.gouv.fr — Hameçonnage (phishing) : comment s'en protéger",
+        "url": "https://www.economie.gouv.fr/particuliers/phishing-hameconnage-filoutage"
+      }
+    ],
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.6,
+      "lines": [
+        "NE PAYE",
+        "PAS ÇA !"
+      ],
+      "stamp": "FAUSSE AMENDE"
+    }
+  }
+}

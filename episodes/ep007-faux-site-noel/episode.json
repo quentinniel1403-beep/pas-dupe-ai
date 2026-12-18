@@ -1,0 +1,451 @@
+{
+  "id": "ep007-faux-site-noel",
+  "topic": "Faux site de vente en ligne pendant les achats de Noël",
+  "hook": "Ce cadeau à moins soixante-dix pour cent ? Méfie-toi !",
+  "cast": {
+    "hero": "jules",
+    "villain": "hood"
+  },
+  "style": {
+    "mood": "night",
+    "ramp": "classic",
+    "ink": 1.3
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ce cadeau à moins soixante-dix pour cent ? Méfie-toi !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "phoneLook",
+        "expr": "shock"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "FAUX SITE !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ],
+      "screen": "desktop"
+    },
+    {
+      "id": "2-presentation",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Jules cherche un cadeau de Noël. Une pub promet la console à moins soixante-dix pour cent, stock limité !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.3,
+        "side": "left",
+        "url": "super-promo-noel.shop",
+        "title": "-70% Console",
+        "icon": "🎮",
+        "text": "Plus que 3 en stock ! Offre valable 10 min",
+        "button": "J'achète",
+        "color": "#C8102E"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ],
+      "screen": "desktop"
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Un faux magasin, des prix trop beaux… et les cartes bancaires tombent toutes seules !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le site encaisse, mais le colis n'arrivera jamais. Et ta carte peut être réutilisée."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "url": "super-promo-noel.shop/paiement",
+        "title": "Paiement",
+        "icon": "💳",
+        "fields": [
+          "Numéro de carte",
+          "Code de sécurité"
+        ],
+        "typed": "4532 ••••",
+        "button": "Payer 89 €",
+        "color": "#C8102E"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Les signes : un prix trop beau, un compte à rebours, pas de mentions légales et des avis trop parfaits."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "TROP BEAU",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ],
+      "screen": "desktop"
+    },
+    {
+      "id": "5-protection",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : vérifie les mentions légales, cherche le nom du site avec le mot arnaque, et paye par un moyen sécurisé."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je lis les mentions légales",
+          "Je cherche « nom du site + arnaque »",
+          "Je me méfie des prix fous"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ],
+      "screen": "desktop"
+    },
+    {
+      "id": "6-conclusion",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Une promo trop belle, c'est souvent un piège. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ],
+      "screen": "desktop"
+    }
+  ],
+  "youtube": {
+    "title": "Ce cadeau à -70% est une ARNAQUE 🎁 Ne paye pas !",
+    "pitch": "Une console à -70 %, « plus que 3 en stock »… Les faux sites de vente pullulent avant Noël : ils encaissent ton argent et ne livrent jamais.",
+    "reflexes": [
+      "Un prix trop beau et un compte à rebours : méfiance.",
+      "Vérifie les mentions légales et cherche « nom du site + arnaque ».",
+      "En cas de problème : Info Escroqueries au 0 805 805 817."
+    ],
+    "question": "Tu t'es déjà fait avoir par un faux site ? Raconte en commentaire 👇",
+    "share": "Envoie cette vidéo à celui qui fait ses cadeaux à la dernière minute 🎄",
+    "hashtags": [
+      "#arnaque",
+      "#noël",
+      "#shorts",
+      "#fauxsite",
+      "#achatsenligne",
+      "#escroquerie",
+      "#cadeaux",
+      "#arnaqueinternet",
+      "#prévention",
+      "#PasDupe"
+    ],
+    "tags": [
+      "faux site de vente",
+      "arnaque Noël",
+      "arnaque achat en ligne",
+      "faux site promo",
+      "arnaque cadeaux",
+      "mentions légales",
+      "DGCCRF",
+      "escroquerie internet",
+      "cybersécurité",
+      "arnaque 2026",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Economie.gouv.fr (DGCCRF) — Achats en ligne : comment vérifier la fiabilité d'un site",
+        "url": "https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/achats-en-ligne-comment-verifier-la-fiabilite-dun-site"
+      },
+      {
+        "name": "Economie.gouv.fr — Acheter en ligne en toute sécurité",
+        "url": "https://www.economie.gouv.fr/particuliers/acheter-en-ligne-en-toute-securite"
+      },
+      {
+        "name": "INC — Achats de Noël en ligne : nos conseils",
+        "url": "https://www.inc-conso.fr/content/achats-de-noel-en-ligne-nos-conseils-pour-securiser-vos-achats"
+      }
+    ],
+    "thumbnail": {
+      "scene": "2-presentation",
+      "at": 0.6,
+      "lines": [
+        "FAUX SITE",
+        "DE NOËL !"
+      ],
+      "stamp": "PRIX PIÉGÉ"
+    }
+  }
+}

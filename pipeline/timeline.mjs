@@ -17,7 +17,7 @@ export function timeline(id) {
     t += TAIL[sc.id] ?? 0.3;
     scenes.push({ ...sc, start, end: t, startFrame: Math.round(start * FPS), endFrame: Math.round(t * FPS) });
   }
-  const tl = { id, fps: FPS, duration: t, durationInFrames: Math.round(t * FPS), voiceEngine: voice.engine, scenes, lines, words };
+  const tl = { id, fps: FPS, cast: ep.cast ?? {}, style: ep.style ?? {}, duration: t, durationInFrames: Math.round(t * FPS), voiceEngine: voice.engine, scenes, lines, words };
   writeJSON(path.join(buildDir(id), 'timeline.json'), tl);
   return tl;
 }

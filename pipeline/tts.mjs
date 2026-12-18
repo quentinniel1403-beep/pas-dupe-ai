@@ -61,7 +61,7 @@ export async function tts(id) {
   const out = [];
   const pyDir = path.dirname(new URL(import.meta.url).pathname);
   if (engine === 'edge') {
-    const jobs = ep.scenes.flatMap((sc) => sc.lines.map((line, i) => ({ text: line.text, speaker: line.speaker, out: path.join(dir, `${sc.id}-${i}.edge.mp3`) })));
+    const jobs = ep.scenes.flatMap((sc) => sc.lines.map((line, i) => ({ text: line.text, speaker: line.speaker, look: ep.cast?.hero, out: path.join(dir, `${sc.id}-${i}.edge.mp3`) })));
     try {
       execFileSync('python3', [path.join(pyDir, 'tts_edge.py')], { input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit'], timeout: 300000 });
     } catch (e) {

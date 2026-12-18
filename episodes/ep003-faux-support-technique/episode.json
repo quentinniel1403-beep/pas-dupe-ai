@@ -2,6 +2,15 @@
   "id": "ep003-faux-support-technique",
   "topic": "Fausse alerte virus et faux support technique",
   "hook": "Cette alerte sur ton ordinateur peut être une arnaque !",
+  "cast": {
+    "hero": "lina",
+    "villain": "hood"
+  },
+  "style": {
+    "mood": "night",
+    "ramp": "punchy",
+    "ink": 1.15
+  },
   "scenes": [
     {
       "id": "1-accroche",
@@ -66,7 +75,7 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Léo navigue tranquillement quand, soudain, l'écran devient rouge : virus détecté, appelez immédiatement le support !"
+          "text": "Lina navigue tranquillement quand, soudain, l'écran devient rouge : virus détecté, appelez immédiatement le support !"
         }
       ],
       "camera": {

@@ -1,8 +1,57 @@
 {
-  "_doc": "Casting des voix neuronales (moteur 'edge'), combinaison B choisie le 2026-12-18. Change ici la voix d'un personnage : voice = nom de voix fr-FR, rate = vitesse, pitch = hauteur.",
+  "_doc": "Casting des voix neuronales (moteur 'edge'), combinaison B choisie le 2026-12-18. Change ici la voix d'un personnage : voice = nom de voix fr-FR, rate = vitesse, pitch = hauteur. edge_heroes : voix du héros selon le personnage choisi dans episode.cast.hero.",
   "edge": {
-    "narrator": { "voice": "fr-FR-DeniseNeural", "rate": "+25%", "pitch": "+0Hz" },
-    "villain": { "voice": "fr-FR-RemyMultilingualNeural", "rate": "+5%", "pitch": "-8Hz" },
-    "hero": { "voice": "fr-FR-HenriNeural", "rate": "+20%", "pitch": "+0Hz" }
+    "narrator": {
+      "voice": "fr-FR-DeniseNeural",
+      "rate": "+25%",
+      "pitch": "+0Hz"
+    },
+    "villain": {
+      "voice": "fr-FR-RemyMultilingualNeural",
+      "rate": "+5%",
+      "pitch": "-8Hz"
+    },
+    "hero": {
+      "voice": "fr-FR-HenriNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz"
+    }
+  },
+  "edge_heroes": {
+    "leo": {
+      "voice": "fr-FR-HenriNeural",
+      "rate": "+20%",
+      "pitch": "+0Hz"
+    },
+    "ines": {
+      "voice": "fr-FR-VivienneMultilingualNeural",
+      "rate": "+18%",
+      "pitch": "+0Hz"
+    },
+    "lina": {
+      "voice": "fr-FR-VivienneMultilingualNeural",
+      "rate": "+22%",
+      "pitch": "+15Hz"
+    },
+    "mamie": {
+      "voice": "fr-FR-DeniseNeural",
+      "rate": "+5%",
+      "pitch": "-12Hz"
+    },
+    "karim": {
+      "voice": "fr-FR-YvesNeural",
+      "rate": "+15%",
+      "pitch": "+0Hz"
+    },
+    "jules": {
+      "voice": "fr-FR-HenriNeural",
+      "rate": "+22%",
+      "pitch": "+18Hz"
+    },
+    "paul": {
+      "voice": "fr-FR-YvesNeural",
+      "rate": "+8%",
+      "pitch": "-14Hz"
+    }
   }
 }

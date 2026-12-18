@@ -1,0 +1,85 @@
+# PAS DUPE AI — prepare several days at once: every episode is rendered in parallel (creator's voice required),
+# then published one by one, each on its own day at 17:30 Paris (scheduled, visible in YouTube Studio).
+# If YouTube's daily quota is reached, the remaining ready videos are published by the next daily run.
+name: PAS DUPE semaine
+on:
+  workflow_dispatch:
+    inputs:
+      episodes: { description: 'Épisodes à fabriquer (vide = tous ceux non publiés)', required: false, default: '' }
+      replace: { description: 'Anciennes versions à remplacer (laissées en privé, jamais supprimées), séparées par des virgules', required: false, default: '' }
+      first_slot: { description: 'Heure du premier créneau si le jour est libre (ISO UTC, optionnel)', required: false, default: '' }
+permissions: { contents: write, actions: read }
+env:
+  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+  EXPECTED_GOOGLE_EMAIL: ${{ secrets.EXPECTED_GOOGLE_EMAIL }}
+  EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
+  PASDUPE_VOICE_KEY: ${{ secrets.PASDUPE_VOICE_KEY }}
+  PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'scheduled' }}
+  KOKORO_DIR: ${{ github.workspace }}/.kokoro
+  RENDER_CONCURRENCY: '4'
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { ids: '${{ steps.p.outputs.ids }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: { WANT: '${{ inputs.episodes }}', REPLACE: '${{ inputs.replace }}' }
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pubs = JSON.parse(fs.readFileSync("data/publications.json", "utf8")).map((p) => p.id);
+            const rep = (process.env.REPLACE || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const want = (process.env.WANT || "").split(",").map((s) => s.trim()).filter(Boolean);
+            const all = fs.readdirSync("episodes").filter((d) => fs.existsSync(`episodes/${d}/episode.json`));
+            const ids = (want.length ? want : all.filter((d) => !pubs.includes(d) || rep.includes(d))).sort();
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "ids=" + JSON.stringify(ids) + "\n");
+            console.log(ids);'
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { id: '${{ fromJSON(needs.plan.outputs.ids) }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: node pipeline/produce.mjs ${{ matrix.id }}
+      - name: Voix du créateur bien présente ?
+        run: node -e 'const t=require("./episodes/${{ matrix.id }}/build/timeline.json"); console.log("voix :", t.voiceEngine); if (process.env.PASDUPE_VOICE_KEY && t.voiceEngine !== "clone+edge") process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ep-${{ matrix.id }}
+          retention-days: 30
+          path: |
+            out/${{ matrix.id }}.*
+            episodes/${{ matrix.id }}/build/qa.json
+            episodes/${{ matrix.id }}/build/timeline.json
+            episodes/${{ matrix.id }}/thumbnail.jpg
+  publish:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency: { group: pasdupe-publish, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'ep-*', merge-multiple: true, path: . }
+      - name: Anciennes versions laissées en privé et déprogrammées (rien n'est supprimé)
+        if: inputs.replace != ''
+        run: node pipeline/youtube.mjs replace "${{ inputs.replace }}"
+      - name: Publication programmée, un jour par vidéo
+        env: { PUBLISH_ONLY: '1', FIRST_SLOT: '${{ inputs.first_slot }}' }
+        run: node pipeline/daily.mjs
+      - name: Sauvegarder (publications, miniatures)
+        if: always()
+        run: |
+          git config user.name "PAS DUPE AI" && git config user.email "actions@users.noreply.github.com"
+          git add data/ episodes/*/thumbnail.jpg && git commit -m "PAS DUPE AI: semaine préparée $(date -u +%F) [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done; exit 1

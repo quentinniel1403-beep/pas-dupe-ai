@@ -1,0 +1,445 @@
+{
+  "id": "ep004-faux-sms-colis",
+  "topic": "Faux SMS de livraison de colis (smishing)",
+  "hook": "Tu attends un colis ? Ce SMS est peut-être un piège !",
+  "cast": {
+    "hero": "ines",
+    "villain": "livreur"
+  },
+  "style": {
+    "mood": "day",
+    "ramp": "soft",
+    "ink": 1.0
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "street",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tu attends un colis ? Ce SMS est peut-être un piège !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "shock"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "FAUX SMS !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "street",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Inès attend un cadeau de Noël. Un SMS arrive : votre colis est bloqué, payez un euro quatre-vingt-dix de frais."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.3,
+        "side": "left",
+        "app": "sms",
+        "sender": "+33 7 52 18 44 09",
+        "text": "Colis en attente : frais de livraison 1,90 €. Réglez sous 24h :",
+        "link": "colis-suivi-fr.info/pay"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Un tout petit paiement, et hop : j'ai son numéro de carte bancaire !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le lien ouvre un faux site de livraison. Le vrai but : voler ta carte."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "url": "colis-suivi-fr.info/pay",
+        "title": "Frais de livraison",
+        "icon": "📦",
+        "text": "Montant : 1,90 €",
+        "fields": [
+          "Numéro de carte",
+          "Date d'expiration"
+        ],
+        "typed": "4970 ••••",
+        "button": "Payer",
+        "color": "#C8102E"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "street",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Attention : le SMS vient d'un numéro de portable ordinaire, et un transporteur ne te demande pas de payer par un lien dans un SMS."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "NE CLIQUE PAS",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "street",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : ne clique pas, vérifie ton suivi sur le site officiel du transporteur, et transfère le SMS au 33700."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je ne clique pas",
+          "Je vérifie sur le site officiel",
+          "Je transfère au 33700"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "street",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Un colis à payer par SMS, c'est louche. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Ton colis est bloqué ? Ce SMS est une ARNAQUE 📦",
+    "pitch": "« Votre colis est en attente, réglez 1,90 € de frais »… À Noël, ce faux SMS de livraison explose. Le lien mène à un faux site qui vole ta carte bancaire.",
+    "reflexes": [
+      "Un transporteur ne te fait pas payer par un lien reçu par SMS.",
+      "Vérifie ton suivi en tapant toi-même l'adresse du site officiel.",
+      "Transfère le SMS au 33700, et fais opposition si tu as donné ta carte."
+    ],
+    "question": "Tu as déjà reçu ce faux SMS de colis ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à quelqu'un qui attend ses cadeaux de Noël 🎁",
+    "hashtags": [
+      "#arnaque",
+      "#colis",
+      "#shorts",
+      "#smishing",
+      "#fauxsms",
+      "#noël",
+      "#escroquerie",
+      "#arnaqueinternet",
+      "#prévention",
+      "#PasDupe"
+    ],
+    "tags": [
+      "faux SMS colis",
+      "arnaque colis",
+      "arnaque livraison",
+      "smishing",
+      "frais de livraison SMS",
+      "33700",
+      "arnaque Noël",
+      "escroquerie SMS",
+      "cybersécurité",
+      "arnaque 2026",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Economie.gouv.fr — Hameçonnage (phishing) : comment s'en protéger",
+        "url": "https://www.economie.gouv.fr/particuliers/phishing-hameconnage-filoutage"
+      },
+      {
+        "name": "La Poste — Cybersécurité : arnaques à la livraison",
+        "url": "https://www.laposte.fr/cybersecurite/arnaque-livraison-a-domicile"
+      },
+      {
+        "name": "33700 — Signalement des SMS et appels indésirables",
+        "url": "https://www.33700.fr/"
+      }
+    ],
+    "thumbnail": {
+      "scene": "2-presentation",
+      "at": 0.6,
+      "lines": [
+        "NE CLIQUE",
+        "PAS !"
+      ],
+      "stamp": "FAUX COLIS"
+    }
+  }
+}

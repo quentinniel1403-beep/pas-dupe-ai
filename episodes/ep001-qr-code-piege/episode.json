@@ -2,6 +2,15 @@
   "id": "ep001-qr-code-piege",
   "topic": "Quishing : faux QR code collé sur un parcmètre",
   "hook": "Tu scannes ce QR code ? Attention, il peut cacher une arnaque !",
+  "cast": {
+    "hero": "leo",
+    "villain": "hood"
+  },
+  "style": {
+    "mood": "day",
+    "ramp": "classic",
+    "ink": 1.0
+  },
   "scenes": [
     {
       "id": "1-accroche",

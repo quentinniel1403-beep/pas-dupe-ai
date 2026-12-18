@@ -1,12 +1,20 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 
-// 3-step cel ramp shared by every material (the PAS DUPE "toon" look).
-let ramp: THREE.DataTexture | null = null;
+// Cel ramp shared by every material (the PAS DUPE "toon" look). Episodes can pick a variant (episode.style.ramp)
+// so the channel's videos don't all look identical: 'classic' 3 hard steps, 'soft' 4 steps, 'punchy' high contrast.
+const RAMPS: Record<string, number[]> = { classic: [90, 175, 255], soft: [80, 140, 200, 255], punchy: [60, 255] };
+let rampName = 'classic'; let ramp: THREE.DataTexture | null = null;
+export let INK_SCALE = 1;
+export const setStyle = (style?: { ramp?: string; ink?: number }) => {
+  const r = style?.ramp && RAMPS[style.ramp] ? style.ramp : 'classic';
+  if (r !== rampName) { rampName = r; ramp = null; matCache.clear(); }
+  INK_SCALE = style?.ink ?? 1;
+};
 export const gradient = () => {
   if (ramp) return ramp;
-  const d = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]);
-  ramp = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat);
+  const steps = RAMPS[rampName]; const d = new Uint8Array(steps.flatMap((v) => [v, v, v, 255]));
+  ramp = new THREE.DataTexture(d, steps.length, 1, THREE.RGBAFormat);
   ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true; return ramp;
 };
 const matCache = new Map<string, THREE.Material>();
@@ -28,7 +36,7 @@ export const T: React.FC<TP> = ({ geo, color, emissive, ink = 0.025, position, r
   return (
     <group position={position} rotation={rotation} scale={scale}>
       <mesh geometry={geo} material={mat} castShadow={cast} receiveShadow={receive} />
-      {ink > 0 && (opacity ?? 1) > 0.5 && <mesh geometry={geo} material={inkMat} scale={1 + ink * 2} />}
+      {ink > 0 && (opacity ?? 1) > 0.5 && <mesh geometry={geo} material={inkMat} scale={1 + ink * 2 * INK_SCALE} />}
     </group>
   );
 };

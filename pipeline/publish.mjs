@@ -8,15 +8,26 @@ import { metadata } from './metadata.mjs';
 const pubsPath = path.join(ROOT, 'data', 'publications.json');
 export const publications = () => (fs.existsSync(pubsPath) ? readJSON(pubsPath) : []);
 
-// Next publish slot: 16:30 UTC (17:30 Paris in winter, 18:30 in summer) today if at least 1 h away, else tomorrow.
+// Next publish slot: 16:30 UTC (17:30 Paris in winter) on the first day, from today, that has no video scheduled
+// or published yet (and is at least 1 h away). One video per day, never two on the same day.
 // Only used in PUBLISH_MODE=scheduled: the video stays private until YouTube makes it public at that time.
-const nextSlot = () => { const d = new Date(); d.setUTCHours(16, 30, 0, 0); if (d - Date.now() < 3600e3) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString(); };
+const nextSlot = () => {
+  const taken = new Set(publications().map((p) => (p.publishAt ?? `${p.date}T`).slice(0, 10)));
+  // FIRST_SLOT (ISO, optional): an exact time for the first free day, e.g. a later slot today.
+  const first = process.env.FIRST_SLOT && new Date(process.env.FIRST_SLOT);
+  if (first && first - Date.now() >= 3600e3 && !taken.has(first.toISOString().slice(0, 10))) return first.toISOString();
+  const d = new Date(); d.setUTCHours(16, 30, 0, 0);
+  while (d - Date.now() < 3600e3 || taken.has(d.toISOString().slice(0, 10))) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString();
+};
 
 export async function publish(id) {
   if (publications().some((p) => p.id === id)) { log(`${id} déjà publié, ignoré.`); return null; }
   const qa = readJSON(path.join(buildDir(id), 'qa.json'));
   if (!qa.ok) throw new Error(`QA bloquante échouée pour ${id} : ${qa.checks.filter((c) => !c.ok && c.blocking).map((c) => c.name).join(', ')}`);
   const tl = readJSON(path.join(buildDir(id), 'timeline.json'));
+  // The creator's own voice is mandatory once it is configured: never publish a narrator in another voice.
+  if (process.env.PASDUPE_VOICE_KEY && tl.voiceEngine !== 'clone+edge') throw new Error('Voix du créateur absente (narrateur cloné non généré) : publication refusée.');
   if (tl.voiceEngine === 'espeak-provisional' && process.env.ALLOW_DRAFT_VOICE !== '1') throw new Error('Voix provisoire espeak : publication refusée (installe Piper ou ElevenLabs).');
   const mode = process.env.PUBLISH_MODE || 'private'; // private | scheduled | public
   const meta = metadata(id, tl.voiceEngine);

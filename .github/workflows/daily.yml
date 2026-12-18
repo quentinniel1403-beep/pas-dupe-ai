@@ -18,7 +18,7 @@ jobs:
       EXPECTED_GOOGLE_EMAIL: ${{ secrets.EXPECTED_GOOGLE_EMAIL }}
       EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}   # optionnel ; vide = voix Piper gratuite
-      PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'private' }}      # private | scheduled | public
+      PUBLISH_MODE: ${{ vars.PUBLISH_MODE || 'scheduled' }}    # private | scheduled (public auto à 17h30 Paris) | public
       KOKORO_DIR: ${{ github.workspace }}/.kokoro
       RENDER_CONCURRENCY: '4'
     steps:

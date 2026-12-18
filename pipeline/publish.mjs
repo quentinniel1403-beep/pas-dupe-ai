@@ -8,8 +8,9 @@ import { metadata } from './metadata.mjs';
 const pubsPath = path.join(ROOT, 'data', 'publications.json');
 export const publications = () => (fs.existsSync(pubsPath) ? readJSON(pubsPath) : []);
 
-// Next publish slot: tomorrow 18:00 Paris time (≈16:00/17:00 UTC). Only used in PUBLISH_MODE=scheduled.
-const nextSlot = () => { const d = new Date(); d.setUTCDate(d.getUTCDate() + 1); d.setUTCHours(16, 30, 0, 0); return d.toISOString(); };
+// Next publish slot: 16:30 UTC (17:30 Paris in winter, 18:30 in summer) today if at least 1 h away, else tomorrow.
+// Only used in PUBLISH_MODE=scheduled: the video stays private until YouTube makes it public at that time.
+const nextSlot = () => { const d = new Date(); d.setUTCHours(16, 30, 0, 0); if (d - Date.now() < 3600e3) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString(); };
 
 export async function publish(id) {
   if (publications().some((p) => p.id === id)) { log(`${id} déjà publié, ignoré.`); return null; }

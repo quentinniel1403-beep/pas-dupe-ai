@@ -144,7 +144,7 @@ export async function replace(ids = process.argv[3] || '') {
     const cur = (await yt.videos.list({ part: ['status'], id: [p.videoId] })).data.items?.[0];
     if (cur) {
       if (cur.status.privacyStatus === 'public') throw new Error(`${id} (${p.videoId}) est déjà public : pas de remplacement automatique.`);
-      await yt.videos.update({ part: ['status'], requestBody: { id: p.videoId, status: { privacyStatus: 'private', selfDeclaredMadeForKids: false, embeddable: true, license: 'youtube' } } });
+      await yt.videos.update({ part: ['status'], requestBody: { id: p.videoId, status: { privacyStatus: 'private', publishAt: null, selfDeclaredMadeForKids: false, embeddable: true, license: 'youtube' } } });
       const after = (await yt.videos.list({ part: ['status'], id: [p.videoId] })).data.items?.[0]?.status;
       if (after?.privacyStatus !== 'private' || after?.publishAt) throw new Error(`${id} : déprogrammation non confirmée (${JSON.stringify(after)})`);
     }

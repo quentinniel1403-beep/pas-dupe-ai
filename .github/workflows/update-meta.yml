@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       episode: { description: "ID de l'épisode (ou all)", default: all }
-      what: { description: "update = titres et descriptions + miniatures, thumbs = miniatures seulement", default: update }
+      what: { description: "update = titres et descriptions + miniatures, thumbs = miniatures seulement, status = statut réel (lecture seule)", default: update }
 permissions: { contents: read }
 jobs:
   update:

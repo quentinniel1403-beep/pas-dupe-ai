@@ -134,6 +134,15 @@ export async function thumbs(which = process.argv[3] || 'all') {
     await setThumbnail(yt, p.videoId, path.join(ROOT, 'episodes', p.id, 'thumbnail.jpg'));
 }
 
+// Read-only: real privacy / scheduled date of the videos of data/publications.json, as YouTube reports them.
+export async function status(which = process.argv[3] || 'all') {
+  const channel = await verify({ quiet: true });
+  const yt = google.youtube({ version: 'v3', auth: oauthClient() });
+  const pubs = readJSON(path.join(ROOT, 'data', 'publications.json')).filter((x) => (which === 'all' || x.id === which) && x.channelId === channel.id);
+  const items = (await yt.videos.list({ part: ['status'], id: pubs.map((p) => p.videoId) })).data.items ?? [];
+  for (const p of pubs) { const st = items.find((i) => i.id === p.videoId)?.status; log('Statut :', p.id, p.videoId, st?.privacyStatus ?? 'introuvable', st?.publishAt ?? ''); }
+}
+
 // Replace a video already uploaded (e.g. made before the creator's voice was ready) WITHOUT deleting anything:
 // the old video is set back to private with no scheduled date (so it never goes public), confirmed by the API,
 // then its entry moves from data/publications.json to data/replaced.json so the episode is produced and
@@ -188,5 +197,5 @@ export async function analytics() {
 
 if (process.argv[1]?.endsWith('youtube.mjs')) {
   const cmd = process.argv[2];
-  ({ auth, verify, analytics, update: updateMeta, replace, thumbs })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics | update [episodeId|all] | replace id1,id2');
+  ({ auth, verify, analytics, update: updateMeta, replace, thumbs, status })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics | update [episodeId|all] | replace id1,id2');
 }

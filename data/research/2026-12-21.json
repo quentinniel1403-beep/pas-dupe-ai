@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-21T18:15:17.856Z",
+  "candidates": [
+    {
+      "source": "Cybermalveillance.gouv.fr — actualités",
+      "title": "Black Friday et fêtes de fin d&rsquo;année 2026 : 7 conseils pour éviter les cyber-arnaques",
+      "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/7-conseils-pour-eviter-les-cyberescroqueries",
+      "date": "2026-11-09T15:00:00.000Z"
+    },
+    {
+      "source": "Cybermalveillance.gouv.fr — actualités",
+      "title": "Hameçonnage aux faux votes pour des concours sur WhatsApp",
+      "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/vigilance-faux-vote-whatsapp",
+      "date": "2026-10-27T17:11:57.000Z"
+    }
+  ],
+  "allItems": 45,
+  "failed": [
+    {
+      "source": "Service-Public.fr — actualités",
+      "error": "Status code 404"
+    }
+  ],
+  "covered": [
+    "Quishing : faux QR code collé sur un parcmètre",
+    "Faux conseiller bancaire qui réclame un code reçu par SMS",
+    "Fausse alerte virus et faux support technique",
+    "Faux SMS de livraison de colis (smishing)",
+    "Faux SMS d'amende impayée (usurpation de l'ANTAI)",
+    "Arnaque « Coucou maman » : faux enfant sur un nouveau numéro",
+    "Faux site de vente en ligne pendant les achats de Noël",
+    "Faux acheteur sur un site de petites annonces (faux lien de paiement)"
+  ],
+  "evergreenBacklog": [
+    "sextorsion par e-mail",
+    "piratage de compte WhatsApp par code",
+    "rançongiciel et sauvegardes"
+  ]
+}

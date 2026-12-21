@@ -30,3 +30,5 @@
 {"ts":"2026-12-19T14:40:29.281Z","type":"daily-run","date":"2026-12-19T14:40:26.550Z","produced":[],"published":[],"errors":[]}
 {"ts":"2026-12-20T14:51:56.953Z","type":"warning","step":"research","failed":[{"source":"Service-Public.fr — actualités","error":"Status code 404"}]}
 {"ts":"2026-12-20T14:51:57.356Z","type":"daily-run","date":"2026-12-20T14:51:54.276Z","produced":[],"published":[],"errors":[]}
+{"ts":"2026-12-21T18:15:17.857Z","type":"warning","step":"research","failed":[{"source":"Service-Public.fr — actualités","error":"Status code 404"}]}
+{"ts":"2026-12-21T18:15:18.315Z","type":"daily-run","date":"2026-12-21T18:15:15.212Z","produced":[],"published":[],"errors":[]}

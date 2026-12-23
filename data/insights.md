@@ -1,4 +1,5 @@
-# Ce qui marche (mis à jour le 2026-12-22)
+# Ce qui marche (mis à jour le 2026-12-23)
 
-- Quishing : faux QR code collé sur un parcmètre : 12 vues, 93 % regardé, +0 abonnés
-- Faux conseiller bancaire qui réclame un code reçu par SMS : 3 vues, 0 % regardé, +0 abonnés
+- Fausse alerte virus et faux support technique : 34 vues, 21 % regardé, +0 abonnés
+- Quishing : faux QR code collé sur un parcmètre : 13 vues, 93 % regardé, +0 abonnés
+- Faux conseiller bancaire qui réclame un code reçu par SMS : 4 vues, 0 % regardé, +0 abonnés

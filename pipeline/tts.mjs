@@ -69,18 +69,19 @@ export async function tts(id) {
       engine = kokoro ? 'kokoro' : piper ? 'piper' : 'espeak-provisional';
     }
   }
-  // Narrator = creator's cloned voice (Chatterbox, MIT) when the private reference + engine are available.
+  // EVERY voice (narrator, hero, le Filou) = the creator's cloned voice (Chatterbox, MIT) when the private
+  // reference + engine are available. Edge only provides a fallback that is never published (engine 'clone-partial').
   let cloned = false;
   const ref = process.env.PASDUPE_VOICE_REF; const clonePy = process.env.CLONE_PYTHON;
   if (engine === 'edge' && ref && clonePy && fs.existsSync(ref) && process.env.TTS_CLONE !== '0') {
-    const jobs = ep.scenes.flatMap((sc) => sc.lines.map((line, i) => ({ text: line.text, speaker: line.speaker, out: path.join(dir, `${sc.id}-${i}.clone.wav`) })))
-      .filter((j) => j.speaker === 'narrator');
+    const jobs = ep.scenes.flatMap((sc) => sc.lines.map((line, i) => ({ text: line.text, speaker: line.speaker, out: path.join(dir, `${sc.id}-${i}.clone.wav`) })));
     try {
       execFileSync(clonePy, [path.join(pyDir, 'tts_clone.py')], { input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit'], timeout: 2400000 });
       cloned = true;
-    } catch (e) { log(`cloned narrator failed (${e.message.split('\n')[0]}), keeping edge narrator`); }
+    } catch (e) { log(`cloned voice failed (${e.message.split('\n')[0]})`); }
   }
-  log(`TTS ${id} via ${engine}${cloned ? ' + narrateur cloné' : ''}`);
+  log(`TTS ${id} via ${engine}${cloned ? ' + voix clonée du créateur' : ''}`);
+  let allCloned = cloned;
   if (engine === 'kokoro') {
     // One Python process for the whole episode (model loads once).
     const jobs = ep.scenes.flatMap((sc) => sc.lines.map((line, i) => ({ text: line.text, speaker: line.speaker, out: path.join(dir, `${sc.id}-${i}.raw.wav`) })));
@@ -93,12 +94,15 @@ export async function tts(id) {
       if (engine === 'elevenlabs') {
         words = await eleven(line.text, line.speaker, `${base}.mp3`);
         sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.mp3`, '-ar', '48000', '-ac', '1', wav]);
-      } else if (cloned && line.speaker === 'narrator' && fs.existsSync(`${base}.clone.wav`)) {
+      } else if (cloned && fs.existsSync(`${base}.clone.wav`)) {
         // Trim leading/trailing silence, add a 120 ms lead-in, light polish; timings estimated from the text.
-        sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.clone.wav`, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=120,apad=pad_dur=0.12,highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,loudnorm=I=-16', '-ar', '48000', '-ac', '1', wav]);
+        // Same voice for every role; le Filou a little deeper, the hero a little brighter (pitch only, same tempo).
+        const pitch = { villain: 'asetrate=24000*0.89,aresample=24000,atempo=1.1236,', hero: 'asetrate=24000*1.06,aresample=24000,atempo=0.9434,' }[line.speaker] ?? '';
+        sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.clone.wav`, '-af', pitch + 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,adelay=120,apad=pad_dur=0.12,highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,loudnorm=I=-16', '-ar', '48000', '-ac', '1', wav]);
         fs.rmSync(`${base}.clone.wav`);
         for (const x of [`${base}.edge.mp3`, `${base}.edge.mp3.words.json`]) if (fs.existsSync(x)) fs.rmSync(x);
       } else if (engine === 'edge') {
+        if (cloned) { allCloned = false; log(`ligne non clonée (${sc.id}-${i}) : épisode non publiable`); }
         // 120 ms lead-in so the first word never starts on frame 0; shift word timings by the same amount.
         sh('ffmpeg', ['-y', '-v', 'error', '-i', `${base}.edge.mp3`, '-af', 'adelay=120,highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,loudnorm=I=-16', '-ar', '48000', '-ac', '1', wav]);
         words = JSON.parse(fs.readFileSync(`${base}.edge.mp3.words.json`, 'utf8')).map((w) => ({ w: w.w, start: w.start + 0.12, end: w.end + 0.12 }));
@@ -129,7 +133,7 @@ export async function tts(id) {
       out.push({ scene: sc.id, line: i, speaker: line.speaker, text: line.text, file: path.relative(buildDir(id), wav), duration, words });
     }
   }
-  if (cloned) engine = 'clone+edge';
+  if (cloned) engine = allCloned ? 'clone' : 'clone-partial';
   writeJSON(path.join(buildDir(id), 'voice.json'), { engine, lines: out });
   return engine;
 }

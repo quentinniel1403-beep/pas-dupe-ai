@@ -1,0 +1,445 @@
+{
+  "id": "ep011-faux-placement-celebrite",
+  "topic": "Faux placement miracle vanté par une célébrité truquée (deepfake)",
+  "hook": "Une star te conseille ce placement ? C'est un faux !",
+  "cast": {
+    "hero": "paul",
+    "villain": "hood"
+  },
+  "style": {
+    "mood": "night",
+    "ramp": "soft",
+    "ink": 0.95
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Une star te conseille ce placement ? C'est un faux !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "shock"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "DEEPFAKE !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Paul voit une pub : une célébrité explique qu'elle a doublé son argent en un mois grâce à une plateforme miracle."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.3,
+        "side": "left",
+        "url": "actu-finance-direct.news",
+        "title": "Il a doublé son épargne en 30 jours !",
+        "icon": "📈",
+        "text": "Vidéo exclusive : la méthode secrète d'une star",
+        "button": "Je m'inscris",
+        "color": "#0F7B3F"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "La vidéo est truquée par intelligence artificielle. Et maintenant, verse ton premier dépôt !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "La célébrité n'a jamais dit ça. La plateforme encaisse ton argent et affiche de faux gains."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "url": "invest-ia-premium.com",
+        "title": "Votre portefeuille : +184 %",
+        "icon": "🤖",
+        "fields": [
+          "Montant à investir"
+        ],
+        "typed": "1 000 €",
+        "button": "Investir",
+        "color": "#0F7B3F"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Piège ! Une célébrité dans une pub n'est jamais une garantie. Et un placement sans risque qui rapporte beaucoup, ça n'existe pas."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "PLACEMENT MIRACLE",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : vérifie la plateforme sur les listes de l'AMF avant d'investir, méfie-toi des pubs avec des stars, et ne verse rien dans l'urgence."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je vérifie sur le site de l'AMF",
+          "Une star n'est pas une garantie",
+          "Je ne verse rien dans l'urgence"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le placement miracle n'existe pas. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Cette STAR te conseille un placement ? C'est un FAUX 🤖",
+    "pitch": "Une célébrité « dévoile » sa méthode pour doubler son argent… La vidéo est truquée par IA et la plateforme encaisse ton argent en affichant de faux gains.",
+    "reflexes": [
+      "Une célébrité dans une pub n'est JAMAIS une garantie : la vidéo peut être truquée.",
+      "Vérifie la plateforme sur les listes de l'AMF avant d'investir.",
+      "Un placement sans risque qui rapporte beaucoup n'existe pas."
+    ],
+    "question": "Tu as déjà vu ce genre de pub avec une star ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à quelqu'un qui veut placer son argent 💶",
+    "hashtags": [
+      "#arnaque",
+      "#deepfake",
+      "#shorts",
+      "#crypto",
+      "#placement",
+      "#escroquerie",
+      "#IA",
+      "#arnaqueinternet",
+      "#prévention",
+      "#PasDupe"
+    ],
+    "tags": [
+      "faux placement",
+      "arnaque crypto",
+      "deepfake célébrité",
+      "fausse publicité star",
+      "AMF liste noire",
+      "arnaque investissement",
+      "placement miracle",
+      "escroquerie financière",
+      "cybersécurité",
+      "arnaque 2026",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "AMF — Faux articles de presse vantant de pseudo bons plans pour s'enrichir",
+        "url": "https://www.amf-france.org/fr/sites/institutionnel/files/pdf/79770/fr/L%27AMF_appelle_l%27attention_des_epargnants_sur_la_multiplication_des_arnaques_prenant_la_forme_de_faux_articles_de_presse_vantant_les_merites_de_pseudo_bons_plans_pour_s%27enrichir.pdf"
+      },
+      {
+        "name": "AMF — Listes noires et mises en garde",
+        "url": "https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/listes-noires-et-mises-en-garde"
+      },
+      {
+        "name": "INC avec l'AMF — Comment repérer une arnaque et s'en protéger",
+        "url": "https://www.inc-conso.fr/node/22272"
+      }
+    ],
+    "thumbnail": {
+      "scene": "2-presentation",
+      "at": 0.6,
+      "lines": [
+        "FAUSSE STAR,",
+        "VRAI PIÈGE !"
+      ],
+      "stamp": "DEEPFAKE"
+    }
+  }
+}

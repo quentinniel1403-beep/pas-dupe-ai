@@ -1,0 +1,444 @@
+{
+  "id": "ep012-fausse-carte-vitale",
+  "topic": "Faux SMS ou mail : « votre carte Vitale expire » (usurpation d'Ameli)",
+  "hook": "Ta carte Vitale va expirer ? C'est faux !",
+  "cast": {
+    "hero": "mamie",
+    "villain": "casquette"
+  },
+  "style": {
+    "mood": "sunset",
+    "ramp": "punchy",
+    "ink": 1.1
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ta carte Vitale va expirer ? C'est faux !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "shock"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "FAUX AMELI !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mamie reçoit un SMS : votre carte Vitale expire bientôt, commandez la nouvelle, frais d'envoi un euro quatre-vingt-dix."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.3,
+        "side": "left",
+        "app": "sms",
+        "sender": "+33 7 58 22 91 40",
+        "text": "Assurance Maladie : votre carte Vitale expire. Renouvelez-la avant le 31 (frais 1,90 €) :",
+        "link": "amelifr-renouvellement.com"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Quelques infos personnelles, une carte bancaire, et le tour est joué !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le faux site récupère son identité et sa carte bancaire. Ces données servent ensuite à d'autres arnaques."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "url": "amelifr-renouvellement.com",
+        "title": "Nouvelle carte Vitale",
+        "icon": "💳",
+        "text": "Frais d'envoi : 1,90 €",
+        "fields": [
+          "Numéro de sécurité sociale",
+          "Numéro de carte bancaire"
+        ],
+        "typed": "1 52 ••",
+        "button": "Commander",
+        "color": "#0C6CB5"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Piège ! La carte Vitale n'a pas de date d'expiration. Et l'Assurance Maladie ne te demande pas de payer par un lien dans un SMS."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "FAUX SMS",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : ne clique pas, supprime le message, et vérifie toujours sur ton compte ameli en tapant toi-même l'adresse."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je ne clique pas",
+          "La carte Vitale n'expire pas",
+          "Je vérifie sur mon compte ameli"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Une carte Vitale qui expire par SMS, c'est un piège. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Ta carte Vitale EXPIRE ? Ce SMS est une ARNAQUE ⚠️",
+    "pitch": "« Votre carte Vitale expire, renouvelez-la pour 1,90 € »… C'est faux : la carte Vitale n'a pas de date d'expiration. Le lien mène à un faux site qui vole ton identité et ta carte bancaire.",
+    "reflexes": [
+      "La carte Vitale n'a PAS de date d'expiration.",
+      "L'Assurance Maladie ne te fait pas payer par un lien reçu par SMS.",
+      "Ne clique pas : vérifie sur ton compte ameli en tapant toi-même l'adresse."
+    ],
+    "question": "Tu as reçu ce SMS de la « carte Vitale » ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à tes parents et grands-parents 💙",
+    "hashtags": [
+      "#arnaque",
+      "#cartevitale",
+      "#shorts",
+      "#ameli",
+      "#fauxsms",
+      "#escroquerie",
+      "#seniors",
+      "#arnaqueinternet",
+      "#prévention",
+      "#PasDupe"
+    ],
+    "tags": [
+      "arnaque carte Vitale",
+      "faux SMS ameli",
+      "carte Vitale expire",
+      "renouvellement carte Vitale arnaque",
+      "phishing Assurance Maladie",
+      "smishing",
+      "escroquerie SMS",
+      "cybersécurité",
+      "arnaque 2026",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Forum des assurés ameli — La carte Vitale n'a pas de date d'expiration",
+        "url": "https://forum-assures.ameli.fr/questions/2931101-expiration-carte-vitale"
+      },
+      {
+        "name": "Forum des assurés ameli — SMS frauduleux demandant la mise à jour de la carte Vitale",
+        "url": "https://forum-assures.ameli.fr/questions/2965962-sms-frauduleux-demandant-mise-jour-carte-vitale"
+      },
+      {
+        "name": "Economie.gouv.fr — Hameçonnage (phishing) : comment s'en protéger",
+        "url": "https://www.economie.gouv.fr/particuliers/phishing-hameconnage-filoutage"
+      }
+    ],
+    "thumbnail": {
+      "scene": "2-presentation",
+      "at": 0.6,
+      "lines": [
+        "TA CARTE",
+        "N'EXPIRE PAS !"
+      ],
+      "stamp": "FAUX AMELI"
+    }
+  }
+}

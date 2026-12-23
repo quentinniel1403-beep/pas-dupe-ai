@@ -1,0 +1,448 @@
+{
+  "id": "ep010-taches-remunerees",
+  "topic": "Fausse offre d'emploi : « tâches rémunérées » où il faut payer pour être payé",
+  "hook": "On te paye pour liker des vidéos ? Attention, arnaque !",
+  "cast": {
+    "hero": "ines",
+    "villain": "livreur"
+  },
+  "style": {
+    "mood": "overcast",
+    "ramp": "classic",
+    "ink": 1.2
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "On te paye pour liker des vidéos ? Attention, arnaque !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "phoneLook",
+        "expr": "shock"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "FAUX JOB !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ],
+      "screen": "desktop"
+    },
+    {
+      "id": "2-presentation",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Inès reçoit un message : travail à domicile, cinquante euros par jour juste pour liker des vidéos. Elle n'a jamais postulé."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.3,
+        "side": "left",
+        "app": "whatsapp",
+        "sender": "Recrutement RH",
+        "sub": "en ligne",
+        "text": "Bonjour ! Job à domicile : 50 €/jour pour liker des vidéos. Intéressée ? 😊"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ],
+      "screen": "desktop"
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Bravo, tu as gagné tes premiers euros ! Pour débloquer la suite, dépose d'abord cent euros sur ton compte."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Les premiers gains servent d'appât. Ensuite, il faut payer pour être payé… et l'argent ne revient jamais."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "url": "missions-remunerees.vip",
+        "title": "Mon solde : 312 €",
+        "icon": "💰",
+        "text": "Déposez 100 € pour débloquer vos gains",
+        "fields": [
+          "Montant du dépôt"
+        ],
+        "typed": "100 €",
+        "button": "Débloquer",
+        "color": "#7B2CBF"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Piège ! Une offre que tu n'as pas demandée, un salaire trop facile, et on te réclame de l'argent : ce n'est pas un emploi."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "NE PAYE PAS",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ],
+      "screen": "desktop"
+    },
+    {
+      "id": "5-protection",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : ne verse jamais d'argent pour travailler, arrête tout contact avec le faux recruteur, et signale le message."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": -0.5,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je ne paye jamais pour travailler",
+          "Je coupe le contact",
+          "Je signale le message"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ],
+      "screen": "desktop"
+    },
+    {
+      "id": "6-conclusion",
+      "set": "office",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Si on te demande de payer pour être payé, c'est une arnaque. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0.3,
+          0,
+          0.3
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ],
+      "screen": "desktop"
+    }
+  ],
+  "youtube": {
+    "title": "Payé pour LIKER des vidéos ? C'est une ARNAQUE 💸",
+    "pitch": "« 50 € par jour pour liker des vidéos »… Après quelques euros pour te mettre en confiance, on te demande de déposer de l'argent pour « débloquer tes gains ». Tu ne le reverras jamais.",
+    "reflexes": [
+      "Un vrai employeur ne te demande JAMAIS de payer pour travailler.",
+      "Une offre reçue sans avoir postulé, avec un salaire trop facile : méfiance.",
+      "Coupe le contact et signale le message, ne verse rien."
+    ],
+    "question": "Tu as déjà reçu ce genre d'offre ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à quelqu'un qui cherche un job 💼",
+    "hashtags": [
+      "#arnaque",
+      "#emploi",
+      "#shorts",
+      "#fauxjob",
+      "#travailadomicile",
+      "#escroquerie",
+      "#arnaqueinternet",
+      "#argent",
+      "#prévention",
+      "#PasDupe"
+    ],
+    "tags": [
+      "arnaque tâches rémunérées",
+      "fausse offre d'emploi",
+      "payé pour liker des vidéos",
+      "arnaque travail à domicile",
+      "arnaque job WhatsApp",
+      "payer pour être payé",
+      "escroquerie emploi",
+      "cybersécurité",
+      "arnaque 2026",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "France Travail — Arnaques à l'emploi : adoptez les bons réflexes",
+        "url": "https://www.francetravail.fr/candidat/soyez-vigilants/arnaques-a-lemploi--adoptez-les.html"
+      },
+      {
+        "name": "Economie.gouv.fr (DGCCRF) — Offre d'emploi piégée",
+        "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/offre-demploi-piegee"
+      },
+      {
+        "name": "France Travail — Fausses offres d'emploi : comment les reconnaître",
+        "url": "https://www.francetravail.fr/candidat/soyez-vigilants/fausses-offres-d-emploi.html"
+      }
+    ],
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.6,
+      "lines": [
+        "PAYÉ POUR",
+        "LIKER ?"
+      ],
+      "stamp": "FAUX JOB"
+    }
+  }
+}

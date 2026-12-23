@@ -8,7 +8,7 @@ const IDENTITY = `Pas Dupe : une arnaque décryptée chaque jour. Abonne-toi pou
 Contenu informatif, ne remplace pas un conseil juridique.`;
 
 const voiceLine = (e) => ({
-  elevenlabs: 'Voix : ElevenLabs.', 'clone+edge': 'Voix du narrateur : voix du créateur de Pas Dupe recréée par IA avec son accord (Chatterbox, open source) ; autres personnages : synthèse vocale neuronale Microsoft.', edge: 'Voix : synthèse vocale neuronale Microsoft.',
+  elevenlabs: 'Voix : ElevenLabs.', clone: 'Voix : toutes les voix (narrateur et personnages) sont celle du créateur de Pas Dupe, recréée par IA avec son accord (Chatterbox, open source).', 'clone+edge': 'Voix du narrateur : voix du créateur de Pas Dupe recréée par IA avec son accord (Chatterbox, open source) ; autres personnages : synthèse vocale neuronale Microsoft.', edge: 'Voix : synthèse vocale neuronale Microsoft.',
   kokoro: 'Voix : synthèse vocale Kokoro (open source).', piper: 'Voix : synthèse vocale Piper (open source).',
 })[e] ?? 'Voix : synthèse vocale.';
 

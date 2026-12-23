@@ -27,7 +27,7 @@ export async function publish(id) {
   if (!qa.ok) throw new Error(`QA bloquante échouée pour ${id} : ${qa.checks.filter((c) => !c.ok && c.blocking).map((c) => c.name).join(', ')}`);
   const tl = readJSON(path.join(buildDir(id), 'timeline.json'));
   // The creator's own voice is mandatory once it is configured: never publish a narrator in another voice.
-  if (process.env.PASDUPE_VOICE_KEY && tl.voiceEngine !== 'clone+edge') throw new Error('Voix du créateur absente (narrateur cloné non généré) : publication refusée.');
+  if (process.env.PASDUPE_VOICE_KEY && tl.voiceEngine !== 'clone') throw new Error(`Voix du créateur absente sur au moins une réplique (${tl.voiceEngine}) : publication refusée.`);
   if (tl.voiceEngine === 'espeak-provisional' && process.env.ALLOW_DRAFT_VOICE !== '1') throw new Error('Voix provisoire espeak : publication refusée (installe Piper ou ElevenLabs).');
   const mode = process.env.PUBLISH_MODE || 'private'; // private | scheduled | public
   const meta = metadata(id, tl.voiceEngine);

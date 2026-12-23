@@ -51,7 +51,7 @@ jobs:
       - uses: ./.github/actions/setup
       - run: node pipeline/produce.mjs ${{ matrix.id }}
       - name: Voix du créateur bien présente ?
-        run: node -e 'const t=require("./episodes/${{ matrix.id }}/build/timeline.json"); console.log("voix :", t.voiceEngine); if (process.env.PASDUPE_VOICE_KEY && t.voiceEngine !== "clone+edge") process.exit(1)'
+        run: node -e 'const t=require("./episodes/${{ matrix.id }}/build/timeline.json"); console.log("voix :", t.voiceEngine); if (process.env.PASDUPE_VOICE_KEY && t.voiceEngine !== "clone") process.exit(1)'
       - uses: actions/upload-artifact@v4
         with:
           name: ep-${{ matrix.id }}

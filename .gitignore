@@ -14,3 +14,4 @@ voice/*
 .cbx
 miniatures-semaine.jpg
 test-3-roles-ta-voix.mp3
+__pycache__/

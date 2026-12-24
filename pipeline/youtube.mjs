@@ -161,8 +161,15 @@ export async function replace(ids = process.argv[3] || '') {
     const cur = (await yt.videos.list({ part: ['status'], id: [p.videoId] })).data.items?.[0];
     if (cur) {
       if (cur.status.privacyStatus === 'public') throw new Error(`${id} (${p.videoId}) est déjà public : pas de remplacement automatique.`);
-      await yt.videos.update({ part: ['status'], requestBody: { id: p.videoId, status: { privacyStatus: 'private', publishAt: null, selfDeclaredMadeForKids: false, embeddable: true, license: 'youtube' } } });
-      const after = (await yt.videos.list({ part: ['status'], id: [p.videoId] })).data.items?.[0]?.status;
+      // YouTube can take a while to reflect the change: resend and re-read for up to ~2 minutes.
+      let after;
+      for (let k = 0; k < 6; k++) {
+        await yt.videos.update({ part: ['status'], requestBody: { id: p.videoId, status: { privacyStatus: 'private', publishAt: null, selfDeclaredMadeForKids: false, embeddable: true, license: 'youtube' } } });
+        await new Promise((r) => setTimeout(r, 5000 + k * 5000));
+        after = (await yt.videos.list({ part: ['status'], id: [p.videoId] })).data.items?.[0]?.status;
+        if (after?.privacyStatus === 'private' && !after?.publishAt) break;
+        log(`${id} : déprogrammation pas encore visible, nouvel essai (${k + 1}/6)…`);
+      }
       if (after?.privacyStatus !== 'private' || after?.publishAt) throw new Error(`${id} : déprogrammation non confirmée (${JSON.stringify(after)})`);
     }
     writeJSON(pubsPath, pubs.filter((x) => x.id !== id));

@@ -1,0 +1,33 @@
+name: PAS DUPE supprimer anciennes versions privees
+# Supprime UNIQUEMENT les anciennes versions remplacées (data/replaced.json), encore privées et déprogrammées,
+# sur la chaîne vérifiée. Jamais une vidéo actuelle ni une vidéo publique. À la demande du créateur seulement.
+on:
+  workflow_dispatch:
+    inputs:
+      videos: { description: "all, ou IDs d'épisodes / de vidéos séparés par des virgules", default: all }
+      confirm: { description: "Écrire SUPPRIMER pour confirmer", required: true }
+permissions: { contents: write }
+concurrency: pasdupe-publish
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      EXPECTED_GOOGLE_EMAIL: ${{ secrets.EXPECTED_GOOGLE_EMAIL }}
+      EXPECTED_CHANNEL_ID: ${{ secrets.EXPECTED_CHANNEL_ID }}
+      CONFIRM_DELETE: ${{ inputs.confirm }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: node pipeline/youtube.mjs delete-old "${{ inputs.videos }}"
+      - name: Sauvegarder
+        if: always()
+        run: |
+          git config user.name "PAS DUPE AI" && git config user.email "actions@users.noreply.github.com"
+          git add data/ && git commit -m "PAS DUPE AI: anciennes versions privées supprimées [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done; exit 1

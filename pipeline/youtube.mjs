@@ -202,7 +202,36 @@ export async function analytics() {
   return out;
 }
 
+// Delete OLD private versions, only when the creator asked for it. Hard limits: only videos listed in
+// data/replaced.json (never one in publications.json), on the verified channel, still private and unscheduled.
+// Each deletion is confirmed by the API (the video no longer exists). Usage: node pipeline/youtube.mjs delete-old all|id1,id2
+export async function deleteOld(ids = process.argv[3] || '') {
+  if (process.env.CONFIRM_DELETE !== 'SUPPRIMER') throw new Error('Suppression refusée : confirmation absente (CONFIRM_DELETE=SUPPRIMER).');
+  const channel = await verify({ quiet: true });
+  const yt = google.youtube({ version: 'v3', auth: oauthClient() });
+  const repPath = path.join(ROOT, 'data', 'replaced.json'); const pubs = readJSON(path.join(ROOT, 'data', 'publications.json'));
+  const want = ids === 'all' ? null : ids.split(',').map((x) => x.trim()).filter(Boolean);
+  let rep = readJSON(repPath);
+  for (const p of rep.filter((x) => !x.deletedOn && (!want || want.includes(x.id) || want.includes(x.videoId)))) {
+    if (pubs.some((x) => x.videoId === p.videoId)) { log(`${p.videoId} est une version actuelle : jamais supprimée.`); continue; }
+    if (p.channelId !== channel.id) throw new Error(`${p.videoId} : autre chaîne, suppression refusée.`);
+    const cur = (await yt.videos.list({ part: ['status', 'snippet'], id: [p.videoId] })).data.items?.[0];
+    if (cur) {
+      if (cur.snippet.channelId !== channel.id) throw new Error(`${p.videoId} : autre chaîne, suppression refusée.`);
+      if (cur.status.privacyStatus !== 'private' || cur.status.publishAt) { log(`${p.videoId} n'est pas privée et déprogrammée (${cur.status.privacyStatus}) : non supprimée.`); continue; }
+      await yt.videos.delete({ id: p.videoId });
+      let gone = false;
+      for (let k = 0; k < 6 && !gone; k++) { await new Promise((r) => setTimeout(r, 4000)); gone = !(await yt.videos.list({ part: ['id'], id: [p.videoId] })).data.items?.length; }
+      if (!gone) throw new Error(`${p.videoId} : suppression non confirmée par l'API.`);
+    }
+    rep = rep.map((x) => (x.videoId === p.videoId ? { ...x, deletedOn: new Date().toISOString() } : x));
+    writeJSON(repPath, rep);
+    appendHistory({ type: 'deleted', id: p.id, videoId: p.videoId, note: 'ancienne version privée supprimée à la demande du créateur' });
+    log(`${p.id} : ancienne version ${p.videoId} supprimée (confirmé par l'API).`);
+  }
+}
+
 if (process.argv[1]?.endsWith('youtube.mjs')) {
   const cmd = process.argv[2];
-  ({ auth, verify, analytics, update: updateMeta, replace, thumbs, status })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics | update [episodeId|all] | replace id1,id2');
+  ({ auth, verify, analytics, update: updateMeta, replace, thumbs, status, 'delete-old': deleteOld })[cmd]?.().catch((e) => { console.error('ERREUR :', e.message); if (/invalid_client|invalid_grant|unauthorized_client|deleted_client/.test(e.message)) console.error('Forme des identifiants (aucune valeur affichée) :', JSON.stringify(credentialShape())); process.exit(1); }) ?? console.log('usage: auth | verify | analytics | update [episodeId|all] | replace id1,id2');
 }

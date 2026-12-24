@@ -4,14 +4,15 @@ import { ThreeCanvas } from '@remotion/three';
 import { useThree } from '@react-three/fiber';
 import { Character } from './characters';
 import { setStyle } from './toon';
-import { Street, Home, Lair, Office } from './sets';
+import { Street, Home, Lair, Office, Cafe, Station, Park, Shop } from './sets';
 import { charState, ease, lerp3, clamp } from './anim';
-import { Fonts, Logo, Hook, Warn, Tips, Subscribe, Insert, Subtitles } from './overlays';
+import { Fonts, Logo, Hook, Warn, Tips, Subscribe, Insert, Subtitles, Quiz, Stamp, Sign, Rewind, Pov, setTheme } from './overlays';
 
 const DPR = 0.62; // 3D drawn at ~670x1190 then upscaled; 2D overlays stay full-res (software GL is the bottleneck)
 export type EpisodeProps = { timeline: any; mouths: Record<string, number[]> };
 
-const SKY: Record<string, string> = { street: '#8FD3FF', home: '#F6E7C8', lair: '#1A1228', office: '#E6EEF7' };
+const SKY: Record<string, string> = { street: '#8FD3FF', home: '#F6E7C8', lair: '#1A1228', office: '#E6EEF7', cafe: '#8FD3FF', station: '#AFC8E0', park: '#8FD3FF', shop: '#F7F3E8' };
+const OUTDOOR = new Set(['street', 'cafe', 'station', 'park']);
 // Lighting moods (episode.style.mood) so episodes don't all look alike. The lair keeps its own purple mood.
 type Mood = { sky?: string; hemi: [string, string, number]; key: [string, number, [number, number, number]]; fill: [string, number]; fog?: string; grade?: string };
 const MOODS: Record<string, Mood> = {
@@ -43,18 +44,19 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths, no3d, clean,
   let screen = scene.screen ?? 'desktop';
   for (const k of scene.screenAt ?? []) if (u >= k.t) screen = k.screen;
   const seg = (o: any) => { const a = Math.round((o?.from ?? 0) * len), b = Math.round((o?.to ?? 1) * len); return { on: sf >= a && sf < b, f: sf - a, len: b - a }; };
-  const ins = scene.insert ? seg(scene.insert) : null; const ov = scene.overlay ? seg(scene.overlay) : null;
+  const ins = scene.insert ? seg(scene.insert) : null;
   const cutFlash = !clean && scene.startFrame > 0 ? clamp(1 - sf / 5) : 0;
   const set = scene.set;
   setStyle(timeline.style);
   const lair = set === 'lair'; const M = MOODS[timeline.style?.mood ?? 'day'] ?? MOODS.day;
-  const sky = lair ? SKY.lair : set === 'street' ? M.sky ?? SKY.street : SKY[set];
+  const sky = lair ? SKY.lair : OUTDOOR.has(set) ? M.sky ?? SKY[set] : SKY[set];
+  setTheme(timeline.style?.theme);
   return (
     <AbsoluteFill style={{ background: sky }}>
       <Fonts />
       {!no3d && <ThreeCanvas width={width} height={height} shadows camera={{ fov: 38, near: 0.1, far: 80 }} gl={{ antialias: !!clean }} dpr={dpr ?? DPR}>
         <color attach="background" args={[sky]} />
-        {set === 'street' && <fog attach="fog" args={[M.fog ?? '#BFE6FF', 9, 26]} />}
+        {OUTDOOR.has(set) && <fog attach="fog" args={[M.fog ?? '#BFE6FF', 9, 26]} />}
         <Cam cam={scene.camera} u={u} f={frame} />
         <hemisphereLight args={lair ? ['#7F6AB0', '#1a1028', 1.1] : M.hemi} />
         <directionalLight position={lair ? [3, 6, 5] : M.key[2]} color={lair ? '#FFFFFF' : M.key[0]} intensity={lair ? 1.2 : M.key[1]} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}
@@ -64,6 +66,10 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths, no3d, clean,
         {set === 'home' && <Home />}
         {set === 'lair' && <Lair f={frame} />}
         {set === 'office' && <Office screen={screen} f={frame} />}
+        {set === 'cafe' && <Cafe />}
+        {set === 'station' && <Station f={frame} />}
+        {set === 'park' && <Park />}
+        {set === 'shop' && <Shop />}
         {scene.hero && <Character kind="leo" look={timeline.cast?.hero} st={charState(scene.hero, u, secs, frame)} f={frame} mouth={mouthAt('hero')} blinkSeed={0} />}
         {scene.villain && <Character kind="filou" look={timeline.cast?.villain} st={charState(scene.villain, u, secs, frame)} f={frame} mouth={mouthAt('villain')} blinkSeed={1.7} headset={set === 'lair'} />}
       </ThreeCanvas>}
@@ -72,10 +78,19 @@ export const Episode: React.FC<EpisodeProps> = ({ timeline, mouths, no3d, clean,
       {set === 'lair' && <AbsoluteFill style={{ background: 'rgba(107,63,160,.12)' }} />}
       {!lair && M.grade && <AbsoluteFill style={{ background: M.grade }} />}
       {!clean && <Logo />}
-      {!clean && ov?.on && scene.overlay.type === 'hook' && <Hook text={scene.overlay.text} f={ov.f} len={ov.len} />}
-      {!clean && ov?.on && scene.overlay.type === 'warn' && <Warn text={scene.overlay.text} f={ov.f} len={ov.len} />}
-      {!clean && ov?.on && scene.overlay.type === 'tips' && <Tips items={scene.overlay.items} f={ov.f} len={ov.len} />}
-      {!clean && ov?.on && scene.overlay.type === 'subscribe' && <Subscribe f={ov.f} fps={fps} />}
+      {!clean && [scene.overlay, ...(scene.overlays ?? [])].filter(Boolean).map((o: any, i: number) => {
+        const g = seg(o); if (!g.on) return null;
+        if (o.type === 'hook') return <Hook key={i} text={o.text} f={g.f} len={g.len} />;
+        if (o.type === 'warn') return <Warn key={i} text={o.text} f={g.f} len={g.len} />;
+        if (o.type === 'tips') return <Tips key={i} items={o.items} f={g.f} len={g.len} />;
+        if (o.type === 'subscribe') return <Subscribe key={i} f={g.f} fps={fps} />;
+        if (o.type === 'quiz') return <Quiz key={i} data={o} f={g.f} len={g.len} fps={fps} />;
+        if (o.type === 'stamp') return <Stamp key={i} text={o.text} f={g.f} len={g.len} />;
+        if (o.type === 'sign') return <Sign key={i} n={o.n} total={o.total} text={o.text} f={g.f} len={g.len} />;
+        if (o.type === 'rewind') return <Rewind key={i} f={g.f} len={g.len} />;
+        if (o.type === 'pov') return <Pov key={i} text={o.text} f={g.f} len={g.len} />;
+        return null;
+      })}
       {!clean && ins?.on && <Insert type={scene.insert.type} f={ins.f} len={ins.len} fps={fps} side={scene.insert.side} data={scene.insert} />}
       {!clean && <Subtitles words={timeline.words} t={t} />}
       {cutFlash > 0 && <AbsoluteFill style={{ background: '#fff', opacity: cutFlash * 0.55 }} />}

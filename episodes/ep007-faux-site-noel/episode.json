@@ -1,31 +1,33 @@
 {
   "id": "ep007-faux-site-noel",
   "topic": "Faux site de vente en ligne pendant les achats de Noël",
-  "hook": "Ce cadeau à moins soixante-dix pour cent ? Méfie-toi !",
+  "hook": "Une console à moins soixante-dix pour cent : vrai ou arnaque ?",
+  "format": "quiz",
   "cast": {
     "hero": "jules",
     "villain": "hood"
   },
   "style": {
-    "mood": "night",
+    "mood": "day",
     "ramp": "classic",
-    "ink": 1.3
+    "ink": 1.25,
+    "theme": "red"
   },
   "scenes": [
     {
       "id": "1-accroche",
-      "set": "office",
+      "set": "shop",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Ce cadeau à moins soixante-dix pour cent ? Méfie-toi !"
+          "text": "Une console à moins soixante-dix pour cent : vrai ou arnaque ?"
         }
       ],
       "camera": {
         "pos": [
-          -0.4,
-          1.55,
-          2.3
+          0,
+          1.5,
+          3.8
         ],
         "look": [
           0,
@@ -33,9 +35,9 @@
           0
         ],
         "pos2": [
-          -0.3,
-          1.5,
-          1.9
+          0,
+          1.45,
+          1.6
         ],
         "look2": [
           0,
@@ -45,17 +47,18 @@
       },
       "hero": {
         "pos": [
-          0.3,
           0,
-          0.3
+          0,
+          0
         ],
-        "rot": -0.5,
+        "rot": 0,
         "pose": "phoneLook",
-        "expr": "shock"
+        "expr": "curious"
       },
       "overlay": {
-        "type": "hook",
-        "text": "FAUX SITE !"
+        "type": "quiz",
+        "question": "-70 % SUR LA CONSOLE ?",
+        "reveal": 0.8
       },
       "sfx": [
         {
@@ -63,50 +66,49 @@
           "name": "sting"
         },
         {
-          "at": 0.1,
+          "at": 0.8,
           "name": "buzz"
         }
-      ],
-      "screen": "desktop"
+      ]
     },
     {
       "id": "2-presentation",
-      "set": "office",
+      "set": "shop",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Jules cherche un cadeau de Noël. Une pub promet la console à moins soixante-dix pour cent, stock limité !"
+          "text": "Au rayon jouets, Jules compare les prix sur son téléphone. Une pub affiche la console à moins soixante-dix pour cent, plus que trois en stock !"
         }
       ],
       "camera": {
         "pos": [
-          -1.1,
-          1.7,
-          3.6
+          -0.8,
+          2.6,
+          2.6
         ],
         "look": [
           0,
-          1.2,
+          1.1,
           0
         ],
         "pos2": [
-          -0.8,
-          1.65,
-          3.0
+          -0.5,
+          2.3,
+          2.2
         ],
         "look2": [
           0,
-          1.25,
+          1.2,
           0
         ]
       },
       "hero": {
         "pos": [
-          0.3,
           0,
-          0.3
+          0,
+          0
         ],
-        "rot": -0.5,
+        "rot": 0,
         "pose": "idle",
         "expr": "happy",
         "keys": [
@@ -116,6 +118,11 @@
             "expr": "curious"
           }
         ]
+      },
+      "overlay": {
+        "type": "pov",
+        "text": "tu cherches LE cadeau de Noël",
+        "to": 0.3
       },
       "insert": {
         "type": "web",
@@ -133,8 +140,7 @@
           "at": 0.3,
           "name": "ding"
         }
-      ],
-      "screen": "desktop"
+      ]
     },
     {
       "id": "3-piege",
@@ -214,62 +220,68 @@
     },
     {
       "id": "4-danger",
-      "set": "office",
+      "set": "shop",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Les signes : un prix trop beau, un compte à rebours, pas de mentions légales et des avis trop parfaits."
+          "text": "Arnaque ! Un prix trop beau, un compte à rebours, pas de mentions légales et des avis trop parfaits : c'est un faux site."
         }
       ],
       "camera": {
         "pos": [
-          -0.4,
-          1.55,
-          2.3
+          1.3,
+          1.3,
+          2.2
         ],
         "look": [
           0,
-          1.35,
+          1.4,
           0
         ],
         "pos2": [
-          -0.3,
-          1.5,
-          1.9
+          1.0,
+          1.35,
+          1.7
         ],
         "look2": [
           0,
           1.4,
           0
-        ]
+        ],
+        "fov": 42
       },
       "hero": {
         "pos": [
-          0.3,
           0,
-          0.3
+          0,
+          0
         ],
-        "rot": -0.5,
-        "pose": "phoneLook",
-        "expr": "suspicious"
+        "rot": 0,
+        "pose": "shock",
+        "expr": "shock",
+        "keys": [
+          {
+            "t": 0.4,
+            "pose": "phoneLook",
+            "expr": "suspicious"
+          }
+        ]
       },
       "overlay": {
-        "type": "warn",
-        "text": "TROP BEAU",
-        "from": 0.4,
-        "to": 0.95
+        "type": "stamp",
+        "text": "ARNAQUE !",
+        "to": 0.45
       },
       "sfx": [
         {
-          "at": 0.4,
+          "at": 0,
           "name": "buzz"
         }
-      ],
-      "screen": "desktop"
+      ]
     },
     {
       "id": "5-protection",
-      "set": "office",
+      "set": "shop",
       "lines": [
         {
           "speaker": "narrator",
@@ -300,11 +312,11 @@
       },
       "hero": {
         "pos": [
-          0.3,
           0,
-          0.3
+          0,
+          0
         ],
-        "rot": -0.5,
+        "rot": 0,
         "pose": "stop",
         "expr": "determined",
         "keys": [
@@ -332,12 +344,11 @@
           "at": 0.7,
           "name": "success"
         }
-      ],
-      "screen": "desktop"
+      ]
     },
     {
       "id": "6-conclusion",
-      "set": "office",
+      "set": "shop",
       "lines": [
         {
           "speaker": "narrator",
@@ -368,9 +379,9 @@
       },
       "hero": {
         "pos": [
-          0.3,
           0,
-          0.3
+          0,
+          0
         ],
         "rot": 0,
         "pose": "wave",
@@ -385,8 +396,7 @@
           "at": 0.4,
           "name": "pop"
         }
-      ],
-      "screen": "desktop"
+      ]
     }
   ],
   "youtube": {

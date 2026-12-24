@@ -2,19 +2,21 @@
   "id": "ep012-fausse-carte-vitale",
   "topic": "Faux SMS ou mail : « votre carte Vitale expire » (usurpation d'Ameli)",
   "hook": "Ta carte Vitale va expirer ? C'est faux !",
+  "format": "rewind",
   "cast": {
     "hero": "mamie",
     "villain": "casquette"
   },
   "style": {
     "mood": "sunset",
-    "ramp": "punchy",
-    "ink": 1.1
+    "ramp": "classic",
+    "ink": 0.95,
+    "theme": "teal"
   },
   "scenes": [
     {
       "id": "1-accroche",
-      "set": "home",
+      "set": "cafe",
       "lines": [
         {
           "speaker": "narrator",
@@ -23,25 +25,26 @@
       ],
       "camera": {
         "pos": [
-          -0.4,
-          1.55,
-          2.3
+          0.9,
+          0.75,
+          2.4
         ],
         "look": [
           0,
-          1.35,
+          1.4,
           0
         ],
         "pos2": [
-          -0.3,
-          1.5,
-          1.9
+          0.6,
+          0.85,
+          2.0
         ],
         "look2": [
           0,
-          1.4,
+          1.45,
           0
-        ]
+        ],
+        "fov": 34
       },
       "hero": {
         "pos": [
@@ -70,11 +73,15 @@
     },
     {
       "id": "2-presentation",
-      "set": "home",
+      "set": "cafe",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Mamie reçoit un SMS : votre carte Vitale expire bientôt, commandez la nouvelle, frais d'envoi un euro quatre-vingt-dix."
+          "text": "En terrasse, Mamie reçoit un SMS : votre carte Vitale expire, commandez la nouvelle, frais d'envoi un euro quatre-vingt-dix."
+        },
+        {
+          "speaker": "hero",
+          "text": "Oh là là, vite, je commande la nouvelle !"
         }
       ],
       "camera": {
@@ -112,7 +119,7 @@
           {
             "t": 0.3,
             "pose": "phoneLook",
-            "expr": "curious"
+            "expr": "happy"
           }
         ]
       },
@@ -138,34 +145,31 @@
       "lines": [
         {
           "speaker": "villain",
-          "text": "Quelques infos personnelles, une carte bancaire, et le tour est joué !"
-        },
-        {
-          "speaker": "narrator",
-          "text": "Le faux site récupère son identité et sa carte bancaire. Ces données servent ensuite à d'autres arnaques."
+          "text": "Son identité, sa carte bancaire… merci Mamie, c'est parfait !"
         }
       ],
       "camera": {
         "pos": [
-          0.7,
-          1.6,
-          2.6
+          -0.9,
+          1.2,
+          2.4
         ],
         "look": [
           0,
-          1.4,
+          1.5,
           0
         ],
         "pos2": [
-          0.4,
-          1.55,
-          2.0
+          -0.5,
+          1.3,
+          1.9
         ],
         "look2": [
           0,
-          1.45,
+          1.5,
           0
-        ]
+        ],
+        "fov": 36
       },
       "villain": {
         "pos": [
@@ -211,32 +215,32 @@
     },
     {
       "id": "4-danger",
-      "set": "home",
+      "set": "cafe",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Piège ! La carte Vitale n'a pas de date d'expiration. Et l'Assurance Maladie ne te demande pas de payer par un lien dans un SMS."
+          "text": "Stop ! On rembobine. La carte Vitale n'a pas de date d'expiration. Et l'Assurance Maladie ne te fait pas payer par un lien dans un SMS."
         }
       ],
       "camera": {
         "pos": [
-          -0.4,
-          1.55,
-          2.3
+          -1.6,
+          1.5,
+          2.4
         ],
         "look": [
           0,
-          1.35,
+          1.3,
           0
         ],
         "pos2": [
-          -0.3,
+          1.6,
           1.5,
-          1.9
+          2.4
         ],
         "look2": [
           0,
-          1.4,
+          1.3,
           0
         ]
       },
@@ -248,28 +252,42 @@
         ],
         "rot": 0,
         "pose": "phoneLook",
-        "expr": "suspicious"
+        "expr": "worried"
       },
-      "overlay": {
-        "type": "warn",
-        "text": "FAUX SMS",
-        "from": 0.4,
-        "to": 0.95
-      },
+      "overlays": [
+        {
+          "type": "rewind",
+          "to": 0.45
+        },
+        {
+          "type": "warn",
+          "text": "FAUX SMS",
+          "from": 0.5,
+          "to": 0.97
+        }
+      ],
       "sfx": [
         {
-          "at": 0.4,
+          "at": 0,
+          "name": "whoosh"
+        },
+        {
+          "at": 0.5,
           "name": "buzz"
         }
       ]
     },
     {
       "id": "5-protection",
-      "set": "home",
+      "set": "cafe",
       "lines": [
         {
+          "speaker": "hero",
+          "text": "Ma carte Vitale n'expire pas : je supprime ce message !"
+        },
+        {
           "speaker": "narrator",
-          "text": "Le bon réflexe : ne clique pas, supprime le message, et vérifie toujours sur ton compte ameli en tapant toi-même l'adresse."
+          "text": "Le bon réflexe : ne clique pas, et vérifie toujours sur ton compte ameli en tapant toi-même l'adresse."
         }
       ],
       "camera": {
@@ -305,7 +323,7 @@
         "expr": "determined",
         "keys": [
           {
-            "t": 0.7,
+            "t": 0.6,
             "pose": "thumbsUp",
             "expr": "happy"
           }
@@ -317,7 +335,16 @@
           "Je ne clique pas",
           "La carte Vitale n'expire pas",
           "Je vérifie sur mon compte ameli"
-        ]
+        ],
+        "from": 0.3
+      },
+      "insert": {
+        "type": "safe",
+        "from": 0.0,
+        "to": 0.3,
+        "side": "right",
+        "label": "Mon compte ameli",
+        "url": "ameli.fr (tapé moi-même)"
       },
       "sfx": [
         {
@@ -332,7 +359,7 @@
     },
     {
       "id": "6-conclusion",
-      "set": "home",
+      "set": "cafe",
       "lines": [
         {
           "speaker": "narrator",

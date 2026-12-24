@@ -156,3 +156,138 @@ export const Office: React.FC<{ screen: string; f: number }> = ({ screen, f }) =
     <group position={[0.4, 2.6, -1.88]}><T geo={box(1.1, 0.8, 0.04)} color="#19D3C5" /><mesh position={[0, 0, 0.03]} geometry={plane(0.9, 0.6)} material={toonMat('#0E1A2B')} /></group>
   </group>
 );
+
+// ---------- New worlds (Dec 2026): café terrace, train platform, park, supermarket aisle.
+const Chair: React.FC<{ p: number[]; r?: number; c?: string }> = ({ p, r = 0, c = '#2E3440' }) => (
+  <group position={p as any} rotation={[0, r, 0]}>
+    <T geo={box(0.42, 0.05, 0.42)} color={c} position={[0, 0.46, 0]} />
+    <T geo={box(0.42, 0.45, 0.05)} color={c} position={[0, 0.7, -0.19]} />
+    {[[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]].map(([x, z]) => <T key={`${x}${z}`} geo={cyl(0.02, 0.02, 0.46)} color={c} position={[x, 0.23, z]} ink={0.012} />)}
+  </group>
+);
+const CafeTable: React.FC<{ p: number[]; cup?: boolean; umbrella?: string }> = ({ p, cup, umbrella }) => (
+  <group position={p as any}>
+    <T geo={cyl(0.38, 0.38, 0.04)} color="#F2F2F2" position={[0, 0.75, 0]} />
+    <T geo={cyl(0.03, 0.03, 0.75)} color="#2E3440" position={[0, 0.37, 0]} />
+    <T geo={cyl(0.2, 0.2, 0.03)} color="#2E3440" position={[0, 0.015, 0]} />
+    {cup && <group position={[0.1, 0.8, 0.05]}><T geo={cyl(0.06, 0.05, 0.09)} color="#FFFFFF" /><T geo={cyl(0.12, 0.12, 0.01)} color="#FFFFFF" position={[0, -0.045, 0]} /></group>}
+    {umbrella && <group><T geo={cyl(0.025, 0.025, 2.2)} color="#EEE" position={[0, 1.1, 0]} /><T geo={cone(1.3, 0.45)} color={umbrella} position={[0, 2.3, 0]} /></group>}
+  </group>
+);
+export const Cafe: React.FC = () => (
+  <group>
+    <Ground color="#B9A58C" />
+    {[-4, -2.4, -0.8, 0.8, 2.4, 4].map((x) => <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.002, 0]} geometry={plane(0.03, 20)} material={toonMat('#9C8A73')} />)}
+    {/* storefront */}
+    <T geo={box(12, 5, 0.3)} color="#2F5D50" position={[0, 2.5, -2.6]} receive ink={0} />
+    <mesh position={[-1.2, 1.4, -2.44]} geometry={plane(2.6, 1.9)} material={toonMat('#FFE3A8', '#5a4520')} />
+    <mesh position={[2.2, 1.4, -2.44]} geometry={plane(1.6, 1.9)} material={toonMat('#FFE3A8', '#5a4520')} />
+    <mesh position={[0.6, 3.3, -2.43]} geometry={plane(3.4, 0.5)} material={toonMat('#F5EBD8')} />
+    {/* striped awning */}
+    {Array.from({ length: 12 }).map((_, i) => <T key={i} geo={box(0.5, 0.06, 1.3)} color={i % 2 ? '#FFFFFF' : '#E63946'} position={[-2.75 + i * 0.5, 2.75, -1.9]} rotation={[0.35, 0, 0]} ink={0.008} />)}
+    <CafeTable p={[-1.0, 0, -0.4]} cup />
+    <Chair p={[-1.55, 0, -0.4]} r={Math.PI / 2} />
+    <CafeTable p={[1.6, 0, -1.0]} umbrella="#FFC83D" />
+    <Chair p={[2.1, 0, -1.0]} r={-Math.PI / 2} c="#6B3FA0" />
+    <CafeTable p={[-2.8, 0, 0.6]} />
+    {/* plants in pots */}
+    {[[-3.4, -1.6], [3.4, -1.6]].map(([x, z]) => <group key={x} position={[x, 0, z]}><T geo={box(0.5, 0.5, 0.5)} color="#C46A3A" position={[0, 0.25, 0]} /><T geo={sphere(0.42)} color="#3FAE5A" position={[0, 0.8, 0]} /></group>)}
+  </group>
+);
+
+export const Station: React.FC<{ f: number }> = ({ f }) => (
+  <group>
+    <Ground color="#5B6070" />
+    {/* platform + yellow safety line */}
+    <T geo={box(30, 0.5, 4)} color="#AEB4C0" position={[0, -0.25, 0.4]} receive ink={0} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, -1.35]} geometry={plane(30, 0.14)} material={toonMat('#FFD23F')} />
+    {/* train behind the hero, slowly sliding */}
+    <group position={[-2 + ((f * 0.01) % 2), 0, -3.0]}>
+      <T geo={rbox(16, 2.3, 2.2, 0.3)} color="#E9EEF5" position={[0, 0.9, 0]} receive />
+      <T geo={box(16.1, 0.35, 2.25)} color="#2B6CB0" position={[0, 0.2, 0]} ink={0.008} />
+      <T geo={box(16.1, 0.12, 2.25)} color="#E63946" position={[0, 1.55, 0]} ink={0} />
+      {Array.from({ length: 10 }).map((_, i) => <mesh key={i} position={[-7 + i * 1.55, 1.15, 1.115]} geometry={plane(1.0, 0.55)} material={toonMat('#9FD8F5', '#1d3a4a')} />)}
+    </group>
+    {/* canopy pillars + roof */}
+    {[-3, 3].map((x) => <T key={x} geo={cyl(0.1, 0.1, 3.4)} color="#3B4252" position={[x, 1.7, -0.9]} />)}
+    <T geo={box(12, 0.15, 3)} color="#3B4252" position={[0, 3.45, -0.6]} ink={0.01} />
+    {/* departures board */}
+    <group position={[1.6, 2.7, -0.9]}>
+      <T geo={box(1.6, 0.6, 0.12)} color="#14121F" />
+      {[0, 1, 2].map((r) => <mesh key={r} position={[0, 0.17 - r * 0.17, 0.065]} geometry={plane(1.4, 0.1)} material={toonMat(r === 0 ? '#FFC83D' : '#F2F2F2', r === 0 ? '#6a5010' : '#555')} />)}
+    </group>
+    {/* bench */}
+    <group position={[-1.7, 0, -0.6]}>
+      <T geo={box(1.4, 0.07, 0.4)} color="#C46A3A" position={[0, 0.45, 0]} />
+      <T geo={box(1.4, 0.35, 0.05)} color="#C46A3A" position={[0, 0.72, -0.18]} />
+      {[-0.6, 0.6].map((x) => <T key={x} geo={box(0.06, 0.45, 0.35)} color="#2E3440" position={[x, 0.22, 0]} />)}
+    </group>
+    {/* clock */}
+    <group position={[-3, 2.9, -0.78]}><T geo={cyl(0.28, 0.28, 0.08)} color="#FFFFFF" rotation={[Math.PI / 2, 0, 0]} /><T geo={box(0.03, 0.2, 0.02)} color="#111" position={[0, 0.07, 0.05]} /></group>
+  </group>
+);
+
+export const Park: React.FC = () => (
+  <group>
+    <Ground color="#79C267" />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0.2]} geometry={plane(30, 1.8)} material={toonMat('#E3CFA4')} receiveShadow />
+    <Tree p={[-2.6, 0, -1.8]} s={1.4} />
+    <Tree p={[2.8, 0, -2.4]} s={1.6} />
+    <Tree p={[-5.5, 0, -4]} s={1.8} />
+    <Tree p={[5.5, 0, -4.5]} s={1.5} />
+    <Tree p={[0.6, 0, -5]} s={2} />
+    {/* bench */}
+    <group position={[1.4, 0, -0.8]} rotation={[0, -0.25, 0]}>
+      <T geo={box(1.5, 0.07, 0.45)} color="#8B5A2B" position={[0, 0.45, 0]} />
+      <T geo={box(1.5, 0.4, 0.06)} color="#8B5A2B" position={[0, 0.75, -0.2]} />
+      {[-0.65, 0.65].map((x) => <T key={x} geo={box(0.06, 0.45, 0.4)} color="#2E3440" position={[x, 0.22, 0]} />)}
+    </group>
+    {/* fountain */}
+    <group position={[-1.9, 0, -0.9]}>
+      <T geo={cyl(0.75, 0.8, 0.35)} color="#C9CED8" position={[0, 0.17, 0]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.36, 0]} geometry={plane(1.2, 1.2)} material={toonMat('#5EC8F2', '#1d4a6a')} />
+      <T geo={cyl(0.08, 0.1, 0.8)} color="#C9CED8" position={[0, 0.6, 0]} />
+      <T geo={sphere(0.18)} color="#9FD8F5" position={[0, 1.05, 0]} />
+    </group>
+    {/* flowers */}
+    {[[-0.9, 1.3, '#FF4D5E'], [-0.6, 1.4, '#FFC83D'], [0.9, 1.35, '#B98CFF'], [1.2, 1.25, '#FF4D5E'], [-3.2, 0.5, '#FFC83D']].map(([x, z, c]: any) => <T key={`${x}${z}`} geo={sphere(0.08)} color={c} position={[x, 0.12, z]} ink={0.01} />)}
+    <group position={[3.2, 0, 0.6]}>
+      <T geo={cyl(0.05, 0.07, 2.8)} color="#2E3440" position={[0, 1.4, 0]} />
+      <T geo={sphere(0.16)} color="#FFF3B0" emissive="#806a2a" position={[0, 2.85, 0]} />
+    </group>
+  </group>
+);
+
+const PRODUCT = ['#E63946', '#FFC83D', '#19D3C5', '#6B3FA0', '#3DDC84', '#FF8C42', '#2B6CB0'];
+const Shelf: React.FC<{ p: number[]; r: number; seed: number }> = ({ p, r, seed }) => (
+  <group position={p as any} rotation={[0, r, 0]}>
+    <T geo={box(3.2, 2.2, 0.6)} color="#DDE3EA" position={[0, 1.1, -0.05]} ink={0.01} />
+    {[0, 1, 2, 3].flatMap((row) => Array.from({ length: 8 }).map((_, i) => {
+      const c = PRODUCT[(i * 3 + row * 5 + seed) % PRODUCT.length]; const h = 0.28 + ((i + row + seed) % 3) * 0.06;
+      return <mesh key={`${row}-${i}`} geometry={box(0.3, h, 0.25)} material={toonMat(c)} position={[-1.4 + i * 0.4, 0.25 + row * 0.52 + h / 2, 0.3]} />;
+    }))}
+    <mesh position={[0, 2.35, 0.26]} geometry={plane(1.2, 0.28)} material={toonMat('#FF4D5E', '#5a1010')} />
+  </group>
+);
+export const Shop: React.FC = () => (
+  <group>
+    <Ground color="#E8ECF1" />
+    {[-3, -1.5, 0, 1.5, 3].map((x) => <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.002, 0]} geometry={plane(0.025, 20)} material={toonMat('#C8CED6')} />)}
+    <T geo={box(14, 5, 0.2)} color="#F7F3E8" position={[0, 2.5, -3.2]} receive ink={0} />
+    <Shelf p={[-2.3, 0, -1.6]} r={0.5} seed={0} />
+    <Shelf p={[2.3, 0, -1.6]} r={-0.5} seed={3} />
+    <Shelf p={[0, 0, -3.0]} r={0} seed={5} />
+    {/* hanging promo sign */}
+    <group position={[0, 3.9, -2.6]}>
+      <T geo={box(2.2, 0.6, 0.06)} color="#FFC83D" />
+      <mesh position={[0, 0, 0.035]} geometry={plane(1.9, 0.38)} material={toonMat('#E63946', '#5a1010')} />
+    </group>
+    {/* shopping cart */}
+    <group position={[-1.3, 0, 0.4]} rotation={[0, 0.6, 0]}>
+      <T geo={box(0.7, 0.45, 0.45)} color="#AEB4C0" position={[0, 0.75, 0]} ink={0.012} />
+      <T geo={cyl(0.015, 0.015, 0.5)} color="#E63946" position={[-0.38, 1.0, 0]} rotation={[Math.PI / 2, 0, 0]} />
+      {[[-0.28, -0.18], [0.28, -0.18], [-0.28, 0.18], [0.28, 0.18]].map(([x, z]) => <T key={`${x}${z}`} geo={cyl(0.06, 0.06, 0.04)} color="#222" position={[x, 0.06, z]} rotation={[Math.PI / 2, 0, 0]} />)}
+      <T geo={box(0.2, 0.18, 0.2)} color="#19D3C5" position={[0.1, 1.02, 0]} />
+    </group>
+  </group>
+);

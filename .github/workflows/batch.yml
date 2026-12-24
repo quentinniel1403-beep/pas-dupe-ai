@@ -80,7 +80,12 @@ jobs:
           github-token: ${{ github.token }}
       - name: Anciennes versions laissées en privé et déprogrammées (rien n'est supprimé)
         if: inputs.replace != ''
-        run: node pipeline/youtube.mjs replace "${{ inputs.replace }}"
+        env: { REPLACE: '${{ inputs.replace }}' }
+        run: |
+          # Only replace an old version when its new render is really here (no empty day if a render failed).
+          READY=$(node -e 'const fs=require("fs");console.log(process.env.REPLACE.split(",").map(s=>s.trim()).filter(id=>id&&fs.existsSync(`out/${id}.mp4`)).join(","))')
+          echo "remplacées : ${READY:-aucune}"
+          if [ -n "$READY" ]; then node pipeline/youtube.mjs replace "$READY"; fi
       - name: Publication programmée, un jour par vidéo
         env: { PUBLISH_ONLY: '1', FIRST_SLOT: '${{ inputs.first_slot }}' }
         run: node pipeline/daily.mjs

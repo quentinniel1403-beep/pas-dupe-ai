@@ -1,7 +1,8 @@
 {
   "id": "ep009-faux-vote-whatsapp",
   "topic": "Faux vote pour un concours sur WhatsApp (vol de compte)",
-  "hook": "Un ami te demande de voter pour sa nièce ? Attention, piège !",
+  "hook": "Un ami te demande de voter pour sa nièce ? Piège !",
+  "format": "dialogue",
   "cast": {
     "hero": "lina",
     "villain": "costume"
@@ -9,16 +10,17 @@
   "style": {
     "mood": "day",
     "ramp": "punchy",
-    "ink": 1.0
+    "ink": 1.05,
+    "theme": "green"
   },
   "scenes": [
     {
       "id": "1-accroche",
-      "set": "home",
+      "set": "cafe",
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Un ami te demande de voter pour sa nièce ? Attention, piège !"
+          "text": "Un ami te demande de voter pour sa nièce ? Piège !"
         }
       ],
       "camera": {
@@ -51,226 +53,41 @@
         ],
         "rot": 0,
         "pose": "phoneLook",
-        "expr": "shock"
+        "expr": "curious"
       },
-      "overlay": {
-        "type": "hook",
-        "text": "FAUX VOTE !"
-      },
+      "overlays": [
+        {
+          "type": "pov",
+          "text": "ton pote t'écrit en plein café"
+        },
+        {
+          "type": "hook",
+          "text": "FAUX VOTE !",
+          "from": 0.55
+        }
+      ],
       "sfx": [
         {
           "at": 0,
-          "name": "sting"
+          "name": "ding"
         },
         {
-          "at": 0.1,
-          "name": "buzz"
+          "at": 0.55,
+          "name": "sting"
         }
       ]
     },
     {
       "id": "2-presentation",
-      "set": "home",
+      "set": "cafe",
       "lines": [
         {
-          "speaker": "narrator",
-          "text": "Lina reçoit un message d'un ami : vote pour ma nièce au concours de danse, il suffit de cliquer ici !"
-        }
-      ],
-      "camera": {
-        "pos": [
-          -1.1,
-          1.7,
-          3.6
-        ],
-        "look": [
-          0,
-          1.2,
-          0
-        ],
-        "pos2": [
-          -0.8,
-          1.65,
-          3.0
-        ],
-        "look2": [
-          0,
-          1.25,
-          0
-        ]
-      },
-      "hero": {
-        "pos": [
-          0,
-          0,
-          0
-        ],
-        "rot": 0,
-        "pose": "idle",
-        "expr": "happy",
-        "keys": [
-          {
-            "t": 0.3,
-            "pose": "phoneLook",
-            "expr": "curious"
-          }
-        ]
-      },
-      "insert": {
-        "type": "message",
-        "from": 0.3,
-        "side": "left",
-        "app": "whatsapp",
-        "sender": "Thomas 🙂",
-        "sub": "en ligne",
-        "text": "Coucou ! Tu peux voter pour ma nièce au concours ? Ça prend 10 secondes 🙏",
-        "link": "vote-concours-danse.top"
-      },
-      "sfx": [
-        {
-          "at": 0.3,
-          "name": "ding"
-        }
-      ]
-    },
-    {
-      "id": "3-piege",
-      "set": "lair",
-      "lines": [
-        {
-          "speaker": "villain",
-          "text": "Pour valider ton vote, entre le code à six chiffres que tu viens de recevoir par SMS !"
+          "speaker": "hero",
+          "text": "Oh, Thomas veut que je vote pour sa nièce au concours de danse !"
         },
         {
           "speaker": "narrator",
-          "text": "Ce code ne sert pas à voter : il relie le téléphone de l'escroc à ton compte WhatsApp."
-        }
-      ],
-      "camera": {
-        "pos": [
-          0.7,
-          1.6,
-          2.6
-        ],
-        "look": [
-          0,
-          1.4,
-          0
-        ],
-        "pos2": [
-          0.4,
-          1.55,
-          2.0
-        ],
-        "look2": [
-          0,
-          1.45,
-          0
-        ]
-      },
-      "villain": {
-        "pos": [
-          0,
-          0,
-          0
-        ],
-        "rot": 0.2,
-        "pose": "phoneLook",
-        "expr": "sly",
-        "keys": [
-          {
-            "t": 0.5,
-            "pose": "rub"
-          }
-        ]
-      },
-      "insert": {
-        "type": "web",
-        "from": 0.45,
-        "url": "vote-concours-danse.top",
-        "title": "Valider mon vote",
-        "icon": "🗳️",
-        "text": "Entrez votre numéro puis le code reçu",
-        "fields": [
-          "Numéro de téléphone",
-          "Code à 6 chiffres"
-        ],
-        "typed": "06 12 ••",
-        "button": "Voter",
-        "color": "#25A35A"
-      },
-      "sfx": [
-        {
-          "at": 0,
-          "name": "villain"
-        },
-        {
-          "at": 0.5,
-          "name": "whoosh"
-        }
-      ]
-    },
-    {
-      "id": "4-danger",
-      "set": "home",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Piège ! Le message vient du compte piraté de ton ami. Si tu donnes le code, l'escroc lit tes conversations et piège tes contacts."
-        }
-      ],
-      "camera": {
-        "pos": [
-          -0.4,
-          1.55,
-          2.3
-        ],
-        "look": [
-          0,
-          1.35,
-          0
-        ],
-        "pos2": [
-          -0.3,
-          1.5,
-          1.9
-        ],
-        "look2": [
-          0,
-          1.4,
-          0
-        ]
-      },
-      "hero": {
-        "pos": [
-          0,
-          0,
-          0
-        ],
-        "rot": 0,
-        "pose": "phoneLook",
-        "expr": "suspicious"
-      },
-      "overlay": {
-        "type": "warn",
-        "text": "NE DONNE PAS LE CODE",
-        "from": 0.4,
-        "to": 0.95
-      },
-      "sfx": [
-        {
-          "at": 0.4,
-          "name": "buzz"
-        }
-      ]
-    },
-    {
-      "id": "5-protection",
-      "set": "home",
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Le bon réflexe : ne clique pas, ne donne jamais un code reçu par SMS, appelle ton ami pour vérifier, et contrôle les appareils connectés dans WhatsApp."
+          "text": "Lina clique. Le site lui demande son numéro, puis le code reçu par SMS."
         }
       ],
       "camera": {
@@ -302,11 +119,232 @@
           0
         ],
         "rot": 0,
+        "pose": "phoneLook",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.55,
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.3,
+        "side": "left",
+        "app": "whatsapp",
+        "sender": "Thomas 🙂",
+        "sub": "en ligne",
+        "text": "Coucou ! Tu peux voter pour ma nièce au concours ? Ça prend 10 secondes 🙏",
+        "link": "vote-concours-danse.top"
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "cafe",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Allez, entre le code à six chiffres… et ton compte WhatsApp est à moi !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Ce code ne sert pas à voter : il relie le téléphone de l'escroc à ton compte WhatsApp."
+        }
+      ],
+      "camera": {
+        "pos": [
+          2.9,
+          1.55,
+          2.1999999999999997
+        ],
+        "look": [
+          2.28,
+          1.4,
+          -0.2
+        ],
+        "pos2": [
+          2.65,
+          1.5,
+          1.7
+        ],
+        "look2": [
+          2.28,
+          1.45,
+          -0.2
+        ]
+      },
+      "villain": {
+        "pos": [
+          1.9,
+          0,
+          -0.2
+        ],
+        "rot": -0.35,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.3,
+        "pose": "phoneLook",
+        "expr": "curious"
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "url": "vote-concours-danse.top",
+        "title": "Valider mon vote",
+        "icon": "🗳️",
+        "text": "Entrez votre numéro puis le code reçu",
+        "fields": [
+          "Numéro de téléphone",
+          "Code à 6 chiffres"
+        ],
+        "typed": "06 12 ••",
+        "button": "Voter",
+        "color": "#25A35A"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "cafe",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "Attends… pourquoi un vote aurait besoin de mon code ?"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Bien vu ! Le message vient du compte piraté de son ami. Avec le code, l'escroc lit ses conversations et piège ses contacts."
+        }
+      ],
+      "camera": {
+        "pos": [
+          1.3,
+          1.3,
+          2.2
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          1.0,
+          1.35,
+          1.7
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ],
+        "fov": 42
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious",
+        "keys": [
+          {
+            "t": 0.4,
+            "pose": "shock",
+            "expr": "shock"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "NE DONNE PAS LE CODE",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "cafe",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "Je ne donne rien, et j'appelle Thomas pour vérifier."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : ne donne jamais un code reçu par SMS, et contrôle les appareils connectés dans WhatsApp."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.8,
+          2.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.1,
+          0
+        ],
+        "pos2": [
+          -0.5,
+          2.3,
+          2.2
+        ],
+        "look2": [
+          0,
+          1.2,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
         "pose": "stop",
         "expr": "determined",
         "keys": [
           {
-            "t": 0.7,
+            "t": 0.6,
             "pose": "thumbsUp",
             "expr": "happy"
           }
@@ -318,7 +356,8 @@
           "Je ne donne aucun code",
           "J'appelle mon ami",
           "Je vérifie les appareils connectés"
-        ]
+        ],
+        "from": 0.25
       },
       "sfx": [
         {
@@ -333,7 +372,7 @@
     },
     {
       "id": "6-conclusion",
-      "set": "home",
+      "set": "cafe",
       "lines": [
         {
           "speaker": "narrator",

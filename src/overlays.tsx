@@ -10,6 +10,17 @@ export const Fonts: React.FC = () => (
     @font-face { font-family: 'Baloo'; src: url('${staticFile('fonts/Baloo2.ttf')}'); font-weight: 400 800; }
   `}</style>
 );
+// Per-episode accent (episode.style.theme) so hooks and subtitles don't always look the same.
+const THEMES: Record<string, { hook: string; hookText: string; hi: string }> = {
+  red: { hook: '#FF4D5E', hookText: '#FFC83D', hi: '#FFC83D' },
+  teal: { hook: '#19D3C5', hookText: '#FFFFFF', hi: '#19D3C5' },
+  violet: { hook: '#6B3FA0', hookText: '#FFC83D', hi: '#FF8CF0' },
+  orange: { hook: '#FF8C42', hookText: '#FFFFFF', hi: '#FFB347' },
+  green: { hook: '#3DDC84', hookText: '#0E1A2B', hi: '#7CFF6B' },
+  blue: { hook: '#2B6CB0', hookText: '#FFC83D', hi: '#5EC8F2' },
+};
+let TH = THEMES.red;
+export const setTheme = (t?: string) => { TH = THEMES[t ?? 'red'] ?? THEMES.red; };
 const stroke = (w: number, c = '#0E1A2B') => ({ WebkitTextStroke: `${w}px ${c}`, paintOrder: 'stroke fill' as const });
 
 export const Logo: React.FC = () => (
@@ -28,8 +39,8 @@ export const Hook: React.FC<{ text: string; f: number; len: number }> = ({ text,
   const s = easeOutBack(f / 9); const out = clamp((len - f) / 8); const shake = f < 20 ? Math.sin(f * 2.2) * (20 - f) * 0.3 : 0;
   return (
     <div style={{ position: 'absolute', top: 300, width: '100%', display: 'flex', justifyContent: 'center', opacity: out }}>
-      <div style={{ transform: `scale(${s}) rotate(${-4 + shake * 0.2}deg) translateX(${shake}px)`, background: C.red, border: `8px solid ${C.night}`, borderRadius: 26, padding: '18px 40px', boxShadow: '0 14px 0 rgba(0,0,0,.35)', maxWidth: 820 }}>
-        <div style={{ fontFamily: 'Lucky', fontSize: text.length > 14 ? 76 : 104, color: C.yellow, ...stroke(12), textAlign: 'center', lineHeight: 1.05 }}>⚠ {text}</div>
+      <div style={{ transform: `scale(${s}) rotate(${-4 + shake * 0.2}deg) translateX(${shake}px)`, background: TH.hook, border: `8px solid ${C.night}`, borderRadius: 26, padding: '18px 40px', boxShadow: '0 14px 0 rgba(0,0,0,.35)', maxWidth: 820 }}>
+        <div style={{ fontFamily: 'Lucky', fontSize: text.length > 14 ? 76 : 104, color: TH.hookText, ...stroke(12), textAlign: 'center', lineHeight: 1.05 }}>⚠ {text}</div>
       </div>
     </div>
   );
@@ -219,8 +230,72 @@ export const Subtitles: React.FC<{ words: W[]; t: number }> = ({ words, t }) => 
     <div style={{ position: 'absolute', top: 1235, left: 60, right: 190, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 26px', transform: `scale(${0.85 + pop * 0.15})` }}>
       {chunk.map((i) => {
         const on = i === idx; const w = words[i].w.toUpperCase();
-        return <span key={i} style={{ fontFamily: 'Lucky', fontSize: 72, lineHeight: 1.12, color: on ? (villain ? '#B98CFF' : C.yellow) : '#fff', ...stroke(14), transform: on ? 'scale(1.08) translateY(-4px)' : 'none', margin: on ? '0 4px' : 0, display: 'inline-block', textShadow: '0 6px 0 rgba(0,0,0,.35)' }}>{w}</span>;
+        return <span key={i} style={{ fontFamily: 'Lucky', fontSize: 72, lineHeight: 1.12, color: on ? (villain ? '#B98CFF' : TH.hi) : '#fff', ...stroke(14), transform: on ? 'scale(1.08) translateY(-4px)' : 'none', margin: on ? '0 4px' : 0, display: 'inline-block', textShadow: '0 6px 0 rgba(0,0,0,.35)' }}>{w}</span>;
       })}
+    </div>
+  );
+};
+
+// ---------- Format overlays (quiz / stamp / numbered signs / rewind / POV)
+export const Quiz: React.FC<{ data: any; f: number; len: number; fps: number }> = ({ data, f, len, fps }) => {
+  const s = spring({ frame: f, fps, config: { damping: 12 } }); const reveal = f >= len * (data.reveal ?? 0.72);
+  const timer = clamp(1 - f / (len * (data.reveal ?? 0.72)));
+  const btn = (label: string, good: boolean, color: string) => {
+    const win = reveal && !good; const dim = reveal && good;
+    return <div style={{ flex: 1, background: color, border: `7px solid ${C.night}`, borderRadius: 24, padding: '14px 0', textAlign: 'center', fontFamily: 'Lucky', fontSize: 64, color: '#fff', ...stroke(10), opacity: dim ? 0.35 : 1, transform: `scale(${win ? 1.12 + Math.sin(f / 3) * 0.03 : 1})`, boxShadow: '0 10px 0 rgba(0,0,0,.3)' }}>{label}{win ? ' ✓' : ''}</div>;
+  };
+  return (
+    <div style={{ position: 'absolute', top: 280, left: 60, right: 60, transform: `translateY(${(1 - s) * -400}px)` }}>
+      <div style={{ fontFamily: 'Lucky', fontSize: 58, color: '#fff', ...stroke(11), textAlign: 'center', lineHeight: 1.05, marginBottom: 18 }}>{data.question ?? 'VRAI OU ARNAQUE ?'}</div>
+      <div style={{ display: 'flex', gap: 26 }}>{btn('VRAI', true, C.green)}{btn('ARNAQUE', false, C.red)}</div>
+      <div style={{ marginTop: 18, height: 22, borderRadius: 11, background: 'rgba(14,26,43,.5)', border: `4px solid ${C.night}` }}><div style={{ width: `${timer * 100}%`, height: '100%', borderRadius: 8, background: C.yellow }} /></div>
+    </div>
+  );
+};
+export const Stamp: React.FC<{ text: string; f: number; len: number }> = ({ text, f, len }) => {
+  const k = clamp(f / 6); const sc = 2.4 - 1.4 * k; const out = clamp((len - f) / 6); const shake = f > 5 && f < 14 ? Math.sin(f * 3) * (14 - f) : 0;
+  return (
+    <div style={{ position: 'absolute', top: 360, width: '100%', display: 'flex', justifyContent: 'center', opacity: k * out }}>
+      <div style={{ transform: `scale(${sc}) rotate(-12deg) translateX(${shake}px)`, border: `12px solid ${C.red}`, borderRadius: 20, padding: '6px 34px', background: 'rgba(255,255,255,.88)' }}>
+        <div style={{ fontFamily: 'Lucky', fontSize: 120, color: C.red, letterSpacing: 4 }}>{text}</div>
+      </div>
+    </div>
+  );
+};
+export const Sign: React.FC<{ n: number; total?: number; text: string; f: number; len: number }> = ({ n, total = 3, text, f, len }) => {
+  const s = easeOutBack(f / 9); const out = clamp((len - f) / 6);
+  return (
+    <div style={{ position: 'absolute', top: 290, left: 56, right: 56, display: 'flex', alignItems: 'center', gap: 22, opacity: out, transform: `translateX(${(1 - s) * 900}px)` }}>
+      <div style={{ minWidth: 170, height: 170, borderRadius: 30, background: TH.hook, border: `8px solid ${C.night}`, display: 'grid', placeItems: 'center', boxShadow: '0 12px 0 rgba(0,0,0,.3)' }}>
+        <div style={{ fontFamily: 'Lucky', fontSize: 110, color: '#fff', ...stroke(12), lineHeight: 1 }}>{n}</div>
+      </div>
+      <div style={{ background: '#fff', border: `7px solid ${C.night}`, borderRadius: 24, padding: '10px 24px', boxShadow: '0 10px 0 rgba(0,0,0,.28)' }}>
+        <div style={{ fontFamily: 'Baloo', fontWeight: 800, fontSize: 26, color: '#778' }}>SIGNE {n}/{total}</div>
+        <div style={{ fontFamily: 'Lucky', fontSize: 54, color: C.night, lineHeight: 1.05 }}>{text}</div>
+      </div>
+    </div>
+  );
+};
+export const Rewind: React.FC<{ f: number; len: number }> = ({ f, len }) => {
+  const lines = Array.from({ length: 40 });
+  const jitter = Math.sin(f * 7) * 14;
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      <AbsoluteFill style={{ background: 'rgba(40,10,80,.28)', mixBlendMode: 'multiply' }} />
+      {lines.map((_, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: i * 48 + ((f * 9) % 48), height: 6, background: 'rgba(255,255,255,.10)' }} />)}
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 820 + jitter, height: 26, background: 'rgba(255,255,255,.35)' }} />
+      <div style={{ position: 'absolute', top: 300, width: '100%', textAlign: 'center', fontFamily: 'Lucky', fontSize: 92, color: '#fff', ...stroke(12), opacity: Math.floor(f / 8) % 2 ? 1 : 0.75 }}>◀◀ ON REMBOBINE</div>
+      <div style={{ position: 'absolute', top: 410, width: '100%', textAlign: 'center', fontFamily: 'Baloo', fontWeight: 800, fontSize: 40, color: C.yellow, ...stroke(6) }}>et on refait, mais bien !</div>
+    </AbsoluteFill>
+  );
+};
+export const Pov: React.FC<{ text: string; f: number; len: number }> = ({ text, f, len }) => {
+  const s = clamp(f / 8); const out = clamp((len - f) / 6);
+  return (
+    <div style={{ position: 'absolute', top: 290, left: 56, right: 56, opacity: s * out, transform: `translateY(${(1 - s) * -30}px)` }}>
+      <div style={{ display: 'inline-block', background: C.night, color: '#fff', borderRadius: 18, padding: '10px 26px', fontFamily: 'Baloo', fontWeight: 800, fontSize: 46, lineHeight: 1.15, boxShadow: `0 8px 0 ${TH.hook}` }}>
+        <span style={{ color: TH.hi }}>POV :</span> {text}
+      </div>
     </div>
   );
 };

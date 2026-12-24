@@ -87,7 +87,7 @@
         },
         {
           "speaker": "narrator",
-          "text": "Lina clique. Le site lui demande son numéro, puis le code reçu par SMS."
+          "text": "Le site lui demande alors le code reçu par SMS."
         }
       ],
       "camera": {
@@ -155,7 +155,7 @@
         },
         {
           "speaker": "narrator",
-          "text": "Ce code ne sert pas à voter : il relie le téléphone de l'escroc à ton compte WhatsApp."
+          "text": "Ce code ne sert pas à voter : il donne ton WhatsApp à l'escroc."
         }
       ],
       "camera": {
@@ -242,7 +242,7 @@
         },
         {
           "speaker": "narrator",
-          "text": "Bien vu ! Le message vient du compte piraté de son ami. Avec le code, l'escroc lit ses conversations et piège ses contacts."
+          "text": "Bien vu ! Le compte de son ami est piraté. Avec le code, l'escroc piège aussi ses contacts."
         }
       ],
       "camera": {
@@ -308,7 +308,7 @@
         },
         {
           "speaker": "narrator",
-          "text": "Le bon réflexe : ne donne jamais un code reçu par SMS, et contrôle les appareils connectés dans WhatsApp."
+          "text": "Le bon réflexe : ne donne jamais un code reçu par SMS, et vérifie les appareils connectés."
         }
       ],
       "camera": {

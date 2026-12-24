@@ -170,7 +170,17 @@ export async function replace(ids = process.argv[3] || '') {
         if (after?.privacyStatus === 'private' && !after?.publishAt) break;
         log(`${id} : déprogrammation pas encore visible, nouvel essai (${k + 1}/6)…`);
       }
-      if (after?.privacyStatus !== 'private' || after?.publishAt) throw new Error(`${id} : déprogrammation non confirmée (${JSON.stringify(after)})`);
+      if (after?.privacyStatus !== 'private' || after?.publishAt) {
+        // Creator's rule (24/12/2026): if the old PRIVATE version stays blocked, delete it and keep only the new one.
+        if (after?.privacyStatus === 'public') throw new Error(`${id} (${p.videoId}) est devenu public : pas de suppression.`);
+        await yt.videos.delete({ id: p.videoId });
+        let gone = false;
+        for (let k = 0; k < 6 && !gone; k++) { await new Promise((r) => setTimeout(r, 4000)); gone = !(await yt.videos.list({ part: ['id'], id: [p.videoId] })).data.items?.length; }
+        if (!gone) throw new Error(`${id} : déprogrammation et suppression non confirmées (${JSON.stringify(after)})`);
+        p.deletedOn = new Date().toISOString();
+        appendHistory({ type: 'deleted', id, videoId: p.videoId, note: 'ancienne version privée bloquée, supprimée (règle du créateur)' });
+        log(`${id} : ancienne version ${p.videoId} bloquée, supprimée (confirmé par l'API).`);
+      }
     }
     writeJSON(pubsPath, pubs.filter((x) => x.id !== id));
     const rep = fs.existsSync(repPath) ? readJSON(repPath) : [];

@@ -10,7 +10,8 @@
     "publishAt": null,
     "date": "2026-12-18",
     "replacedOn": "2026-12-18T17:02:55.420Z",
-    "reason": "narrateur sans la voix du créateur"
+    "reason": "narrateur sans la voix du créateur",
+    "deletedOn": "2026-12-24T10:33:46.201Z"
   },
   {
     "id": "ep007-faux-site-noel",
@@ -23,7 +24,8 @@
     "publishAt": null,
     "date": "2026-12-18",
     "replacedOn": "2026-12-24T09:45:05.788Z",
-    "reason": "narrateur sans la voix du créateur"
+    "reason": "narrateur sans la voix du créateur",
+    "deletedOn": "2026-12-24T10:33:51.174Z"
   },
   {
     "id": "ep008-faux-acheteur-annonce",
@@ -36,7 +38,8 @@
     "publishAt": null,
     "date": "2026-12-18",
     "replacedOn": "2026-12-24T09:45:11.539Z",
-    "reason": "narrateur sans la voix du créateur"
+    "reason": "narrateur sans la voix du créateur",
+    "deletedOn": "2026-12-24T10:33:56.883Z"
   },
   {
     "id": "ep009-faux-vote-whatsapp",
@@ -49,7 +52,8 @@
     "publishAt": null,
     "date": "2026-12-23",
     "replacedOn": "2026-12-24T09:45:18.132Z",
-    "reason": "narrateur sans la voix du créateur"
+    "reason": "narrateur sans la voix du créateur",
+    "deletedOn": "2026-12-24T10:34:02.118Z"
   },
   {
     "id": "ep010-taches-remunerees",
@@ -62,7 +66,8 @@
     "publishAt": null,
     "date": "2026-12-23",
     "replacedOn": "2026-12-24T09:45:24.108Z",
-    "reason": "narrateur sans la voix du créateur"
+    "reason": "narrateur sans la voix du créateur",
+    "deletedOn": "2026-12-24T10:34:07.294Z"
   },
   {
     "id": "ep011-faux-placement-celebrite",
@@ -75,7 +80,8 @@
     "publishAt": null,
     "date": "2026-12-23",
     "replacedOn": "2026-12-24T09:45:29.833Z",
-    "reason": "narrateur sans la voix du créateur"
+    "reason": "narrateur sans la voix du créateur",
+    "deletedOn": "2026-12-24T10:34:12.302Z"
   },
   {
     "id": "ep012-fausse-carte-vitale",
@@ -88,6 +94,7 @@
     "publishAt": null,
     "date": "2026-12-23",
     "replacedOn": "2026-12-24T09:45:35.711Z",
-    "reason": "narrateur sans la voix du créateur"
+    "reason": "narrateur sans la voix du créateur",
+    "deletedOn": "2026-12-24T10:34:17.946Z"
   }
 ]

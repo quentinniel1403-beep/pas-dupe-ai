@@ -83,7 +83,7 @@
       "lines": [
         {
           "speaker": "hero",
-          "text": "Oh, Thomas veut que je vote pour sa nièce au concours de danse !"
+          "text": "Thomas veut que je vote pour sa nièce au concours !"
         },
         {
           "speaker": "narrator",
@@ -151,7 +151,7 @@
       "lines": [
         {
           "speaker": "villain",
-          "text": "Allez, entre le code à six chiffres… et ton compte WhatsApp est à moi !"
+          "text": "Entre le code… et ton WhatsApp est à moi !"
         },
         {
           "speaker": "narrator",
@@ -304,7 +304,7 @@
       "lines": [
         {
           "speaker": "hero",
-          "text": "Je ne donne rien, et j'appelle Thomas pour vérifier."
+          "text": "Je ne donne rien, j'appelle Thomas."
         },
         {
           "speaker": "narrator",

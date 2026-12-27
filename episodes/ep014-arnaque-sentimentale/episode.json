@@ -1,7 +1,7 @@
 {
   "id": "ep014-arnaque-sentimentale",
   "topic": "Escroquerie sentimentale : une relation en ligne qui finit par une demande d'argent",
-  "hook": "Ton amour en ligne te demande de l'argent : vrai ou arnaque ?",
+  "hook": "Ton amour en ligne veut de l'argent : arnaque ?",
   "format": "quiz",
   "cast": {
     "hero": "jules",
@@ -20,7 +20,7 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Ton amour en ligne te demande de l'argent : vrai ou arnaque ?"
+          "text": "Ton amour en ligne veut de l'argent : arnaque ?"
         }
       ],
       "camera": {

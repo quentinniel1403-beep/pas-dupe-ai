@@ -1,0 +1,465 @@
+{
+  "id": "ep014-arnaque-sentimentale",
+  "topic": "Escroquerie sentimentale : une relation en ligne qui finit par une demande d'argent",
+  "hook": "Ton amour en ligne te demande de l'argent : vrai ou arnaque ?",
+  "format": "quiz",
+  "cast": {
+    "hero": "jules",
+    "villain": "hood"
+  },
+  "style": {
+    "mood": "day",
+    "ramp": "punchy",
+    "ink": 1.0,
+    "theme": "red"
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ton amour en ligne te demande de l'argent : vrai ou arnaque ?"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0,
+          1.5,
+          3.8
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          0,
+          1.45,
+          1.6
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "curious"
+      },
+      "overlay": {
+        "type": "quiz",
+        "question": "ELLE TE DEMANDE DE L'ARGENT ?",
+        "reveal": 0.8
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.8,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Au parc, Jules discute depuis des semaines avec Clara, rencontrée en ligne. Jamais d'appel vidéo… et là, elle a un problème."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.8,
+          2.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.1,
+          0
+        ],
+        "pos2": [
+          -0.5,
+          2.3,
+          2.2
+        ],
+        "look2": [
+          0,
+          1.2,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "pov",
+        "text": "ta rencontre en ligne a un « petit souci »",
+        "to": 0.3
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.3,
+        "side": "left",
+        "app": "whatsapp",
+        "sender": "Clara ❤️",
+        "sub": "en ligne",
+        "text": "Mon chéri, je suis bloquée à l'étranger 😢 Tu peux m'envoyer 800 € ? Je te rembourse vite ❤️"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Des photos volées, de beaux mots… et maintenant, il suffit de demander de l'argent !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Clara n'existe pas : un escroc joue sur les sentiments."
+        }
+      ],
+      "camera": {
+        "pos": [
+          3.2,
+          1.55,
+          1.7999999999999998
+        ],
+        "look": [
+          2.58,
+          1.4,
+          -0.6
+        ],
+        "pos2": [
+          2.95,
+          1.5,
+          1.2999999999999998
+        ],
+        "look2": [
+          2.58,
+          1.45,
+          -0.6
+        ]
+      },
+      "villain": {
+        "pos": [
+          2.2,
+          0,
+          -0.6
+        ],
+        "rot": -0.35,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.3,
+        "pose": "phoneLook",
+        "expr": "curious"
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "side": "right",
+        "url": "transfert-express-mondial.com",
+        "title": "Envoyer 800 €",
+        "icon": "💸",
+        "fields": [
+          "Bénéficiaire",
+          "Numéro de carte"
+        ],
+        "typed": "Clara M.",
+        "button": "Envoyer",
+        "color": "#C8102E"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Arnaque ! Des sentiments très forts très vite, jamais de rencontre ni d'appel vidéo, puis une urgence d'argent : ce sont les signes."
+        }
+      ],
+      "camera": {
+        "pos": [
+          1.3,
+          1.3,
+          2.2
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          1.0,
+          1.35,
+          1.7
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ],
+        "fov": 42
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "shock",
+        "expr": "shock",
+        "keys": [
+          {
+            "t": 0.4,
+            "pose": "phoneLook",
+            "expr": "suspicious"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "stamp",
+        "text": "ARNAQUE !",
+        "to": 0.45
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : n'envoie jamais d'argent à un amour en ligne, vérifie ses photos, et parles-en à un proche."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je n'envoie jamais d'argent",
+          "Je vérifie ses photos",
+          "J'en parle à un proche"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Un amour qui demande de l'argent, c'est une arnaque. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Elle t'aime… et te demande 800 € ? C'est une ARNAQUE 💔",
+    "pitch": "Une rencontre en ligne, des mots doux, jamais d'appel vidéo… puis une urgence d'argent. C'est l'escroquerie sentimentale : le profil est faux et l'argent ne revient jamais.",
+    "reflexes": [
+      "N'envoie jamais d'argent à quelqu'un rencontré seulement en ligne.",
+      "Fais une recherche inversée de ses photos.",
+      "Parles-en à un proche : un regard extérieur aide."
+    ],
+    "question": "Quels sont pour toi les signes d'un faux profil ? Dis-le en commentaire 👇",
+    "share": "Partage cette vidéo à quelqu'un qui fait des rencontres en ligne 💙",
+    "hashtags": [
+      "#arnaque",
+      "#arnaquesentimentale",
+      "#rencontre",
+      "#shorts",
+      "#escroquerie",
+      "#fauxprofil",
+      "#love",
+      "#prévention",
+      "#arnaqueinternet",
+      "#PasDupe"
+    ],
+    "tags": [
+      "arnaque sentimentale",
+      "escroquerie sentimentale",
+      "faux profil site de rencontre",
+      "arnaque amoureuse",
+      "brouteur",
+      "romance scam",
+      "demande d'argent en ligne",
+      "arnaque 2026",
+      "prévention arnaque",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Cybermalveillance.gouv.fr — Comment réagir en cas d'escroquerie sentimentale",
+        "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/comment-reagir-en-cas-descroquerie-sentimentale"
+      },
+      {
+        "name": "Cybermalveillance.gouv.fr — Que faire en cas de sextorsion",
+        "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/sextorsion"
+      }
+    ],
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.6,
+      "lines": [
+        "ELLE N'EXISTE",
+        "PAS !"
+      ],
+      "stamp": "FAUX AMOUR"
+    }
+  }
+}

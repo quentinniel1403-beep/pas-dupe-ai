@@ -77,3 +77,5 @@
 {"ts":"2026-12-27T05:51:32.367Z","type":"daily-run","date":"2026-12-27T05:51:23.465Z","produced":[{"id":"ep014-arnaque-sentimentale","qa":true}],"published":[{"id":"ep014-arnaque-sentimentale","topic":"Escroquerie sentimentale : une relation en ligne qui finit par une demande d'argent","title":"Elle t'aime… et te demande 800 € ? C'est une ARNAQUE 💔","videoId":"t6hk0ajzvDE","url":"https://youtube.com/shorts/t6hk0ajzvDE","channelId":"UCNjRKW8UmvaNqXE9uCgAN3w","privacy":"private","publishAt":"2026-12-31T16:30:00Z","date":"2026-12-27"}],"errors":[]}
 {"ts":"2026-12-27T15:39:51.729Z","type":"warning","step":"research","failed":[{"source":"Service-Public.fr — actualités","error":"Status code 404"}]}
 {"ts":"2026-12-27T15:39:52.185Z","type":"daily-run","date":"2026-12-27T15:39:49.892Z","produced":[],"published":[],"errors":[]}
+{"ts":"2026-12-28T19:28:07.426Z","type":"warning","step":"research","failed":[{"source":"Service-Public.fr — actualités","error":"Status code 404"}]}
+{"ts":"2026-12-28T19:28:07.780Z","type":"daily-run","date":"2026-12-28T19:28:04.802Z","produced":[],"published":[],"errors":[]}

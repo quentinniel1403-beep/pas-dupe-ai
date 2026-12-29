@@ -1,0 +1,462 @@
+{
+  "id": "ep016-arnaque-cpf",
+  "topic": "Faux conseiller « Mon compte formation » (CPF) au téléphone : vol des droits à la formation",
+  "hook": "Tes droits à la formation vont expirer ? Faux !",
+  "format": "dialogue",
+  "cast": {
+    "hero": "leo",
+    "villain": "costume"
+  },
+  "style": {
+    "mood": "sunset",
+    "ramp": "punchy",
+    "ink": 0.95,
+    "theme": "violet"
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "shop",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Tes droits à la formation vont expirer ? Faux !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "curious"
+      },
+      "overlays": [
+        {
+          "type": "pov",
+          "text": "on t'appelle en pleines courses"
+        },
+        {
+          "type": "hook",
+          "text": "FAUX CPF !",
+          "from": 0.55
+        }
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "name": "ding"
+        },
+        {
+          "at": 0.55,
+          "name": "sting"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "shop",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "Allô ? Mes droits CPF vont être perdus ?"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Un faux conseiller dit à Léo qu'il doit agir vite."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.55,
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "incoming-call",
+        "from": 0.0,
+        "side": "left",
+        "caller": "Mon Compte Formation",
+        "number": "09 XX XX XX XX",
+        "icon": "🎓"
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Donne ton numéro de sécu et ton mot de passe, je m'occupe de tout !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Avec ça, il vide ton compte formation."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "headset",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "sms-code",
+        "from": 0.5,
+        "side": "right"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "shop",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "Attends… on n'a pas le droit de me démarcher pour le CPF !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Exact ! Le démarchage CPF est interdit, et on ne te demande jamais tes codes."
+        }
+      ],
+      "camera": {
+        "pos": [
+          1.3,
+          1.3,
+          2.2
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          1.0,
+          1.35,
+          1.7
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ],
+        "fov": 42
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious",
+        "keys": [
+          {
+            "t": 0.4,
+            "pose": "shock",
+            "expr": "shock"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "RACCROCHE",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "shop",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "Je raccroche et je vérifie moi-même."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : ne donne aucun code, raccroche, et signale l'appel."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.8,
+          2.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.1,
+          0
+        ],
+        "pos2": [
+          -0.5,
+          2.3,
+          2.2
+        ],
+        "look2": [
+          0,
+          1.2,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.6,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je ne donne aucun code",
+          "Je raccroche",
+          "Je signale l'appel"
+        ],
+        "from": 0.25
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "shop",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Un appel pour ton CPF, c'est une arnaque. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Tes droits CPF vont EXPIRER ? Ce conseiller est FAUX 🎓",
+    "pitch": "« Vos droits à la formation vont être perdus, donnez-moi vos identifiants »… Le démarchage pour le CPF est interdit par la loi, et l'organisme ne demande jamais tes codes. Raccroche !",
+    "reflexes": [
+      "Le démarchage pour le CPF (appel, SMS, mail) est interdit par la loi.",
+      "Ne donne jamais ton numéro de sécurité sociale ni ton mot de passe.",
+      "Raccroche et vérifie toi-même ton compte sur le site officiel."
+    ],
+    "question": "On t'a déjà appelé pour ton CPF ? Raconte en commentaire 👇",
+    "share": "Envoie cette vidéo à un collègue qui a des droits CPF 🎓",
+    "hashtags": [
+      "#arnaque",
+      "#CPF",
+      "#formation",
+      "#shorts",
+      "#escroquerie",
+      "#démarchage",
+      "#travail",
+      "#prévention",
+      "#arnaquetelephone",
+      "#PasDupe"
+    ],
+    "tags": [
+      "arnaque CPF",
+      "faux conseiller CPF",
+      "mon compte formation arnaque",
+      "démarchage CPF interdit",
+      "droits formation expirent",
+      "fraude CPF",
+      "escroquerie téléphone",
+      "arnaque 2026",
+      "prévention arnaque",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Economie.gouv.fr — Arnaque au CPF : comment protéger son compte formation",
+        "url": "https://www.economie.gouv.fr/particuliers/numerique-et-cybersecurite/arnaque-au-cpf-comment-proteger-son-compte-formation"
+      },
+      {
+        "name": "DGCCRF — Démarchage relatif au CPF : attention aux arnaques",
+        "url": "https://www.economie.gouv.fr/dgccrf/demarchage-relatif-au-compte-personnel-de-formation-cpf-attention-aux-arnaques"
+      },
+      {
+        "name": "Mon Compte Formation — Comment puis-je éviter les fraudes ?",
+        "url": "https://www.moncompteformation.gouv.fr/espace-public/comment-puis-je-eviter-les-fraudes"
+      }
+    ],
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.6,
+      "lines": [
+        "RACCROCHE",
+        "TOUT DE SUITE !"
+      ],
+      "stamp": "FAUX CPF"
+    }
+  }
+}

@@ -1,0 +1,472 @@
+{
+  "id": "ep015-faux-abonnement-streaming",
+  "topic": "Faux mail « votre abonnement de streaming est suspendu » : hameçonnage aux coordonnées bancaires",
+  "hook": "Ton abonnement streaming est suspendu ? Méfie-toi !",
+  "format": "rewind",
+  "cast": {
+    "hero": "ines",
+    "villain": "casquette"
+  },
+  "style": {
+    "mood": "night",
+    "ramp": "soft",
+    "ink": 1.25,
+    "theme": "blue"
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "station",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ton abonnement streaming est suspendu ? Méfie-toi !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.9,
+          0.75,
+          2.4
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.6,
+          0.85,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ],
+        "fov": 34
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "shock"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "FAUX MAIL !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "station",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Sur le quai, Inès reçoit un mail : abonnement suspendu, mettez à jour votre carte."
+        },
+        {
+          "speaker": "hero",
+          "text": "Zut ! Vite, je clique et je remets ma carte !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "happy"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.25,
+        "side": "left",
+        "app": "mail",
+        "sender": "Service Abonnement",
+        "sub": "À : moi",
+        "text": "Votre paiement a échoué. Votre abonnement sera suspendu sous 24 h. Mettez à jour votre carte :",
+        "link": "streaming-compte-maj.com"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Merci Inès ! Ta carte bancaire, c'est cadeau pour moi !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.9,
+          1.2,
+          2.4
+        ],
+        "look": [
+          0,
+          1.5,
+          0
+        ],
+        "pos2": [
+          -0.5,
+          1.3,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.5,
+          0
+        ],
+        "fov": 36
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.4,
+        "side": "right",
+        "url": "streaming-compte-maj.com",
+        "title": "Mettre à jour le paiement",
+        "icon": "📺",
+        "fields": [
+          "Numéro de carte",
+          "Code de sécurité"
+        ],
+        "typed": "5136 ••••",
+        "button": "Valider",
+        "color": "#B00610"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "station",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Stop ! On rembobine. Urgence, lien dans un mail, demande de carte : c'est de l'hameçonnage."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.6,
+          1.5,
+          2.4
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          1.6,
+          1.5,
+          2.4
+        ],
+        "look2": [
+          0,
+          1.3,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "worried"
+      },
+      "overlays": [
+        {
+          "type": "rewind",
+          "to": 0.45
+        },
+        {
+          "type": "warn",
+          "text": "NE CLIQUE PAS",
+          "from": 0.5,
+          "to": 0.97
+        }
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "name": "whoosh"
+        },
+        {
+          "at": 0.5,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "station",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "J'ouvre moi-même l'appli pour vérifier."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : ne clique jamais sur le lien, tape toi-même l'adresse du service, et signale le mail."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.6,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je ne clique pas sur le lien",
+          "J'ouvre l'appli moi-même",
+          "Je signale le mail"
+        ],
+        "from": 0.3
+      },
+      "insert": {
+        "type": "safe",
+        "from": 0.0,
+        "to": 0.3,
+        "side": "right",
+        "label": "Compte OK dans l'appli",
+        "url": "appli officielle"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "station",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Un abonnement suspendu par mail ? Vérifie dans l'appli. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Ton abonnement est SUSPENDU ? Ce mail est un PIÈGE 📺",
+    "pitch": "« Paiement refusé, abonnement suspendu sous 24 h, mettez à jour votre carte »… Le lien mène à un faux site qui vole tes coordonnées bancaires. Le bon réflexe : ne jamais cliquer, vérifier dans l'appli officielle.",
+    "reflexes": [
+      "Ne clique jamais sur un lien de paiement reçu par mail.",
+      "Ouvre toi-même l'appli ou tape l'adresse du service pour vérifier.",
+      "Signale le mail (Signal Spam) et l'entreprise usurpée."
+    ],
+    "question": "Tu as déjà reçu ce faux mail d'abonnement ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à ceux qui partagent ton compte streaming 📺",
+    "hashtags": [
+      "#arnaque",
+      "#phishing",
+      "#streaming",
+      "#shorts",
+      "#fauxmail",
+      "#escroquerie",
+      "#hameçonnage",
+      "#prévention",
+      "#arnaqueinternet",
+      "#PasDupe"
+    ],
+    "tags": [
+      "arnaque abonnement streaming",
+      "faux mail abonnement suspendu",
+      "phishing streaming",
+      "hameçonnage carte bancaire",
+      "faux mail paiement refusé",
+      "arnaque mail",
+      "cybersécurité",
+      "arnaque 2026",
+      "prévention arnaque",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Cybermalveillance.gouv.fr — Comment reconnaître un mail de phishing ou d'hameçonnage",
+        "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/comment-reconnaitre-un-mail-de-phishing-ou-dhameconnage"
+      },
+      {
+        "name": "Cybermalveillance.gouv.fr — Comment signaler un mail de phishing",
+        "url": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/comment-signaler-un-mail-de-phishing"
+      },
+      {
+        "name": "Economie.gouv.fr — Opérations bancaires à distance : comment vous protéger des fraudes",
+        "url": "https://www.economie.gouv.fr/particuliers/mes-droits-conso/eviter-les-arnaques/operations-bancaires-distance-comment-vous-proteger-des-fraudes"
+      }
+    ],
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.6,
+      "lines": [
+        "NE CLIQUE",
+        "PAS !"
+      ],
+      "stamp": "FAUX MAIL"
+    }
+  }
+}

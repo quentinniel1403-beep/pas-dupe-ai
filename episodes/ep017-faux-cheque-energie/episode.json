@@ -1,0 +1,482 @@
+{
+  "id": "ep017-faux-cheque-energie",
+  "topic": "Faux message « chèque énergie » : faux site qui vole les données personnelles et bancaires",
+  "hook": "Ton chèque énergie par SMS ? Trois signes d'arnaque !",
+  "format": "signs",
+  "cast": {
+    "hero": "mamie",
+    "villain": "livreur"
+  },
+  "style": {
+    "mood": "overcast",
+    "ramp": "classic",
+    "ink": 1.15,
+    "theme": "green"
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Ton chèque énergie par SMS ? Trois signes d'arnaque !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious"
+      },
+      "overlay": {
+        "type": "hook",
+        "text": "FAUX SMS !"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "sting"
+        },
+        {
+          "at": 0.1,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Mamie reçoit un SMS : votre chèque énergie est disponible, entrez votre carte bancaire pour le recevoir."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.1,
+          1.7,
+          3.6
+        ],
+        "look": [
+          0,
+          1.2,
+          0
+        ],
+        "pos2": [
+          -0.8,
+          1.65,
+          3.0
+        ],
+        "look2": [
+          0,
+          1.25,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "idle",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.3,
+            "pose": "phoneLook",
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.3,
+        "side": "left",
+        "app": "sms",
+        "sender": "CHEQUE-ENERGIE",
+        "text": "Votre chèque énergie de 194 € est disponible. Recevez-le sur votre carte avant le 05/01 :",
+        "link": "cheque-energie-aide.info"
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "lair",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Un petit chèque promis, et elle me donne sa carte bancaire !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le faux site vole ses données. Le vrai chèque arrive par courrier."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.7,
+          1.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.4,
+          1.55,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "villain": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.2,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "side": "right",
+        "url": "cheque-energie-aide.info",
+        "title": "Recevoir mon chèque",
+        "icon": "⚡",
+        "fields": [
+          "Numéro de carte",
+          "Date d'expiration"
+        ],
+        "typed": "4970 ••••",
+        "button": "Recevoir 194 €",
+        "color": "#2E7D32"
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Signe un : un lien reçu par SMS. Signe deux : une date limite. Signe trois : on demande ta carte bancaire."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -1.6,
+          1.5,
+          2.4
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          1.6,
+          1.5,
+          2.4
+        ],
+        "look2": [
+          0,
+          1.3,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious",
+        "keys": [
+          {
+            "t": 0.66,
+            "pose": "point",
+            "expr": "determined"
+          }
+        ]
+      },
+      "overlays": [
+        {
+          "type": "sign",
+          "n": 1,
+          "total": 3,
+          "text": "Un lien par SMS",
+          "from": 0.04,
+          "to": 0.36
+        },
+        {
+          "type": "sign",
+          "n": 2,
+          "total": 3,
+          "text": "Une date limite",
+          "from": 0.36,
+          "to": 0.68
+        },
+        {
+          "type": "sign",
+          "n": 3,
+          "total": 3,
+          "text": "On veut ta carte",
+          "from": 0.68,
+          "to": 1.0
+        }
+      ],
+      "sfx": [
+        {
+          "at": 0.04,
+          "name": "pop"
+        },
+        {
+          "at": 0.36,
+          "name": "pop"
+        },
+        {
+          "at": 0.68,
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : l'administration ne demande jamais ta carte. Va toi-même sur le site officiel."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.9,
+          0.75,
+          2.4
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.6,
+          0.85,
+          2.0
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ],
+        "fov": 34
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.7,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Je ne clique pas",
+          "Jamais de carte bancaire",
+          "Je tape le site officiel"
+        ]
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "home",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Un chèque énergie qui demande ta carte, c'est un piège. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Ton chèque énergie t'attend ? Ce SMS est une ARNAQUE ⚡",
+    "pitch": "« Votre chèque énergie est disponible, entrez votre carte pour le recevoir »… C'est faux : l'administration ne collecte jamais tes coordonnées bancaires, et le chèque énergie n'est pas un chèque bancaire.",
+    "reflexes": [
+      "L'administration ne demande jamais ta carte bancaire pour le chèque énergie.",
+      "Le chèque énergie arrive par courrier, il ne s'encaisse pas en banque.",
+      "Ne clique pas : tape toi-même chequeenergie.gouv.fr."
+    ],
+    "question": "Tu as reçu un message de ce genre ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à tes parents et grands-parents ⚡",
+    "hashtags": [
+      "#arnaque",
+      "#chequeenergie",
+      "#shorts",
+      "#fauxsms",
+      "#escroquerie",
+      "#seniors",
+      "#énergie",
+      "#prévention",
+      "#arnaqueinternet",
+      "#PasDupe"
+    ],
+    "tags": [
+      "arnaque chèque énergie",
+      "faux SMS chèque énergie",
+      "chèque énergie arnaque carte bancaire",
+      "phishing aide énergie",
+      "faux site administration",
+      "smishing",
+      "escroquerie SMS",
+      "arnaque 2027",
+      "prévention arnaque",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "Chèque énergie (site officiel) — alerte sur les appels, mails et SMS frauduleux",
+        "url": "https://chequeenergie.gouv.fr/"
+      },
+      {
+        "name": "Chèque énergie — F.A.Q. bénéficiaire",
+        "url": "https://chequeenergie.gouv.fr/beneficiaire/faq"
+      },
+      {
+        "name": "Economie.gouv.fr — Faux courriels et appels de l'administration : les bonnes pratiques",
+        "url": "https://www.economie.gouv.fr/particuliers/numerique-et-cybersecurite/faux-courriels-et-appels-de-ladministration-les-bonnes-pratiques-adopter"
+      }
+    ],
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.6,
+      "lines": [
+        "NE DONNE PAS",
+        "TA CARTE !"
+      ],
+      "stamp": "FAUX CHÈQUE"
+    }
+  }
+}

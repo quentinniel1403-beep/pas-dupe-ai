@@ -174,5 +174,27 @@
     "privacy": "private",
     "publishAt": "2027-01-02T16:30:00Z",
     "date": "2026-12-29"
+  },
+  {
+    "id": "ep017-faux-cheque-energie",
+    "topic": "Faux message « chèque énergie » : faux site qui vole les données personnelles et bancaires",
+    "title": "Ton chèque énergie t'attend ? Ce SMS est une ARNAQUE ⚡",
+    "videoId": "5ve2vcYpwvA",
+    "url": "https://youtube.com/shorts/5ve2vcYpwvA",
+    "channelId": "UCNjRKW8UmvaNqXE9uCgAN3w",
+    "privacy": "private",
+    "publishAt": "2027-01-03T16:30:00Z",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "ep018-faux-remboursement-impots",
+    "topic": "Faux mail de remboursement d'impôt : faux site aux couleurs des impôts qui demande la carte bancaire",
+    "title": "Les impôts te remboursent 247 € ? Ce mail est FAUX 🏛️",
+    "videoId": "6p5Tj8sUp6o",
+    "url": "https://youtube.com/shorts/6p5Tj8sUp6o",
+    "channelId": "UCNjRKW8UmvaNqXE9uCgAN3w",
+    "privacy": "private",
+    "publishAt": "2027-01-04T16:30:00Z",
+    "date": "2026-12-31"
   }
 ]

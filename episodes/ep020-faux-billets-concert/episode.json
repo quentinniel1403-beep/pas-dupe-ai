@@ -1,0 +1,476 @@
+{
+  "id": "ep020-faux-billets-concert",
+  "topic": "Faux billets de concert revendus sur les réseaux sociaux : paiement sans billet ou billet déjà utilisé",
+  "hook": "Des places de concert complet ? Attention !",
+  "format": "dialogue",
+  "cast": {
+    "hero": "karim",
+    "villain": "costume"
+  },
+  "style": {
+    "mood": "sunset",
+    "ramp": "classic",
+    "ink": 1.0,
+    "theme": "teal"
+  },
+  "scenes": [
+    {
+      "id": "1-accroche",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Des places de concert complet ? Attention !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.4,
+          1.55,
+          2.3
+        ],
+        "look": [
+          0,
+          1.35,
+          0
+        ],
+        "pos2": [
+          -0.3,
+          1.5,
+          1.9
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "curious"
+      },
+      "overlays": [
+        {
+          "type": "pov",
+          "text": "ton concert est complet"
+        },
+        {
+          "type": "hook",
+          "text": "FAUX BILLETS !",
+          "from": 0.55
+        }
+      ],
+      "sfx": [
+        {
+          "at": 0,
+          "name": "ding"
+        },
+        {
+          "at": 0.55,
+          "name": "sting"
+        }
+      ]
+    },
+    {
+      "id": "2-presentation",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "Quelqu'un revend deux places pour le concert !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Karim écrit au vendeur, trouvé sur un réseau social."
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.6,
+          1.6,
+          3.0
+        ],
+        "look": [
+          0,
+          1.3,
+          0
+        ],
+        "pos2": [
+          0.45,
+          1.55,
+          2.5
+        ],
+        "look2": [
+          0,
+          1.35,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "happy",
+        "keys": [
+          {
+            "t": 0.55,
+            "expr": "curious"
+          }
+        ]
+      },
+      "insert": {
+        "type": "message",
+        "from": 0.2,
+        "side": "left",
+        "app": "whatsapp",
+        "sender": "Revente Places 🎫",
+        "sub": "en ligne",
+        "text": "Dernières places ! 2 billets, 150 €. Paiement rapide par virement, j'ai d'autres acheteurs 😉"
+      },
+      "sfx": [
+        {
+          "at": 0.05,
+          "name": "ding"
+        }
+      ]
+    },
+    {
+      "id": "3-piege",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "villain",
+          "text": "Je vends le même billet à dix personnes. Paye vite !"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le billet est faux, ou déjà vendu à d'autres."
+        }
+      ],
+      "camera": {
+        "pos": [
+          3.3,
+          1.55,
+          1.5
+        ],
+        "look": [
+          2.6799999999999997,
+          1.4,
+          -0.9
+        ],
+        "pos2": [
+          3.05,
+          1.5,
+          0.9999999999999999
+        ],
+        "look2": [
+          2.6799999999999997,
+          1.45,
+          -0.9
+        ]
+      },
+      "villain": {
+        "pos": [
+          2.3,
+          0,
+          -0.9
+        ],
+        "rot": -0.35,
+        "pose": "phoneLook",
+        "expr": "sly",
+        "keys": [
+          {
+            "t": 0.5,
+            "pose": "rub"
+          }
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0.3,
+        "pose": "phoneLook",
+        "expr": "curious"
+      },
+      "insert": {
+        "type": "web",
+        "from": 0.45,
+        "side": "right",
+        "url": "billet-concert-pdf.net",
+        "title": "Votre billet (PDF)",
+        "icon": "🎫",
+        "text": "Billet déjà scanné",
+        "button": "Télécharger",
+        "color": "#C8102E",
+        "danger": true
+      },
+      "sfx": [
+        {
+          "at": 0,
+          "name": "villain"
+        },
+        {
+          "at": 0.5,
+          "name": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "4-danger",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "Attends, pourquoi il me presse autant ?"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Bien vu ! Une annonce pas demandée, la pression et un virement : c'est suspect."
+        }
+      ],
+      "camera": {
+        "pos": [
+          1.3,
+          1.3,
+          2.2
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          1.0,
+          1.35,
+          1.7
+        ],
+        "look2": [
+          0,
+          1.4,
+          0
+        ],
+        "fov": 42
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "phoneLook",
+        "expr": "suspicious",
+        "keys": [
+          {
+            "t": 0.4,
+            "pose": "shock",
+            "expr": "shock"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "warn",
+        "text": "NE PAYE PAS",
+        "from": 0.4,
+        "to": 0.95
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "buzz"
+        }
+      ]
+    },
+    {
+      "id": "5-protection",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "hero",
+          "text": "J'achète sur la billetterie officielle."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Le bon réflexe : passe par l'organisateur, ou sa bourse aux billets officielle."
+        }
+      ],
+      "camera": {
+        "pos": [
+          -0.8,
+          2.6,
+          2.6
+        ],
+        "look": [
+          0,
+          1.1,
+          0
+        ],
+        "pos2": [
+          -0.5,
+          2.3,
+          2.2
+        ],
+        "look2": [
+          0,
+          1.2,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "stop",
+        "expr": "determined",
+        "keys": [
+          {
+            "t": 0.6,
+            "pose": "thumbsUp",
+            "expr": "happy"
+          }
+        ]
+      },
+      "overlay": {
+        "type": "tips",
+        "items": [
+          "Billetterie officielle",
+          "Pas de virement à un inconnu",
+          "Je me méfie de l'urgence"
+        ],
+        "from": 0.25
+      },
+      "sfx": [
+        {
+          "at": 0.3,
+          "name": "click"
+        },
+        {
+          "at": 0.7,
+          "name": "success"
+        }
+      ]
+    },
+    {
+      "id": "6-conclusion",
+      "set": "park",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Un billet trop pressé, c'est souvent un faux. Abonne-toi à Pas Dupe pour ne plus te faire avoir !"
+        }
+      ],
+      "camera": {
+        "pos": [
+          0.4,
+          1.5,
+          3.1
+        ],
+        "look": [
+          0,
+          1.4,
+          0
+        ],
+        "pos2": [
+          0.35,
+          1.55,
+          2.6
+        ],
+        "look2": [
+          0,
+          1.45,
+          0
+        ]
+      },
+      "hero": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "rot": 0,
+        "pose": "wave",
+        "expr": "happy"
+      },
+      "overlay": {
+        "type": "subscribe",
+        "from": 0.4
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop"
+        }
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Places pour un concert COMPLET ? C'est souvent un FAUX 🎫",
+    "pitch": "Un vendeur sur les réseaux sociaux propose les dernières places, paiement rapide par virement… Résultat : pas de billet, ou un billet déjà vendu à plusieurs personnes et refusé à l'entrée.",
+    "reflexes": [
+      "Achète sur la billetterie de l'organisateur ou sa bourse aux billets officielle.",
+      "Méfie-toi des annonces non sollicitées sur les réseaux sociaux.",
+      "Pas de virement à un inconnu, surtout sous la pression."
+    ],
+    "question": "Tu as déjà acheté des places en revente ? Ça s'est bien passé ? Dis-le en commentaire 👇",
+    "share": "Envoie cette vidéo à la personne avec qui tu vas au concert 🎫",
+    "hashtags": [
+      "#arnaque",
+      "#concert",
+      "#billets",
+      "#shorts",
+      "#revente",
+      "#escroquerie",
+      "#festival",
+      "#prévention",
+      "#arnaqueinternet",
+      "#PasDupe"
+    ],
+    "tags": [
+      "arnaque billets concert",
+      "faux billets revente",
+      "revente billets réseaux sociaux",
+      "billet déjà scanné",
+      "arnaque billetterie",
+      "arnaque festival",
+      "escroquerie internet",
+      "arnaque 2027",
+      "prévention arnaque",
+      "Pas Dupe"
+    ],
+    "sources": [
+      {
+        "name": "DGCCRF — Revente de billets de spectacles ou de compétitions sportives : restez vigilants",
+        "url": "https://www.economie.gouv.fr/dgccrf/actualites-dgccrf/revente-de-billets-de-spectacles-ou-de-competitions-sportives-restez-vigilants"
+      },
+      {
+        "name": "DGCCRF — Revente de billets de spectacles (fiche pratique)",
+        "url": "https://economie.gouv.fr/dgccrf/les-fiches-pratiques-et-les-faq/revente-de-billets-de-spectacles-ou-de-competitions-0"
+      }
+    ],
+    "thumbnail": {
+      "scene": "3-piege",
+      "at": 0.6,
+      "lines": [
+        "CE BILLET",
+        "EST FAUX !"
+      ],
+      "stamp": "FAUX BILLETS"
+    }
+  }
+}
